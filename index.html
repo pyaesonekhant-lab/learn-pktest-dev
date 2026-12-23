@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German Grammar Practice A1–B1 · Deutsch üben</title>
+<meta name="description" content="German grammar practice A1-B1 with Burmese hints, daily questions and vocabulary.">
+<style>
+:root{--bg:#062a2e;--card:#0b3d42;--card2:#0e4a50;--ink:#eaf7f5;--muted:#a9cfca;--accent:#2dd4bf;--accent2:#fbbf24;--bad:#f87171;--good:#34d399;--der:#60a5fa;--die:#f472b6;--das:#facc15}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#062a2e,#041e21);color:var(--ink)}
+header{padding:20px 16px 8px;max-width:960px;margin:auto}h1{margin:0;font-size:1.6rem}h2{margin:.2em 0 .6em;font-size:1.25rem}.sub{color:var(--muted)}
+main{max-width:960px;margin:auto;padding:12px 16px 48px}.card{background:var(--card);border:1px solid #14555c;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stat{background:var(--card2);border-radius:12px;padding:12px;text-align:center}.stat b{font-size:1.4rem;display:block}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 16px;background:var(--accent);color:#042f2b;font-weight:700}button.secondary{background:#134e54;color:var(--ink);border:1px solid #1f6b72}button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#134e54;color:var(--muted);font-size:.85rem}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#0e4a50;color:var(--ink);border:1px solid #1f6b72;border-radius:12px;padding:12px 14px;font-weight:600}
+.opt.correct{background:#065f46;border-color:var(--good)}.opt.wrong{background:#7f1d1d;border-color:var(--bad)}.opt:disabled{opacity:.95;cursor:default}
+.feedback{margin-top:10px;padding:12px;border-radius:12px;background:#083238}.good{color:var(--good)}.bad{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.word{background:var(--card2);border-radius:14px;padding:14px}
+.der{color:var(--der);font-weight:800}.die{color:var(--die);font-weight:800}.das{color:var(--das);font-weight:800}
+input[type=search]{width:100%;padding:12px;border-radius:12px;border:1px solid #1f6b72;background:#083238;color:var(--ink);font:inherit}
+.flash{min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;background:var(--card2);border-radius:16px;padding:20px}
+.big{font-size:2rem;font-weight:800}small,.muted{color:var(--muted)}footer{max-width:960px;margin:auto;padding:0 16px 32px;color:var(--muted);font-size:.9rem}
+@media(max-width:560px){h1{font-size:1.3rem}button{padding:10px 13px}}
+</style>
+</head>
+<body>
+<header>
+<h1>German Grammar Practice A1–B1</h1>
+<p class="sub">Deutsch üben · အင်္ဂလိပ် · မြန်မာ အကူအညီနှင့်</p>
+</header>
+<main>
+<section class="card" aria-label="Your progress">
+<h2>Your progress · သင့်တိုးတက်မှု</h2>
+<div class="stats">
+<div class="stat"><b id="stAnswered">0</b>Answered</div>
+<div class="stat"><b id="stAccuracy">—</b>Accuracy</div>
+<div class="stat"><b id="stStreak">0</b>Day streak 🔥</div>
+<div class="stat"><b id="stKnown">0 / 45</b>Words known</div>
+</div>
+<p id="weakTopics" class="muted"></p>
+<p class="muted"><small>Progress is saved only in this browser (localStorage). It does not sync with Muse or other devices.</small></p>
+</section>
+
+<section class="card" aria-label="Five words for today">
+<h2>5 words for today · ဒီနေ့အတွက် စကားလုံး ၅ လုံး</h2>
+<div id="todayWords" class="grid"></div>
+</section>
+
+<section class="card" aria-label="Practice">
+<h2>Practice · လေ့ကျင့်ရန်</h2>
+<div class="row">
+<button id="btnDaily">▶ Daily mixed round (10)</button>
+<button class="secondary" data-level="A1">A1 round</button>
+<button class="secondary" data-level="A2">A2 round</button>
+<button class="secondary" data-level="B1">B1 round</button>
+</div>
+<div id="quiz" aria-live="polite"></div>
+</section>
+
+<section class="card" aria-label="Topic guides">
+<h2>Topic guides · အကြောင်းအရာ လမ်းညွှန်</h2>
+<div id="topics" class="grid"></div>
+</section>
+
+<section class="card" aria-label="Vocabulary">
+<h2>Vocabulary · စကားလုံးများ (45)</h2>
+<p><span class="der">der</span> masculine · <span class="die">die</span> feminine · <span class="das">das</span> neuter</p>
+<input type="search" id="vocabSearch" placeholder="Search German, English or Burmese…" aria-label="Search vocabulary">
+<div class="row" style="margin:10px 0" role="group" aria-label="Level filter">
+<button class="secondary" data-filter="ALL">All</button>
+<button class="secondary" data-filter="A1">A1</button>
+<button class="secondary" data-filter="A2">A2</button>
+<button class="secondary" data-filter="B1">B1</button>
+</div>
+<div id="vocab" class="grid"></div>
+</section>
+
+<section class="card" aria-label="Flashcards">
+<h2>Flashcards · ကတ်ပြားများ</h2>
+<div class="flash" id="flashCard"></div>
+<div class="row" style="margin-top:12px;justify-content:center">
+<button class="secondary" id="flashPrev">← Prev</button>
+<button id="flashFlip">Flip</button>
+<button class="secondary" id="flashNext">Next →</button>
+<button class="secondary" id="flashShuffle">Shuffle</button>
+</div>
+</section>
+</main>
+<footer>german.pktest.dev · External copy of Pyae's German Grammar Practice · Works offline after first load of this file.</footer>
+<script>
+const TOPICS=[["A1", "Articles der / die / das", "ကျား=der၊ မ=die၊ ကြား=das လို့ မှတ်ပြီး နာမ်နဲ့ တွဲမှတ်ပါ။", "Learn every noun WITH its article: der Tisch, die Tür, das Buch."], ["A1", "sein & haben", "ich bin / du bist / er ist — ich habe / du hast / er hat", "sein = to be, haben = to have. These two verbs run everything."], ["A1", "Present tense verbs", "အမြစ် (stem) + -e/-st/-t/-en: ich lerne, du lernst, er lernt", "ich -e · du -st · er/sie -t · wir -en · ihr -t · sie -en"], ["A1", "Word order & questions", "ကြိယာ (verb) က ဒုတိယနေရာ (position 2) မှာ အမြဲနေတယ်။", "Verb second: Heute gehe ich… Question: Wo wohnst du?"], ["A2", "Perfect tense (Perfekt)", "haben/sein + Partizip II အဆုံးမှာ။ လှုပ်ရှားမှု = sein", "Ich habe gegessen. / Ich bin gefahren. Movement or change → sein."], ["A2", "Modal verbs", "modal က position 2၊ အဓိကကြိယာ infinitive အဆုံးမှာ", "Ich muss heute arbeiten. Modal conjugates, main verb goes last."], ["A2", "Dative case", "dem / der / dem / den — 'ဘယ်သူ့ကို' (to/for whom)", "mit, bei, von, zu, nach, aus, seit + Dative. Always."], ["A2", "weil / dass / ob", "weil/dass/ob နောက်မှာ verb က အဆုံးကို သွားတယ်", "…, weil ich in Deutschland wohne. Subordinate clause = verb last."], ["A2", "Comparatives", "-er + als: größer als။ အကောင်းဆုံး = am …-sten / der beste", "groß → größer als → am größten. gut → besser → am besten."], ["B1", "Passive voice", "werden + Partizip II။ အတိတ်မှာ wurde", "Das Haus wurde 1990 gebaut. Who does it is not important."], ["B1", "Relative clauses", "relative pronoun က ရှေ့နာမ်ရဲ့ gender ကို လိုက်တယ်၊ verb အဆုံးမှာ", "der Mann, der… / die Frau, die… / das Buch, das…"], ["B1", "Konjunktiv II & zu + infinitive", "hätte/wäre/würde = 'ဖြစ်ခဲ့ရင်'။ zu က infinitive ရှေ့မှာ", "Wenn ich Zeit hätte, würde ich reisen. Es ist wichtig, zu üben."]];
+const QUESTIONS=[["A1", "Articles", "___ Tisch ist groß.", ["Der", "Die", "Das"], 0, "Tisch is masculine: der Tisch."], ["A1", "Articles", "___ Tür ist offen.", ["Der", "Die", "Das"], 1, "Tür is feminine: die Tür."], ["A1", "Articles", "___ Buch ist neu.", ["Der", "Die", "Das"], 2, "Buch is neuter: das Buch."], ["A1", "sein & haben", "Ich ___ Student.", ["bin", "bist", "ist"], 0, "ich bin."], ["A1", "sein & haben", "Du ___ müde.", ["bin", "bist", "sind"], 1, "du bist."], ["A1", "sein & haben", "Er ___ ein Auto.", ["habe", "hast", "hat"], 2, "er hat."], ["A1", "sein & haben", "Wir ___ Zeit.", ["haben", "habt", "hat"], 0, "wir haben."], ["A1", "Present tense", "Sie (she) ___ in Passau.", ["wohne", "wohnst", "wohnt"], 2, "er/sie/es + -t: sie wohnt."], ["A1", "Present tense", "Ich ___ Deutsch.", ["lerne", "lernst", "lernt"], 0, "ich + -e: ich lerne."], ["A1", "Present tense", "Ihr ___ Fußball.", ["spiele", "spielt", "spielen"], 1, "ihr + -t: ihr spielt."], ["A1", "Word order", "___ du aus Myanmar?", ["Komme", "Kommst", "Kommt"], 1, "du + -st, verb first in a yes/no question."], ["A1", "Word order", "Wo ___ du?", ["wohne", "wohnst", "wohnt"], 1, "du wohnst."], ["A1", "Word order", "Heute ___ ich ins Kino.", ["gehe", "gehst", "geht"], 0, "Verb stays in position 2: Heute gehe ich…"], ["A1", "Accusative", "Ich trinke ___ Kaffee.", ["einen", "eine", "ein"], 0, "Masculine accusative: einen Kaffee."], ["A1", "Accusative", "Sie kauft ___ Blume.", ["einen", "eine", "ein"], 1, "Feminine accusative stays eine."], ["A1", "Accusative", "Er liest ___ Buch.", ["einen", "eine", "ein"], 2, "Neuter accusative stays ein."], ["A1", "Possessive", "Das ist ___ Bruder.", ["mein", "meine", "meinen"], 0, "Masculine nominative: mein Bruder."], ["A1", "Possessive", "Das ist ___ Schwester.", ["mein", "meine", "meinen"], 1, "Feminine nominative: meine Schwester."], ["A1", "Plural", "Ein Kind → zwei ___.", ["Kinds", "Kinder", "Kinden"], 1, "das Kind → die Kinder."], ["A1", "Plural", "Ein Mann → zwei ___.", ["Männer", "Manns", "Mannen"], 0, "der Mann → die Männer."], ["A1", "Accusative", "Ich habe ___ Hund.", ["ein", "eine", "einen"], 2, "Masculine accusative after haben: einen Hund."], ["A1", "Negation", "Ich verstehe das ___.", ["nicht", "kein", "nein"], 0, "nicht negates the verb/sentence here."], ["A1", "Questions", "___ heißt du?", ["Was", "Wie", "Wo"], 1, "Wie heißt du? = What is your name?"], ["A1", "Present tense", "Morgen ___ wir nach München.", ["fahre", "fährt", "fahren"], 2, "wir + -en: wir fahren."], ["A2", "Perfect tense", "Gestern ___ ich Pizza gegessen.", ["habe", "bin", "hat"], 0, "essen uses haben: ich habe gegessen."], ["A2", "Perfect tense", "Sie ist nach Berlin ___.", ["gefahren", "gefahrt", "fahren"], 0, "Movement verb with sein: ist gefahren."], ["A2", "Perfect tense", "Wir haben den Film ___.", ["gesehen", "geseht", "sehen"], 0, "sehen → gesehen."], ["A2", "Perfect tense", "Er ist früh ___.", ["aufgestanden", "aufgesteht", "aufstehen"], 0, "aufstehen → ist aufgestanden."], ["A2", "Modal verbs", "Ich ___ morgen arbeiten.", ["muss", "musst", "müssen"], 0, "ich muss + infinitive at the end."], ["A2", "Modal verbs", "Du ___ hier nicht rauchen.", ["darf", "darfst", "dürfen"], 1, "du darfst nicht = you must not."], ["A2", "Modal verbs", "Wir ___ Deutsch lernen.", ["will", "willst", "wollen"], 2, "wir wollen."], ["A2", "Modal verbs", "Sie ___ gut schwimmen.", ["kann", "kannst", "können"], 0, "sie (she) kann."], ["A2", "Dative", "Ich gebe ___ Mann das Buch.", ["den", "dem", "der"], 1, "Masculine dative: dem Mann."], ["A2", "Dative", "Er hilft ___ Frau.", ["die", "der", "den"], 1, "helfen + dative; feminine dative: der Frau."], ["A2", "Dative", "Ich fahre mit ___ Bus.", ["den", "dem", "das"], 1, "mit + dative: mit dem Bus."], ["A2", "Dative", "Ich wohne bei ___ Schwester.", ["meine", "meiner", "meinen"], 1, "bei + dative; feminine: bei meiner Schwester."], ["A2", "weil/dass/ob", "Ich lerne Deutsch, ___ ich in Deutschland wohne.", ["weil", "denn", "aber"], 0, "weil sends the verb to the end: …wohne."], ["A2", "weil/dass/ob", "Er sagt, ___ er müde ist.", ["ob", "dass", "weil"], 1, "dass = that, verb at the end."], ["A2", "weil/dass/ob", "Ich weiß nicht, ___ er kommt.", ["dass", "weil", "ob"], 2, "ob = whether/if (unknown yes/no)."], ["A2", "Word order", "Wenn es regnet, ___ ich zu Hause.", ["bleibe", "ich bleibe", "bleiben"], 0, "After a subordinate clause, verb comes first in the main clause."], ["A2", "Comparative", "Berlin ist ___ als Passau.", ["groß", "größer", "am größten"], 1, "Comparative + als: größer als."], ["A2", "Comparative", "Dieses Buch ist ___ als das andere.", ["interessant", "interessanter", "am interessantesten"], 1, "interessanter als."], ["A2", "Comparative", "Er läuft ___ als ich.", ["schnell", "schneller", "am schnellsten"], 1, "schneller als."], ["A2", "Superlative", "Das ist der ___ Tag.", ["gut", "besser", "beste"], 2, "gut → besser → der beste."], ["A2", "Time", "Ich bin ___ 8 Uhr aufgewacht.", ["um", "am", "im"], 0, "Clock time: um 8 Uhr."], ["A2", "Time", "Der Kurs beginnt ___ Montag.", ["um", "am", "im"], 1, "Day of week: am Montag."], ["A2", "Prepositions", "Ich warte ___ den Bus.", ["auf", "für", "mit"], 0, "warten auf + accusative."], ["A2", "Prepositions", "Sie interessiert sich ___ Musik.", ["auf", "für", "von"], 1, "sich interessieren für + accusative."], ["B1", "Passive", "Das Haus ___ 1990 gebaut.", ["wurde", "wird", "ist"], 0, "Past passive: wurde gebaut."], ["B1", "Passive", "Der Brief wird morgen ___.", ["schreiben", "geschrieben", "schreibt"], 1, "werden + Partizip II: wird geschrieben."], ["B1", "Passive", "Die Tür ___ geöffnet worden.", ["hat", "ist", "wird"], 1, "Perfect passive: ist geöffnet worden."], ["B1", "Relative clause", "Das ist der Mann, ___ mir geholfen hat.", ["der", "den", "dem"], 0, "Masculine nominative relative pronoun: der."], ["B1", "Relative clause", "Das ist die Frau, ___ ich gestern gesehen habe.", ["der", "die", "den"], 1, "Feminine accusative relative pronoun: die."], ["B1", "Relative clause", "Das ist das Buch, ___ ich suche.", ["der", "die", "das"], 2, "Neuter accusative relative pronoun: das."], ["B1", "Relative clause", "Ich kenne einen Lehrer, ___ Auto rot ist.", ["dessen", "deren", "den"], 0, "Masculine genitive relative pronoun: dessen."], ["B1", "Konjunktiv II", "Wenn ich Zeit ___, würde ich reisen.", ["habe", "hätte", "hatte"], 1, "Unreal condition: hätte."], ["B1", "Konjunktiv II", "An deiner Stelle ___ ich mehr lernen.", ["werde", "würde", "wäre"], 1, "Advice: ich würde…"], ["B1", "Konjunktiv II", "Könnten Sie mir bitte ___?", ["helfen", "hilft", "geholfen"], 0, "Polite request: Könnten Sie mir helfen?"], ["B1", "zu + infinitive", "Ich habe keine Lust, heute ___ kochen.", ["zu", "um", "für"], 0, "keine Lust haben, zu + infinitive."], ["B1", "zu + infinitive", "Es ist wichtig, jeden Tag Deutsch ___ üben.", ["zu", "um", "ohne"], 0, "Es ist wichtig, … zu üben."], ["B1", "zu + infinitive", "Er versucht, pünktlich ___ sein.", ["zu", "um", "für"], 0, "versuchen, zu + infinitive."], ["B1", "Genitive", "Trotz ___ Regens gehen wir spazieren.", ["des", "dem", "den"], 0, "trotz + genitive: trotz des Regens."], ["B1", "Genitive", "Wegen ___ Wetters bleibt er zu Hause.", ["des", "dem", "das"], 0, "wegen + genitive (neuter): wegen des Wetters."], ["B1", "Genitive", "Während ___ Films war es ruhig.", ["des", "dem", "den"], 0, "während + genitive: während des Films."], ["B1", "zu + infinitive", "Anstatt ___ arbeiten, spielt er.", ["zu", "um", "ohne"], 0, "anstatt zu + infinitive."], ["B1", "Purpose", "Um Deutsch zu lernen, ___ man viel üben.", ["muss", "müssen", "musst"], 0, "man muss."], ["B1", "je…desto", "Je mehr ich übe, ___ besser werde ich.", ["desto", "als", "wie"], 0, "je … desto …"], ["B1", "als ob", "Er tut so, als ___ er alles wüsste.", ["ob", "dass", "wenn"], 0, "als ob + Konjunktiv II."], ["B1", "Indirect question", "Ich frage mich, ___ der Zug ankommt.", ["wann", "wo", "wer"], 0, "wann = when; verb at the end."], ["B1", "Indirect question", "Sie weiß nicht, ___ sie das machen soll.", ["wie", "wer", "wo"], 0, "wie = how."], ["B1", "sich lassen", "Das Problem lässt sich leicht ___.", ["lösen", "gelöst", "löst"], 0, "sich lassen + infinitive = can be done."], ["B1", "Concession", "Obwohl er müde war, ___ er weiter.", ["arbeitete", "arbeitet", "arbeiten"], 0, "Past tense, verb first after obwohl-clause."]];
+const WORDS=[["A1", "der", "Tisch", "die Tische", "table", "စားပွဲ", "Der Tisch ist groß."], ["A1", "die", "Tür", "die Türen", "door", "တံခါး", "Die Tür ist offen."], ["A1", "das", "Buch", "die Bücher", "book", "စာအုပ်", "Das Buch ist neu."], ["A1", "der", "Stuhl", "die Stühle", "chair", "ကုလားထိုင်", "Der Stuhl ist bequem."], ["A1", "die", "Schule", "die Schulen", "school", "ကျောင်း", "Die Schule ist in der Nähe."], ["A1", "das", "Haus", "die Häuser", "house", "အိမ်", "Das Haus ist alt."], ["A1", "der", "Mann", "die Männer", "man", "ယောက်ျား", "Der Mann arbeitet hier."], ["A1", "die", "Frau", "die Frauen", "woman", "အမျိုးသမီး", "Die Frau lernt Deutsch."], ["A1", "das", "Kind", "die Kinder", "child", "ကလေး", "Das Kind spielt im Garten."], ["A1", "der", "Tag", "die Tage", "day", "နေ့", "Der Tag ist lang."], ["A1", "die", "Nacht", "die Nächte", "night", "ည", "Die Nacht ist ruhig."], ["A1", "das", "Wasser", "—", "water", "ရေ", "Das Wasser ist kalt."], ["A1", "der", "Apfel", "die Äpfel", "apple", "ပန်းသီး", "Der Apfel ist rot."], ["A1", "die", "Stadt", "die Städte", "city", "မြို့", "Die Stadt ist schön."], ["A1", "das", "Essen", "—", "food", "အစားအစာ", "Das Essen ist lecker."], ["A2", "der", "Bahnhof", "die Bahnhöfe", "train station", "ဘူတာရုံ", "Der Bahnhof ist groß."], ["A2", "die", "Reise", "die Reisen", "trip / journey", "ခရီး", "Die Reise war schön."], ["A2", "das", "Wetter", "—", "weather", "ရာသီဥတု", "Das Wetter ist heute gut."], ["A2", "der", "Arzt", "die Ärzte", "doctor", "ဆရာဝန်", "Der Arzt hilft mir."], ["A2", "die", "Arbeit", "die Arbeiten", "work", "အလုပ်", "Die Arbeit beginnt um acht."], ["A2", "das", "Geld", "—", "money", "ပိုက်ဆံ", "Das Geld ist in der Tasche."], ["A2", "der", "Urlaub", "die Urlaube", "holiday / vacation", "အားလပ်ရက်", "Der Urlaub beginnt morgen."], ["A2", "die", "Wohnung", "die Wohnungen", "apartment", "တိုက်ခန်း", "Die Wohnung ist hell."], ["A2", "das", "Fahrrad", "die Fahrräder", "bicycle", "စက်ဘီး", "Das Fahrrad ist neu."], ["A2", "der", "Schlüssel", "die Schlüssel", "key", "သော့", "Der Schlüssel ist weg."], ["A2", "die", "Zeitung", "die Zeitungen", "newspaper", "သတင်းစာ", "Die Zeitung liegt auf dem Tisch."], ["A2", "das", "Geschenk", "die Geschenke", "gift", "လက်ဆောင်", "Das Geschenk ist für dich."], ["A2", "der", "Termin", "die Termine", "appointment", "ချိန်းဆိုမှု", "Der Termin ist am Montag."], ["A2", "die", "Gesundheit", "—", "health", "ကျန်းမာရေး", "Die Gesundheit ist wichtig."], ["A2", "das", "Problem", "die Probleme", "problem", "ပြဿနာ", "Das Problem ist gelöst."], ["B1", "die", "Umwelt", "—", "environment", "ပတ်ဝန်းကျင်", "Die Umwelt braucht Schutz."], ["B1", "der", "Beruf", "die Berufe", "profession", "အလုပ်အကိုင်", "Der Beruf macht Spaß."], ["B1", "die", "Erfahrung", "die Erfahrungen", "experience", "အတွေ့အကြုံ", "Die Erfahrung hilft im Job."], ["B1", "das", "Ergebnis", "die Ergebnisse", "result", "ရလဒ်", "Das Ergebnis ist gut."], ["B1", "die", "Entscheidung", "die Entscheidungen", "decision", "ဆုံးဖြတ်ချက်", "Die Entscheidung war schwer."], ["B1", "der", "Vorschlag", "die Vorschläge", "suggestion", "အကြံပြုချက်", "Der Vorschlag ist gut."], ["B1", "die", "Möglichkeit", "die Möglichkeiten", "possibility", "ဖြစ်နိုင်ခြေ", "Die Möglichkeit besteht."], ["B1", "das", "Ziel", "die Ziele", "goal", "ရည်မှန်းချက်", "Das Ziel ist klar."], ["B1", "die", "Zukunft", "—", "future", "အနာဂတ်", "Die Zukunft beginnt heute."], ["B1", "der", "Vorteil", "die Vorteile", "advantage", "အားသာချက်", "Der Vorteil ist groß."], ["B1", "die", "Meinung", "die Meinungen", "opinion", "ထင်မြင်ချက်", "Die Meinung ist wichtig."], ["B1", "das", "Verhalten", "—", "behaviour", "အပြုအမူ", "Das Verhalten ändert sich."], ["B1", "die", "Entwicklung", "die Entwicklungen", "development", "ဖွံ့ဖြိုးတိုးတက်မှု", "Die Entwicklung ist schnell."], ["B1", "der", "Zusammenhang", "die Zusammenhänge", "connection / context", "ဆက်နွယ်မှု", "Der Zusammenhang ist klar."], ["B1", "die", "Verantwortung", "—", "responsibility", "တာဝန်", "Die Verantwortung ist groß."]];
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem("germanpktest_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("germanpktest_"+k,JSON.stringify(v))}catch(e){}}};
+let progress=store.get("progress",{answered:0,correct:0,topics:{},lastDay:"",streak:0});
+let known=store.get("known",{});
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function seedFrom(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function seededShuffle(arr,seed){const a=arr.slice();let s=seed||1;const rnd=()=>{s=Math.imul(s^s>>>15,2246822519);s^=s>>>13;return(s>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function speak(text){try{if(!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("de"));if(v)u.voice=v;u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderStats(){
+ $("#stAnswered").textContent=progress.answered;
+ $("#stAccuracy").textContent=progress.answered?Math.round(100*progress.correct/progress.answered)+"%":"—";
+ $("#stStreak").textContent=progress.streak||0;
+ $("#stKnown").textContent=Object.values(known).filter(Boolean).length+" / "+WORDS.length;
+ const weak=Object.entries(progress.topics||{}).filter(([t,v])=>v.n>=3&&v.c/v.n<0.7).map(([t,v])=>t+" ("+Math.round(100*v.c/v.n)+"%)");
+ $("#weakTopics").textContent=weak.length?("Weak topics to review: "+weak.join(", ")):"No weak topics yet — keep practising!";
+}
+function wordCard(w){
+ const [level,art,word,plural,en,my,ex]=w;const key=art+" "+word;const isKnown=!!known[key];
+ return `<article class="word"><div><span class="pill">${level}</span></div>
+ <h3 style="margin:.4em 0"><span class="${art}">${art}</span> ${esc(word)}</h3>
+ <p class="muted">Plural: ${esc(plural)}<br>${esc(en)} · ${esc(my)}</p>
+ <p>${esc(ex)}</p>
+ <div class="row"><button class="secondary" data-speak="${esc(art+" "+word+". "+ex)}" aria-label="Listen to ${esc(word)}">🔊 Listen</button>
+ <button class="secondary" data-known="${esc(key)}">${isKnown?"✓ Known":"Still learning"}</button></div></article>`;
+}
+function bindWordButtons(root){
+ root.querySelectorAll("[data-speak]").forEach(b=>b.onclick=()=>speak(b.dataset.speak));
+ root.querySelectorAll("[data-known]").forEach(b=>b.onclick=()=>{known[b.dataset.known]=!known[b.dataset.known];store.set("known",known);renderStats();renderVocab();renderToday()});
+}
+function renderToday(){
+ const picks=seededShuffle(WORDS,seedFrom(todayKey())).slice(0,5);
+ $("#todayWords").innerHTML=picks.map(wordCard).join("");bindWordButtons($("#todayWords"));
+}
+let vocabFilter="ALL";
+function renderVocab(){
+ const q=($("#vocabSearch").value||"").toLowerCase();
+ const list=WORDS.filter(w=>(vocabFilter==="ALL"||w[0]===vocabFilter)&&(!q||w.join(" ").toLowerCase().includes(q)));
+ $("#vocab").innerHTML=list.length?list.map(wordCard).join(""):'<p class="muted">No words found.</p>';
+ bindWordButtons($("#vocab"));
+}
+$("#vocabSearch").addEventListener("input",renderVocab);
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{vocabFilter=b.dataset.filter;renderVocab()});
+$("#topics").innerHTML=TOPICS.map(t=>`<article class="word"><span class="pill">${t[0]}</span><h3 style="margin:.4em 0">${esc(t[1])}</h3><p>${esc(t[2])}</p><p class="muted">${esc(t[3])}</p></article>`).join("");
+/* Quiz */
+let quiz={list:[],i:0,score:0,label:""};
+function touchStreak(){
+ const today=todayKey();if(progress.lastDay===today)return;
+ const y=new Date();y.setDate(y.getDate()-1);
+ const yk=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+ progress.streak=(progress.lastDay===yk)?(progress.streak||0)+1:1;progress.lastDay=today;
+}
+function startQuiz(list,label){quiz={list:list,i:0,score:0,label:label};renderQuestion();$("#quiz").scrollIntoView({behavior:"smooth",block:"start"})}
+function renderQuestion(){
+ const box=$("#quiz");
+ if(quiz.i>=quiz.list.length){
+   box.innerHTML=`<div class="feedback"><h3>Round finished 🎉</h3><p>You scored <b>${quiz.score} / ${quiz.list.length}</b> in ${esc(quiz.label)}.</p>
+   <button id="againBtn">Play again</button></div>`;
+   $("#againBtn").onclick=()=>startQuiz(quiz.list.slice(),quiz.label);renderStats();return;
+ }
+ const q=quiz.list[quiz.i];const[level,topic,prompt,options,correct,expl]=q;
+ box.innerHTML=`<p class="muted">${esc(quiz.label)} · Question ${quiz.i+1} / ${quiz.list.length} · <span class="pill">${level}</span> <span class="pill">${esc(topic)}</span></p>
+ <h3>${esc(prompt)}</h3>
+ <div>${options.map((o,idx)=>`<button class="opt" data-opt="${idx}">${esc(o)}</button>`).join("")}</div>
+ <div id="fb"></div>`;
+ box.querySelectorAll("[data-opt]").forEach(btn=>btn.onclick=()=>{
+   const chosen=Number(btn.dataset.opt);const ok=chosen===correct;
+   box.querySelectorAll("[data-opt]").forEach((b,idx)=>{b.disabled=true;if(idx===correct)b.classList.add("correct");if(idx===chosen&&!ok)b.classList.add("wrong")});
+   if(ok)quiz.score++;
+   progress.answered++;if(ok)progress.correct++;
+   const t=progress.topics[topic]||{n:0,c:0};t.n++;if(ok)t.c++;progress.topics[topic]=t;
+   touchStreak();store.set("progress",progress);renderStats();
+   const full=prompt.replace("___",options[correct]);
+   $("#fb").innerHTML=`<div class="feedback"><p class="${ok?"good":"bad"}"><b>${ok?"✓ Correct!":"✗ Not quite."}</b> ${esc(expl)}</p>
+   <p>${esc(full)} <button class="secondary" id="listenBtn">🔊 Listen</button></p>
+   <button id="nextBtn">${quiz.i+1>=quiz.list.length?"See result":"Next →"}</button></div>`;
+   $("#listenBtn").onclick=()=>speak(full);
+   $("#nextBtn").onclick=()=>{quiz.i++;renderQuestion()};
+   $("#nextBtn").focus();
+ });
+}
+$("#btnDaily").onclick=()=>startQuiz(seededShuffle(QUESTIONS,seedFrom("daily-"+todayKey())).slice(0,10),"Daily mixed round");
+document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{
+ const level=b.dataset.level;
+ startQuiz(seededShuffle(QUESTIONS.filter(q=>q[0]===level),seedFrom(level+"-"+Date.now())),"Level "+level+" round");
+});
+/* Flashcards */
+let flashOrder=WORDS.map((_,i)=>i),flashIdx=0,flashFlipped=false;
+function renderFlash(){
+ const w=WORDS[flashOrder[flashIdx]];const[level,art,word,plural,en,my,ex]=w;
+ $("#flashCard").innerHTML=flashFlipped
+  ?`<span class="pill">${level}</span><div class="big">${esc(en)}</div><p>${esc(my)}</p><p class="muted">Plural: ${esc(plural)}</p><p>${esc(ex)}</p>`
+  :`<span class="pill">${level} · ${flashIdx+1} / ${WORDS.length}</span><div class="big"><span class="${art}">${art}</span> ${esc(word)}</div><p class="muted">Tap Flip for meaning</p>
+    <button class="secondary" id="flashListen">🔊 Listen</button>`;
+ const lb=$("#flashListen");if(lb)lb.onclick=()=>speak(art+" "+word+". "+ex);
+}
+$("#flashFlip").onclick=()=>{flashFlipped=!flashFlipped;renderFlash()};
+$("#flashNext").onclick=()=>{flashIdx=(flashIdx+1)%flashOrder.length;flashFlipped=false;renderFlash()};
+$("#flashPrev").onclick=()=>{flashIdx=(flashIdx-1+flashOrder.length)%flashOrder.length;flashFlipped=false;renderFlash()};
+$("#flashShuffle").onclick=()=>{flashOrder=seededShuffle(flashOrder,seedFrom("flash-"+Date.now()));flashIdx=0;flashFlipped=false;renderFlash()};
+renderStats();renderToday();renderVocab();renderFlash();
+</script>
+</body>
+</html>
