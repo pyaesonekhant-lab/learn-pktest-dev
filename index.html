@@ -25,6 +25,9 @@ input[type=search]{width:100%;padding:12px;border-radius:12px;border:1px solid #
 .tabs button{background:#134e54;color:var(--muted);border:1px solid #1f6b72;padding:11px 6px}
 .tabs button[aria-selected="true"]{background:var(--accent);color:#042f2b}
 .tab-panel[hidden]{display:none}
+.flash-filters{justify-content:center;margin:10px 0}
+.flash-filters button{background:#134e54;color:var(--muted);border:1px solid #1f6b72}
+.flash-filters button[aria-pressed="true"]{background:var(--accent);color:#042f2b}
 @media(max-width:560px){.tabs button{font-size:.92rem;padding:10px 2px}}{h1{font-size:1.3rem}button{padding:10px 13px}}
 </style>
 </head>
@@ -89,6 +92,12 @@ input[type=search]{width:100%;padding:12px;border-radius:12px;border:1px solid #
 
 <section class="card tab-panel" data-panel="words" aria-label="Flashcards" hidden>
 <h2>Flashcards · ကတ်ပြားများ</h2>
+<div class="row flash-filters" role="group" aria-label="Flashcard level filter">
+<button class="secondary" data-flash-filter="ALL" aria-pressed="true">All (245)</button>
+<button class="secondary" data-flash-filter="A1" aria-pressed="false">A1 (215)</button>
+<button class="secondary" data-flash-filter="A2" aria-pressed="false">A2 (15)</button>
+<button class="secondary" data-flash-filter="B1" aria-pressed="false">B1 (15)</button>
+</div>
 <div class="flash" id="flashCard"></div>
 <div class="row" style="margin-top:12px;justify-content:center">
 <button class="secondary" id="flashPrev">← Prev</button>
@@ -234,12 +243,14 @@ document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{
  startQuiz(seededShuffle(QUESTIONS.filter(q=>q[0]===level),seedFrom(level+"-"+Date.now())),"Level "+level+" round");
 });
 /* Flashcards */
-let flashOrder=WORDS.map((_,i)=>i),flashIdx=0,flashFlipped=false;
+let flashFilter="ALL";
+function flashIndexes(){return WORDS.map((w,i)=>i).filter(i=>flashFilter==="ALL"||WORDS[i][0]===flashFilter)}
+let flashOrder=flashIndexes(),flashIdx=0,flashFlipped=false;
 function renderFlash(){
  const w=WORDS[flashOrder[flashIdx]];const[level,art,word,plural,en,my,ex]=w;
  $("#flashCard").innerHTML=flashFlipped
-  ?`<span class="pill">${level}</span><div class="big">${esc(en)}</div><p>${esc(my)}</p><p class="muted">Plural: ${esc(plural)}</p><p>${esc(ex)}</p>`
-  :`<span class="pill">${level} · ${flashIdx+1} / ${WORDS.length}</span><div class="big"><span class="${art}">${art}</span> ${esc(word)}</div><p class="muted">Tap Flip for meaning</p>
+  ?`<span class="pill">${level} · ${flashIdx+1} / ${flashOrder.length}</span><div class="big">${esc(en)}</div><p>${esc(my)}</p><p class="muted">Plural: ${esc(plural)}</p><p>${esc(ex)}</p>`
+  :`<span class="pill">${level} · ${flashIdx+1} / ${flashOrder.length}</span><div class="big"><span class="${art}">${art}</span> ${esc(word)}</div><p class="muted">Tap Flip for meaning</p>
     <button class="secondary" id="flashListen">🔊 Listen</button>`;
  const lb=$("#flashListen");if(lb)lb.onclick=()=>speak(art+" "+word+". "+ex);
 }
@@ -247,6 +258,16 @@ $("#flashFlip").onclick=()=>{flashFlipped=!flashFlipped;renderFlash()};
 $("#flashNext").onclick=()=>{flashIdx=(flashIdx+1)%flashOrder.length;flashFlipped=false;renderFlash()};
 $("#flashPrev").onclick=()=>{flashIdx=(flashIdx-1+flashOrder.length)%flashOrder.length;flashFlipped=false;renderFlash()};
 $("#flashShuffle").onclick=()=>{flashOrder=seededShuffle(flashOrder,seedFrom("flash-"+Date.now()));flashIdx=0;flashFlipped=false;renderFlash()};
+document.querySelectorAll("[data-flash-filter]").forEach(b=>{
+ const f=b.dataset.flashFilter;
+ const count=f==="ALL"?WORDS.length:WORDS.filter(w=>w[0]===f).length;
+ b.textContent=(f==="ALL"?"All":f)+" ("+count+")";
+ b.onclick=()=>{
+  flashFilter=f;flashOrder=flashIndexes();flashIdx=0;flashFlipped=false;
+  document.querySelectorAll("[data-flash-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.flashFilter===flashFilter)));
+  renderFlash();
+ };
+});
 let dictionaryLoaded=false;
 function showTab(name){
  if(!["home","words","practice","dictionary"].includes(name))name="home";
