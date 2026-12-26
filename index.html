@@ -30,6 +30,12 @@ input[type=search]{width:100%;padding:12px;border-radius:12px;border:1px solid #
 .flash-filters button[aria-pressed="true"]{background:var(--accent);color:#042f2b}
 @media(max-width:560px){.tabs button{font-size:.92rem;padding:10px 2px}}{h1{font-size:1.3rem}button{padding:10px 13px}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d544a">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Deutsch">
 </head>
 <body>
 <header>
@@ -325,5 +331,6 @@ function showTab(name){
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 renderStats();renderToday();renderFlash();showTab((location.hash||"#home").slice(1));
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))}</script>
 </body>
 </html>

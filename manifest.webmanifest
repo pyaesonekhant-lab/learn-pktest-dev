@@ -1,0 +1,31 @@
+{
+  "name": "German Grammar Practice · Deutsch lernen",
+  "short_name": "Deutsch",
+  "description": "German A1-B1 vocabulary, flashcards and practice with Burmese meanings. Works offline.",
+  "lang": "en",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0d544a",
+  "theme_color": "#0d544a",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
