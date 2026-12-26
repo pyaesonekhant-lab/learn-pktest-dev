@@ -617,7 +617,7 @@ function bindVerbTables(root){
  });
 }
 
-function wordCard(w,mode,matchNote){
+function wordCard(w,mode,matchNote){if(typeof matchNote!=="string"||!matchNote)matchNote=null;if(mode!=="dictionary")mode="home";
  const [level,art,word,plural,en,my,ex]=w;const exMy=w[8]||"";const type=wordType(w);const key=art+" "+word;const isKnown=!!known[key];
  const title=type==="noun"?`<span class="${art}">${art}</span> ${esc(word)}`:esc(word);
  const detail=`${detailLabel(w)}: ${esc(plural)}`;
@@ -681,7 +681,7 @@ function renderToday(){
  }
  const nextTime=slot.next.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
  $("#todayWordsNote").textContent="Same words until "+nextTime+" · New words every 3 hours · Words you have seen often appear less";
- $("#todayWords").innerHTML=picks.map(wordCard).join("");bindWordButtons($("#todayWords"));
+ $("#todayWords").innerHTML=picks.map(w=>wordCard(w)).join("");bindWordButtons($("#todayWords"));
  if(rotationTimer)clearTimeout(rotationTimer);
  rotationTimer=setTimeout(renderToday,Math.max(1000,slot.next.getTime()-Date.now()+250));
 }
