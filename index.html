@@ -91,6 +91,7 @@ body{padding-top:env(safe-area-inset-top);background:#062a2a}
 .vt-table td{font-weight:600}
 .vt-section th{color:var(--accent);text-align:left;padding-top:10px}
 .vt-gold{color:var(--accent2);font-weight:800}
+.form-note{display:inline-block;margin:.1em 0 .2em;padding:2px 10px;border-radius:999px;background:#083238;border:1px solid var(--accent2);color:var(--accent2);font-size:.88rem;font-weight:700}
 .flash .verb-table-wrap{max-width:560px}
 .flash .verb-table-btn{display:block;margin:0 auto}
 
@@ -155,7 +156,7 @@ body{padding-top:env(safe-area-inset-top);background:#062a2a}
 <section class="card tab-panel" data-panel="dictionary" aria-label="Vocabulary" hidden>
 <h2>Vocabulary · စကားလုံးများ (1215)</h2>
 <p><span class="der">der</span> masculine · <span class="die">die</span> feminine · <span class="das">das</span> neuter</p>
-<input type="search" id="vocabSearch" placeholder="Search German, English or Burmese…" aria-label="Search vocabulary">
+<input type="search" id="vocabSearch" placeholder="Search form, English or Burmese… (fährt, Autos, tur)" aria-label="Search vocabulary">
 <div class="row" style="margin:10px 0" role="group" aria-label="Level filter">
 <button class="secondary" data-filter="ALL">All (1215)</button>
 <button class="secondary" data-filter="A1">A1 (642)</button>
@@ -250,6 +251,310 @@ function typeCounts(level){const s=levelScope(level);return{ALL:s.length,noun:s.
 const TYPE_LABELS={ALL:"All types",noun:"Nouns",verb:"Verbs",adjective:"Adjectives",advphrase:"Adverbs & phrases"};
 function paintTypeChips(selector,level){const c=typeCounts(level);document.querySelectorAll(selector).forEach(b=>{const k=b.dataset.vocabType||b.dataset.flashType;b.textContent=TYPE_LABELS[k]+" ("+c[k]+")"})}
 
+/* FORM-SEARCH-START: form-aware Dictionary search.
+   The index is built at runtime from WORDS + VERB_TABLES (single source of
+   truth, no extra data file): verb conjugations, noun plurals/declined
+   articles, adjective comparison/endings, plus English/Burmese meanings.
+   Matching is case-insensitive and folds ä/ö/ü (ae/oe/ue and a/o/u) and ß/ss,
+   so "tur", "tuer" and "Tür" all find die Tür, "strasse" finds die Straße. */
+function dsNorm(s){
+ return String(s==null?"":s).toLowerCase().trim()
+  .replace(/[.!?,;:„“”«»"()[\]]+$/g,"").replace(/^[.!?,;:„“”«»"()[\]]+/g,"")
+  .replace(/\s+/g," ");
+}
+const dsFoldCache=new Map();
+function dsFoldVariants(s){
+ const base=dsNorm(s);
+ if(dsFoldCache.has(base))return dsFoldCache.get(base);
+ const expand=base.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+ const strip=base.replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const collapsed=expand.replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u");
+ const out=[];
+ [base,expand,strip,collapsed].forEach(v=>{
+  if(v&&!out.includes(v))out.push(v);
+  const noHyphen=v.replace(/-/g,"");
+  if(noHyphen&&!out.includes(noHyphen))out.push(noHyphen);
+  const hyphenSpace=v.replace(/-/g," ");
+  if(hyphenSpace&&!out.includes(hyphenSpace))out.push(hyphenSpace);
+ });
+ dsFoldCache.set(base,out);
+ return out;
+}
+/* Long text fields (meaning/example) only need expand+strip variants. */
+function dsFoldText(s){
+ const base=dsNorm(s);
+ return [base.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss"),
+  base.replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss")];
+}
+function dsCap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+/* Comparative + superlative forms (with adjective endings) for one pair. */
+function dsCompForms(comp,superBase,add){
+ if(comp){
+  add(comp);
+  ["e","en","em","er","es"].forEach(end=>add(comp+end));
+ }
+ if(superBase){
+  const stem=superBase.replace(/e$/,"");
+  add(superBase);
+  ["en","em","er","es"].forEach(end=>add(stem+end));
+  add("am "+stem+"en");
+ }
+}
+const DS_MANUAL_COMP={
+ "gut":["besser","beste"],"besser":[null,"beste"],
+ "viel":["mehr","meiste"],"mehr":[null,"meiste"],
+ "wenig":["weniger","wenigste"],"gern":["lieber","liebste"],"lieber":[null,"liebste"],
+ "bald":["eher","eheste"],"hoch":["höher","höchste"],"nah":["näher","nächste"],
+ "groß":["größer","größte"],"alt":["älter","älteste"],"jung":["jünger","jüngste"],
+ "kalt":["kälter","kälteste"],"warm":["wärmer","wärmste"],"lang":["länger","längste"],
+ "kurz":["kürzer","kürzeste"],"stark":["stärker","stärkste"],"schwach":["schwächer","schwächste"],
+ "gesund":["gesünder","gesündeste"],"klug":["klüger","klügste"],
+ "oft":["öfter","öfteste"],"früh":["früher","früheste"],"früher":[null,"früheste"],
+ "spät":["später","späteste"],"später":[null,"späteste"],"weit":["weiter","weiteste"]
+};
+const DS_NO_COMP=new Set(["geöffnet","geschlossen","besetzt","verheiratet","ledig","geboren",
+ "tot","verboten","arbeitslos","bar","fit","international","kulturell","männlich","weiblich",
+ "automatisch","schriftlich","bargeldlos","kostenlos","kostenfrei","bereit","einverstanden",
+ "zuständig","erforderlich","allein","kaputt","schwanger","nötig"]);
+function dsAdjForms(word,add){
+ /* Adjective endings: große / großen / großem / großer / großes -> groß.
+    Exact generated forms only, so short words do not over-match. */
+ if(word.length>=3){
+  let stem=word;
+  if(/el$/.test(word))stem=word.slice(0,-2)+"l";       /* dunkel -> dunkle */
+  else if(/uer$/.test(word))stem=word.slice(0,-3)+"ur"; /* teuer -> teure */
+  else if(/e$/.test(word))stem=word.slice(0,-1);        /* leise -> leisen */
+  ["e","en","em","er","es"].forEach(end=>add(stem+end));
+ }
+ const manual=DS_MANUAL_COMP[word];
+ if(manual){dsCompForms(manual[0],manual[1],add);return}
+ if(DS_NO_COMP.has(word)||word.length<3)return;
+ let stem=word;
+ if(/el$/.test(word))stem=word.slice(0,-2)+"l";        /* dunkel -> dunkler */
+ else if(/uer$/.test(word))stem=word.slice(0,-3)+"ur"; /* teuer -> teurer */
+ else if(/e$/.test(word))stem=word.slice(0,-1);        /* leise -> leiser */
+ const comp=stem+"er";
+ const superStem=/[sßxztd]$/.test(stem)?stem+"este":stem+"ste"; /* heißeste, schnellste */
+ dsCompForms(comp,superStem,add);
+}
+const DS_PERSONS=[["ich","mich"],["du","dich"],["er","sich"],["wir","uns"],["ihr","euch"],["sie","sich"]];
+const DS_REFL=new Set(["mich","dich","sich","uns","euch"]);
+function dsPraetParadigm(p){
+ if(/ete$/.test(p)){const s=p.slice(0,-3);return [s+"ete",s+"etest",s+"ete",s+"eten",s+"etet",s+"eten"]}
+ if(/te$/.test(p)){const s=p.slice(0,-2);return [p,s+"test",p,s+"ten",s+"tet",s+"ten"]}
+ const du=/[td]$/.test(p)?p+"est":(/[sßxz]$/.test(p)?p+"t":p+"st"); /* tat->tatest, las->last, ging->gingst */
+ const ihr=/[td]$/.test(p)?p+"et":p+"t";                              /* hieltet, gingt, wart */
+ return [p,du,p,p+"en",ihr,p+"en"];                                   /* war/warst/waren, ging/gingen */
+}
+function dsVerbForms(w,add){
+ const t=VERB_TABLES[w[2]];if(!t)return;
+ const prefix=t.separable?t.separablePrefix:null;
+ const coreInf=t.infinitive.replace(/^sich /,"");
+ add(coreInf);add(t.infinitive);
+ if(t.reflexive)add("sich "+coreInf);
+ /* Infinitive with zu: zu fahren, aufzustehen, sich anzumelden. */
+ if(prefix&&coreInf.startsWith(prefix+" "))add(prefix+" zu "+coreInf.slice(prefix.length+1));
+ else if(prefix&&coreInf.startsWith(prefix))add((t.reflexive?"sich ":"")+prefix+"zu"+coreInf.slice(prefix.length));
+ else add("zu "+coreInf);
+ const addPhrase=(form,pronoun)=>{
+  if(!form||form==="—")return;
+  const clean=form.replace(/!$/,"");
+  add(clean);
+  if(pronoun)add(pronoun+" "+clean);
+  const tokens=clean.split(" ");
+  const noRefl=tokens.filter(x=>!DS_REFL.has(x.toLowerCase()));
+  if(noRefl.length&&noRefl.join(" ")!==clean)add(noRefl.join(" "));
+  if(noRefl.length>1)add(noRefl[0]); /* steht (auf) -> aufstehen, freut (sich) */
+  if(prefix&&noRefl.length>1&&noRefl[noRefl.length-1]===prefix)
+   add(prefix+noRefl.slice(0,-1).join(" ")); /* Nebensatz: dass er aufsteht */
+ };
+ /* Präsens: every person, with and without pronoun (er fährt / fährt). */
+ DS_PERSONS.forEach(([pronoun],i)=>{
+  const form=t.praesens[pronoun];
+  addPhrase(form,pronoun);
+  if(pronoun==="er"){addPhrase(form,"sie");addPhrase(form,"es")}
+  if(pronoun==="sie")addPhrase(form,"Sie");
+ });
+ /* Präteritum: paradigm derived from the ich form (ging/gingst/gingen...). */
+ const praetTokens=t.praeteritumIch.replace(/^(ich|es) /,"").split(" ")
+  .filter(x=>!DS_REFL.has(x));
+ if(prefix&&praetTokens[praetTokens.length-1]===prefix)praetTokens.pop();
+ const praetCore=praetTokens.join(" ");
+ if(praetCore&&praetCore!=="—"){
+  dsPraetParadigm(praetCore).forEach((core,i)=>{
+   const parts=[core];
+   if(t.reflexive)parts.push(DS_PERSONS[i][1]);
+   if(prefix)parts.push(prefix);
+   addPhrase(parts.join(" "),DS_PERSONS[i][0]);
+  });
+ }
+ /* Konjunktiv II: distinct forms (wäre/hätte/könnte) get a full paradigm;
+    würde + infinitive is indexed as a phrase only, never bare "würde". */
+ const konj=t.konjunktiv2Ich.replace(/^(ich|es) /,"");
+ if(konj.startsWith("würde ")){
+  const rest=konj.slice("würde ".length).split(" ");
+  ["würde","würdest","würde","würden","würdet","würden"].forEach((form,i)=>{
+   const tail=rest.map(x=>DS_REFL.has(x)?DS_PERSONS[i][1]:x).join(" ");
+   add(form+" "+tail);add(DS_PERSONS[i][0]+" "+form+" "+tail);
+  });
+ }else if(konj&&konj!=="—"){
+  const stem=konj.replace(/e$/,"");
+  const du=stem+(/[td]$/.test(stem)?"est":"st"); /* könntest, wärst, hättest */
+  const ihr=stem+(/[td]$/.test(stem)?"et":"t");  /* könntet, wärt */
+  [konj,du,konj,stem+"en",ihr,stem+"en"].forEach((form,i)=>{
+   add(form);add(DS_PERSONS[i][0]+" "+form);
+  });
+ }
+ /* Imperativ du/ihr from the table, plus the Sie form. */
+ addPhrase(t.imperativDu);addPhrase(t.imperativIhr);
+ let restInf=coreInf;
+ if(prefix&&coreInf.startsWith(prefix+" "))restInf=coreInf.slice(prefix.length+1);
+ else if(prefix&&coreInf.startsWith(prefix))restInf=coreInf.slice(prefix.length);
+ add(dsCap(restInf)+" Sie"+(t.reflexive?" sich":"")+(prefix?" "+prefix:""));
+ /* Partizip II: gefahren, aufgestanden, (spazieren) gegangen. */
+ if(t.partizip2&&t.partizip2!=="—"){
+  add(t.partizip2);
+  const parts=t.partizip2.split(" ");
+  if(parts.length>1)add(parts[parts.length-1]);
+ }
+}
+const DS_NOUN_MANUAL={
+ "Herr":{oblique:"Herrn",genitive:["Herrn"]},
+ "Name":{oblique:"Namen",genitive:["Namens","Namen"]},
+ "Vorname":{oblique:"Vornamen",genitive:["Vornamens","Vornamen"]},
+ "Familienname":{oblique:"Familiennamen",genitive:["Familiennamens","Familiennamen"]},
+ "Buchstabe":{oblique:"Buchstaben",genitive:["Buchstabens","Buchstaben"]},
+ "Herz":{oblique:"Herzen",genitive:["Herzens","Herzen"]},
+ "See":{oblique:"See",genitive:["Sees"]}
+};
+function dsNounForms(w,add){
+ const art=w[1],word=w[2];
+ const plural=w[3]&&w[3].startsWith("die ")?w[3].slice(4):null;
+ const manual=DS_NOUN_MANUAL[word];
+ /* Weak masculine nouns (der Student -> den Studenten): plural is word+n/en,
+    except -or/-el nouns and a few irregulars handled above/by exclusion. */
+ const weak=!manual&&art==="der"&&plural&&(plural===word+"n"||plural===word+"en")
+  &&!/(or|el)$/.test(word)&&word!=="Schmerz";
+ const oblique=manual?manual.oblique:(weak?plural:word);
+ let genitives;
+ if(manual)genitives=manual.genitive;
+ else if(art==="die")genitives=[word];                 /* der Tür */
+ else if(weak)genitives=[plural];                     /* des Studenten */
+ else if(/[sßxz]$/.test(word)){
+  genitives=[word+"es"];                              /* des Buses, des Passes */
+  if(/[^s]s$/.test(word))genitives.push(word.slice(0,-1)+"sses"); /* des Busses */
+ }else genitives=[word+"s",word+"es"];                 /* des Autos / des Kindes */
+ const definite={der:["der","den","dem","des"],die:["die","die","der","der"],das:["das","das","dem","des"]}[art];
+ const indefinite={der:["ein","einen","einem","eines"],die:["eine","eine","einer","einer"],das:["ein","ein","einem","eines"]}[art];
+ if(definite){
+  [definite,indefinite].forEach(articles=>{
+   add(articles[0]+" "+word);
+   add(articles[1]+" "+oblique);
+   add(articles[2]+" "+oblique);
+   genitives.forEach(g=>add(articles[3]+" "+g));
+  });
+ }
+ genitives.forEach(g=>{if(g!==word)add(g)});
+ if(oblique!==word)add(oblique);
+ if(plural){
+  add(plural);add("die "+plural);add("der "+plural); /* Autos, die Autos, der Autos */
+  const datPlural=/[ns]$/.test(plural)?plural:plural+"n"; /* Kindern, Tischen, Autos */
+  add(datPlural);add("den "+datPlural);
+ }
+}
+let dsIndex=null;
+function dsBuildIndex(){
+ if(dsIndex)return dsIndex;
+ dsIndex=WORDS.map((w,idx)=>{
+  const type=wordType(w);
+  const head=type==="noun"?w[1]+" "+w[2]:w[2];
+  const baseForms=[],forms=[],seen=new Set();
+  const makeAdd=(list,isBase)=>(display)=>{
+   if(!display)return;
+   const clean=String(display).trim().replace(/!$/,"");
+   if(!clean||clean==="—")return;
+   const key=(isBase?"b:":"f:")+dsNorm(clean);
+   if(seen.has(key))return;
+   seen.add(key);
+   list.push({display:clean,keys:dsFoldVariants(clean),isBase:!!isBase});
+  };
+  const addBase=makeAdd(baseForms,true),addForm=makeAdd(forms,false);
+  addBase(w[2]);
+  if(type==="noun"){addBase(w[1]+" "+w[2]);dsNounForms(w,addForm)}
+  else if(type==="verb")dsVerbForms(w,addForm);
+  else if(type==="adjective")dsAdjForms(w[2],addForm);
+  else if(type==="adverb"&&DS_MANUAL_COMP[w[2]]){
+   const m=DS_MANUAL_COMP[w[2]];dsCompForms(m[0],m[1],addForm);
+  }
+  else if(type==="number"&&w[3])addForm(w[3]);
+  return {w:w,idx:idx,head:head,baseForms:baseForms,forms:forms,
+   meaningParts:[w[4],w[5]].map(x=>dsFoldText(x)),
+   allText:dsFoldText(w.join(" "))};
+ });
+ return dsIndex;
+}
+/* Ranked Dictionary search. Tiers: 0 exact base form, 1 exact inflected
+   form, 2 base-form substring, 3 form prefix, 4 English/Burmese meaning,
+   5 any other field (detail/example, the old behaviour). Original WORDS
+   order breaks ties. Returns [{w, tier, note}] where note is the matched
+   form to show as "fährt → fahren", or null. Empty query = pool as-is. */
+function dictSearch(query,pool){
+ const q=dsNorm(query);
+ const entries=dsBuildIndex();
+ const inPool=pool?new Set(pool):null;
+ const scoped=entries.filter(e=>!inPool||inPool.has(e.w));
+ if(!q)return scoped.map(e=>({w:e.w,tier:-1,note:null}));
+ const qKeys=dsFoldVariants(q);
+ const exactIn=(form)=>form.keys.some(k=>qKeys.includes(k));
+ const rawQuery=String(query).trim();
+ const queryCapital=/^[A-ZÄÖÜ]/.test(rawQuery);
+ /* Among folded-equal forms prefer the exact spelling (größer, not großer;
+    hätte, not hatte), then matching capitalisation (großen adj. vs Größen). */
+ const matchSub=(display)=>(dsNorm(display)===q?0:2)
+  +(!q.includes(" ")&&!display.includes(" ")&&(/^[A-ZÄÖÜ]/.test(display)!==queryCapital)?1:0);
+ const pickExact=(list)=>{
+  const cands=list.filter(exactIn);
+  if(!cands.length)return null;
+  const score=(f)=>matchSub(f.display);
+  return cands.reduce((best,f)=>score(f)<score(best)?f:best,cands[0]);
+ };
+ const results=[];
+ scoped.forEach(e=>{
+  let tier=null,note=null,sub=0;
+  const baseExact=pickExact(e.baseForms);
+  const formExact=baseExact?null:pickExact(e.forms);
+  if(baseExact){
+   tier=0;sub=matchSub(baseExact.display);
+   /* Folded spelling only (tur -> die Tür, strasse -> die Straße): show it. */
+   if(dsNorm(baseExact.display)!==q)note=baseExact.display;
+  }else if(formExact){
+   tier=1;note=formExact.display;sub=matchSub(formExact.display);
+  }else{
+   const baseHit=e.baseForms.find(f=>f.keys.some(k=>qKeys.some(qk=>qk.length>=2&&k.includes(qk))));
+   if(baseHit){
+    tier=2;
+    sub=baseHit.keys.some(k=>qKeys.some(qk=>k.startsWith(qk)))?0:1;
+   }else{
+    const formHit=q.length>=3?e.forms.find(f=>f.keys.some(k=>qKeys.some(qk=>qk.length>=3&&k.startsWith(qk)))):null;
+    if(formHit){tier=3;note=formHit.display}
+    else if(e.meaningParts.some(parts=>parts.some(k=>qKeys.some(qk=>k.includes(qk))))){
+     tier=4;
+     sub=e.meaningParts.some(parts=>parts.some(k=>qKeys.some(qk=>k===qk||k.startsWith(qk+" ")||k.startsWith(qk+"/"))))?0:1;
+    }
+    else if(e.allText.some(k=>qKeys.some(qk=>k.includes(qk))))tier=5;
+   }
+  }
+  if(tier!==null)results.push({w:e.w,tier:tier,sub:sub,idx:e.idx,
+   note:note&&dsNorm(note)!==dsNorm(e.head)?note:null,head:e.head});
+ });
+ const kept=results.some(r=>r.tier<=4)?results.filter(r=>r.tier<=4):results;
+ kept.sort((a,b)=>a.tier-b.tier||a.sub-b.sub||a.idx-b.idx);
+ return kept;
+}
+/* FORM-SEARCH-END */
+
+
 function vtFormHtml(form,t,stem){
  form=String(form||"—");
  let core=form,suffix="";
@@ -302,13 +607,14 @@ function bindVerbTables(root){
  });
 }
 
-function wordCard(w,mode){
+function wordCard(w,mode,matchNote){
  const [level,art,word,plural,en,my,ex]=w;const exMy=w[8]||"";const type=wordType(w);const key=art+" "+word;const isKnown=!!known[key];
  const title=type==="noun"?`<span class="${art}">${art}</span> ${esc(word)}`:esc(word);
  const detail=`${detailLabel(w)}: ${esc(plural)}`;
  const speakText=(type==="noun"?art+" ":"")+word+". "+ex;
  return `<article class="word"><div><span class="pill">${level}</span> <span class="pill">${type}</span></div>
  <h3 style="margin:.4em 0">${title}</h3>
+ ${matchNote?`<p class="form-note">${esc(matchNote)} → ${esc(type==="noun"?art+" "+word:word)}</p>`:""}
  <p class="muted">${detail}<br>${esc(en)} · ${esc(my)}</p>
  <p>${esc(ex)}${exMy?`<br><small class="muted">${esc(exMy)}</small>`:""}</p>
  <div class="row"><button class="secondary" data-speak="${esc(speakText)}" aria-label="Listen to ${esc(word)}">🔊 Listen</button>
@@ -388,9 +694,12 @@ function vocabPagerHTML(page,pages,total,start,end){
 }
 function renderVocab(opts){
  if(opts&&opts.resetPage)vocabPage=1;
- const q=($("#vocabSearch").value||"").toLowerCase();
+ const q=($("#vocabSearch").value||"").trim();
  const scope=levelScope(vocabFilter);
- const list=scope.filter(w=>(vocabType==="ALL"||typeGroup(w)===vocabType)&&(!savedOnly||savedWords[wordKey(w)])&&(!q||w.join(" ").toLowerCase().includes(q)));
+ const pool=scope.filter(w=>(vocabType==="ALL"||typeGroup(w)===vocabType)&&(!savedOnly||savedWords[wordKey(w)]));
+ const matches=dictSearch(q,pool);
+ const list=matches.map(m=>m.w);
+ const noteByWord=new Map(matches.map(m=>[m.w,m.note]));
  paintTypeChips("[data-vocab-type]",vocabFilter);
  const savedCount=scope.filter(w=>savedWords[wordKey(w)]).length;
  const chip=$("#savedChip");if(chip){chip.textContent="Saved · သိမ်းပြီး ("+savedCount+")";chip.setAttribute("aria-pressed",String(savedOnly))}
@@ -401,7 +710,7 @@ function renderVocab(opts){
  const end=Math.min(list.length,vocabPage*VOCAB_PAGE_SIZE);
  const pageList=list.slice(start?start-1:0,end);
  const showing=$("#vocabShowing");if(showing)showing.textContent=list.length?("Page "+vocabPage+" of "+pages+" · showing "+start+"–"+end+" of "+list.length+" words"):("Showing 0 of "+scope.length+" words");
- $("#vocab").innerHTML=pageList.length?pageList.map(w=>wordCard(w,"dictionary")).join(""):(savedOnly?'<p class="muted">No saved words here yet. Tap Save on a word to keep it here.</p>':'<p class="muted">No words found.</p>');
+ $("#vocab").innerHTML=pageList.length?pageList.map(w=>wordCard(w,"dictionary",noteByWord.get(w))).join(""):(savedOnly&&!q?'<p class="muted">No saved words here yet. Tap Save on a word to keep it here.</p>':'<p class="muted">No words found. Check the spelling, or try the base form (for example <b>fahren</b> instead of <b>fährt</b>, <b>das Auto</b> instead of <b>Autos</b>). You can also search in English or Burmese.</p>');
  const pagerHTML=vocabPagerHTML(vocabPage,pages,list.length,start,end);
  ["#vocabPagerTop","#vocabPagerBottom"].forEach(sel=>{
   const el=$(sel);if(!el)return;el.innerHTML=pagerHTML;
