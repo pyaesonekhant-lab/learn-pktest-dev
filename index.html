@@ -332,6 +332,10 @@ function showTab(name){
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 renderStats();renderToday();renderFlash();showTab((location.hash||"#home").slice(1));
 </script>
+<footer class="card" style="margin-top:16px">
+<h2>Sources &amp; copyright · အရင်းအမြစ်</h2>
+<p class="muted"><small>Personal, non-commercial learning project by Pyae Sone Khant. The A1 word selection is based on the publicly available <a href="https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf" target="_blank" rel="noopener">Goethe-Zertifikat A1 Wortliste</a> (Goethe-Institut). German words themselves are common vocabulary; English and Burmese meanings, example sentences, design and code on this site were written for this project. This site is not affiliated with, sponsored or endorsed by the Goethe-Institut, and no Goethe-Institut logo or PDF is reproduced here. Rights in the original word list remain with its respective owner. If you are a rights holder and believe content here should be removed or credited differently, please contact the site owner and it will be reviewed promptly.</small></p>
+</footer>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))}</script>
 </body>
 </html>

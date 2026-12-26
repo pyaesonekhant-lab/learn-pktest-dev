@@ -1,0 +1,11 @@
+Sources & copyright — learn.pktest.dev
+
+Personal, non-commercial learning project by Pyae Sone Khant.
+A1 word selection is based on the publicly available Goethe-Zertifikat A1 Wortliste
+(Goethe-Institut): https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf
+
+German words are common vocabulary. English/Burmese meanings, example sentences,
+design and code were written for this project. This site is not affiliated with,
+sponsored or endorsed by the Goethe-Institut. No Goethe-Institut logo or PDF is
+reproduced. Rights in the original word list remain with its respective owner.
+Rights holders may contact the site owner for correction or removal.
