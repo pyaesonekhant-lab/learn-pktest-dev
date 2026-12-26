@@ -1,6 +1,6 @@
 Sources & copyright — learn.pktest.dev
 
-Personal, non-commercial learning project by Pyae Sone Khant.
+Personal, non-commercial learning project.
 A1 word selection is based on the publicly available Goethe-Zertifikat A1 Wortliste
 (Goethe-Institut): https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf
 
