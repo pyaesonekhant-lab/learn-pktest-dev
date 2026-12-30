@@ -275,6 +275,17 @@ button,input,select{min-height:44px}
   background:var(--surface);color:var(--text);font-family:var(--font);font-size:1.125rem}
 .typing-input:focus{border-color:var(--accent);outline:3px solid var(--focus);outline-offset:1px}
 .flash-empty{max-width:480px}
+.replace-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;
+  justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  background:rgb(0 0 0/.45)}
+.replace-modal[hidden]{display:none}
+.replace-dialog{width:100%;max-width:448px;background:var(--surface);
+  border:1px solid var(--border);border-top:2px solid var(--accent);
+  border-radius:var(--radius);box-shadow:0 12px 32px rgb(32 38 34/.22);padding:24px 20px}
+.replace-dialog h2{border:0;padding:0;margin:.1em 0 .4em}
+.replace-actions{display:grid;gap:10px;margin-top:20px}
+.replace-actions button{width:100%;padding:12px 16px}
+@media(min-width:640px){.replace-modal{align-items:center}.replace-dialog{padding:28px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
@@ -293,18 +304,18 @@ button,input,select{min-height:44px}
 <header>
 <div class="head-meta"><span>German grammar and vocabulary</span><span class="num">A1–B1 · 2244 words</span></div>
 <h1>German Grammar Practice A1–B1</h1>
-<p class="sub">Deutsch üben · အင်္ဂလိပ် · မြန်မာ</p>
+<p class="sub"><span lang="de">Deutsch üben</span> · <span lang="my"><span lang="my">အင်္ဂလိပ် · မြန်မာ</span></span></p>
 </header>
 <main>
 <div class="tab-panel" data-panel="home" id="homeContinue"></div>
 <section class="card tab-panel review-card" data-panel="home" aria-label="Review due today">
-<h2 id="reviewDueTitle">Review due today: 0 · ဒီနေ့ ပြန်လေ့ကျင့်ရန်</h2>
+<h2 id="reviewDueTitle">Review due today: 0 · <span lang="my">ဒီနေ့ ပြန်လေ့ကျင့်ရန်</span></h2>
 <p class="muted">Difficult words and missed answers return after 1, 3, 7, 14 and 30 days. A miss sends the item back to tomorrow. Saved on this device only.</p>
 <p class="muted num" id="reviewDueBreakdown">0 words · 0 questions</p>
 <button id="startReviewHome" disabled>Nothing due</button>
 </section>
 <section class="card tab-panel" data-panel="home" aria-label="Your progress">
-<h2>Your progress · သင့်တိုးတက်မှု</h2>
+<h2>Your progress · <span lang="my">သင့်တိုးတက်မှု</span></h2>
 <div class="stats">
 <div class="stat"><b id="stAnswered">0</b>Answered</div>
 <div class="stat"><b id="stAccuracy">—</b>Accuracy</div>
@@ -316,8 +327,8 @@ button,input,select{min-height:44px}
 </section>
 
 <section class="card tab-panel" data-panel="home" aria-label="Five words for this 3-hour block">
-<h2>5 words for now · အခု ၃ နာရီအတွက် စကားလုံး ၅ လုံး</h2>
-<p id="daily-level-label" style="margin:.4em 0 0;font-weight:600">Daily words level · နေ့စဉ်စကားလုံး အဆင့်</p>
+<h2>5 words for now · <span lang="my">အခု ၃ နာရီအတွက် စကားလုံး ၅ လုံး</span></h2>
+<p id="daily-level-label" style="margin:.4em 0 0;font-weight:600">Daily words level · <span lang="my">နေ့စဉ်စကားလုံး အဆင့်</span></p>
 <div class="level-select" role="group" aria-labelledby="daily-level-label"><button type="button" data-daily-level="Mixed" aria-label="Show Mixed daily words" aria-pressed="true">Mixed</button><button type="button" data-daily-level="A1" aria-label="Show A1 daily words" aria-pressed="false">A1</button><button type="button" data-daily-level="A2" aria-label="Show A2 daily words" aria-pressed="false">A2</button><button type="button" data-daily-level="B1" aria-label="Show B1 daily words" aria-pressed="false">B1</button></div>
 <p class="muted" id="todayWordsNote"></p>
 <div id="todayWords" class="grid"></div>
@@ -333,15 +344,15 @@ button,input,select{min-height:44px}
 </section>
 
 <section class="card tab-panel" data-panel="dictionary" aria-label="Vocabulary" hidden>
-<h2>Vocabulary · စကားလုံးများ (2244)</h2>
-<p><span class="der">der</span> masculine · <span class="die">die</span> feminine · <span class="das">das</span> neuter</p>
+<h2>Vocabulary · <span lang="my">စကားလုံးများ</span> (2244)</h2>
+<p><span class="der" lang="de">der</span> masculine · <span class="die" lang="de">die</span> feminine · <span class="das" lang="de">das</span> neuter</p>
 <div class="dict-search"><input type="search" id="vocabSearch" maxlength="60" placeholder="Search fährt, Autos, English or Burmese · ရှာရန်" aria-label="Search vocabulary"></div>
 <div class="row" style="margin:10px 0" role="group" aria-label="Level filter">
 <button class="secondary" data-filter="ALL" aria-pressed="true">All (2244)</button>
 <button class="secondary" data-filter="A1" aria-pressed="false">A1 (644)</button>
 <button class="secondary" data-filter="A2" aria-pressed="false">A2 (1580)</button>
 <button class="secondary" data-filter="B1" aria-pressed="false">B1 (20)</button>
-<button class="secondary" id="savedChip" aria-pressed="false">Saved · သိမ်းပြီး (0)</button>
+<button class="secondary" id="savedChip" aria-pressed="false">Saved · <span lang="my">သိမ်းပြီး</span> (0)</button>
 </div>
 <p class="muted" id="vocabShowing"></p>
 <div class="row" style="margin:10px 0" role="group" aria-label="Word type filter">
@@ -357,7 +368,7 @@ button,input,select{min-height:44px}
 </section>
 
 <section class="card tab-panel" data-panel="words" aria-label="Flashcards" hidden>
-<h2>Flashcards · ကတ်ပြားများ</h2>
+<h2>Flashcards · <span lang="my">ကတ်ပြားများ</span></h2>
 <div class="row flash-filters" role="group" aria-label="Flashcard level filter">
 <button class="secondary" data-flash-filter="ALL" aria-pressed="true">All (2244)</button>
 <button class="secondary" data-flash-filter="A1" aria-pressed="false">A1 (644)</button>
@@ -371,7 +382,7 @@ button,input,select{min-height:44px}
 <button class="secondary" data-flash-type="adjective" aria-pressed="false">Adjectives (278)</button>
 <button class="secondary" data-flash-type="advphrase" aria-pressed="false">Adverbs &amp; phrases (279)</button>
 </div>
-<div class="row flash-filters" role="group" aria-label="Flashcard deck filter"><button class="secondary" data-flash-deck="ALL" aria-pressed="true">All (2244)</button><button class="secondary" data-flash-deck="SAVED" aria-pressed="false">Saved · သိမ်းပြီး (0)</button><button class="secondary" data-flash-deck="LEARNING" aria-pressed="false">Still learning · လေ့လာနေဆဲ (0)</button><button class="secondary" data-flash-deck="DUE" aria-pressed="false">Due review · ပြန်လေ့ကျင့်ရန် (0)</button></div>
+<div class="row flash-filters" role="group" aria-label="Flashcard deck filter"><button class="secondary" data-flash-deck="ALL" aria-pressed="true">All (2244)</button><button class="secondary" data-flash-deck="SAVED" aria-pressed="false">Saved · <span lang="my">သိမ်းပြီး</span> (0)</button><button class="secondary" data-flash-deck="LEARNING" aria-pressed="false">Still learning · <span lang="my">လေ့လာနေဆဲ</span> (0)</button><button class="secondary" data-flash-deck="DUE" aria-pressed="false">Due review · <span lang="my">ပြန်လေ့ကျင့်ရန်</span> (0)</button></div>
 <div class="flash" id="flashCard"></div>
 <div class="row" style="margin-top:12px;justify-content:center">
 <button class="secondary" id="flashPrev">← Prev</button>
@@ -381,32 +392,40 @@ button,input,select{min-height:44px}
 </div>
 </section>
 <section class="card tab-panel" data-panel="grammar" aria-label="Grammar" hidden>
-<h2>Grammar · သဒ္ဒါ</h2>
-<p>Konnektoren — the 28 connectors, grouped by one question: <b>where does the verb go?</b> ဆက်စပ်စကားလုံး ၂၈ လုံးကို ကြိယာ ဘယ်နေရာမှာ နေသလဲ ဆိုတဲ့ မေးခွန်းနဲ့ အုပ်စုခွဲထားပါတယ်။ Ones marked <b>B1 bonus</b> go beyond core A2 — learn the A2 core first. The verb is <b class="g-verb">gold</b> in every example.</p>
-<h3>Verb-position map · ကြိယာနေရာ မြေပုံ</h3>
+<h2>Grammar · <span lang="my">သဒ္ဒါ</span></h2>
+<p>Konnektoren — the 28 connectors, grouped by one question: <b>where does the verb go?</b> <span lang="my">ဆက်စပ်စကားလုံး ၂၈ လုံးကို ကြိယာ ဘယ်နေရာမှာ နေသလဲ ဆိုတဲ့ မေးခွန်းနဲ့ အုပ်စုခွဲထားပါတယ်။</span> Ones marked <b>B1 bonus</b> go beyond core A2 — learn the A2 core first. The verb is <b class="g-verb">gold</b> in every example.</p>
+<h3>Verb-position map · <span lang="my">ကြိယာနေရာ မြေပုံ</span></h3>
 <div class="g-map-grid">
-<button class="g-map" data-goto="g-sec-1" aria-label="Go to 1 · Nebensatz — verb to the end"><span class="g-map-title">1 · Nebensatz — verb to the end</span><span class="g-map-my">အမှီဝါကျ — ကြိယာ အဆုံးမှာ</span><span class="row"><span class="g-badge">Verb → END</span><span class="muted">12 connectors</span></span></button>
-<button class="g-map" data-goto="g-sec-2" aria-label="Go to 2 · Hauptsatz, Position 0 — nothing moves"><span class="g-map-title">2 · Hauptsatz, Position 0 — nothing moves</span><span class="g-map-my">ပင်မဝါကျ — ဘာမှ မရွေ့ဘူး</span><span class="row"><span class="g-badge">Verb stays 2nd</span><span class="muted">5 connectors</span></span></button>
-<button class="g-map" data-goto="g-sec-3" aria-label="Go to 3 · Konjunktionaladverb, Position 1 — verb right after"><span class="g-map-title">3 · Konjunktionaladverb, Position 1 — verb right after</span><span class="g-map-my">ကြိယာဝိသေသန ဆက်စပ်စကားလုံး — ကြိယာ ချက်ချင်းနောက်</span><span class="row"><span class="g-badge">Verb → right after it</span><span class="muted">3 connectors</span></span></button>
-<button class="g-map" data-goto="g-sec-4" aria-label="Go to 4 · Infinitivsatz — zu + infinitive at the end"><span class="g-map-title">4 · Infinitivsatz — zu + infinitive at the end</span><span class="g-map-my">Infinitiv ဝါကျ — zu + မူလကြိယာ အဆုံးမှာ</span><span class="row"><span class="g-badge">zu + Infinitiv → END</span><span class="muted">3 connectors</span></span></button>
-<button class="g-map" data-goto="g-sec-5" aria-label="Go to 5 · Zweiteilige Konnektoren — pairs"><span class="g-map-title">5 · Zweiteilige Konnektoren — pairs</span><span class="g-map-my">အတွဲလိုက် ဆက်စပ်စကားလုံးများ</span><span class="row"><span class="g-badge">Two parts, one pair</span><span class="muted">5 connectors</span></span></button>
+<button class="g-map" data-goto="g-sec-1" aria-label="Go to 1 · Nebensatz — verb to the end"><span class="g-map-title" lang="en">1 · Nebensatz — verb to the end</span><span class="g-map-my" lang="my"><span lang="my">အမှီဝါကျ — ကြိယာ အဆုံးမှာ</span></span><span class="row"><span class="g-badge">Verb → END</span><span class="muted">12 connectors</span></span></button>
+<button class="g-map" data-goto="g-sec-2" aria-label="Go to 2 · Hauptsatz, Position 0 — nothing moves"><span class="g-map-title" lang="en">2 · Hauptsatz, Position 0 — nothing moves</span><span class="g-map-my" lang="my"><span lang="my">ပင်မဝါကျ — ဘာမှ မရွေ့ဘူး</span></span><span class="row"><span class="g-badge">Verb stays 2nd</span><span class="muted">5 connectors</span></span></button>
+<button class="g-map" data-goto="g-sec-3" aria-label="Go to 3 · Konjunktionaladverb, Position 1 — verb right after"><span class="g-map-title" lang="en">3 · Konjunktionaladverb, Position 1 — verb right after</span><span class="g-map-my" lang="my"><span lang="my">ကြိယာဝိသေသန ဆက်စပ်စကားလုံး — ကြိယာ ချက်ချင်းနောက်</span></span><span class="row"><span class="g-badge">Verb → right after it</span><span class="muted">3 connectors</span></span></button>
+<button class="g-map" data-goto="g-sec-4" aria-label="Go to 4 · Infinitivsatz — zu + infinitive at the end"><span class="g-map-title" lang="en">4 · Infinitivsatz — zu + infinitive at the end</span><span class="g-map-my" lang="my">Infinitiv <span lang="my">ဝါကျ</span> — zu + <span lang="my">မူလကြိယာ အဆုံးမှာ</span></span><span class="row"><span class="g-badge">zu + Infinitiv → END</span><span class="muted">3 connectors</span></span></button>
+<button class="g-map" data-goto="g-sec-5" aria-label="Go to 5 · Zweiteilige Konnektoren — pairs"><span class="g-map-title" lang="en">5 · Zweiteilige Konnektoren — pairs</span><span class="g-map-my" lang="my"><span lang="my">အတွဲလိုက် ဆက်စပ်စကားလုံးများ</span></span><span class="row"><span class="g-badge">Two parts, one pair</span><span class="muted">5 connectors</span></span></button>
 </div>
-<div class="g-acc" id="g-sec-1"><button class="g-acc-head" data-acc="g-body-1" aria-expanded="true" aria-label="Close 1 · Nebensatz — verb to the end"><span><b>1 · Nebensatz — verb to the end</b><br><span class="muted">အမှီဝါကျ — ကြိယာ အဆုံးမှာ · 12 connectors</span></span><span class="g-toggle">−</span></button><div class="g-acc-body" id="g-body-1"><p class="g-formula" aria-label="Sentence pattern: Hauptsatz , Konnektor Subjekt … Verb"><span class="g-chip">Hauptsatz</span> <span class="g-arrow">→</span> <span class="g-chip">,</span> <span class="g-arrow">→</span> <span class="g-chip">Konnektor</span> <span class="g-arrow">→</span> <span class="g-chip">Subjekt</span> <span class="g-arrow">→</span> <span class="g-chip">…</span> <span class="g-arrow">→</span> <span class="g-chip g-chip-gold">Verb</span></p><p>These connectors start a subordinate clause (Nebensatz). The conjugated (finite) verb leaves position 2 and goes to the end of its clause — after any infinitive or Partizip II: …, weil ich morgen arbeiten muss. A comma separates the two clauses: before the connector when the Nebensatz follows (…, weil …), and after the Nebensatz when it comes first (Weil …, …). A fronted Nebensatz counts as position 1 of the whole sentence, so the main-clause verb comes immediately after that comma, in position 2.</p><p class="muted">ဒီ ဆက်စပ်စကားလုံးတွေနဲ့ စတဲ့ အမှီဝါကျ (Nebensatz) မှာ အဓိကကြိယာ (finite verb) က ဒုတိယနေရာမှာ မနေတော့ဘဲ ဝါကျ အဆုံးကို သွားပါတယ် — Infinitive သို့မဟုတ် Partizip II ရှိရင် အဲဒါတွေရဲ့ နောက်မှာ နေပါတယ်။ ကော်မာ (,) က ဝါကျနှစ်ပိုင်းကို ခွဲပေးပါတယ် — Nebensatz က နောက်ကလာရင် Konnektor ရဲ့ ရှေ့မှာ၊ Nebensatz က အရင်လာရင် သူ့ရဲ့ နောက်မှာ ထားပါတယ်။ အရင်လာတဲ့ Nebensatz က ဝါကျတစ်ခုလုံးရဲ့ Position 1 ဖြစ်လို့ Hauptsatz ရဲ့ ကြိယာက ကော်မာပြီးတာနဲ့ ချက်ချင်း Position 2 မှာ လာပါတယ်။</p><p class="g-chant">“weil, dass, ob, wenn — verb to the end!”</p><div class="g-row"><p class="g-word">weil <span class="g-meaning">because · အကြောင်းကတော့ / -လို့</span></p><p class="g-ex">Ich bleibe heute zu Hause, weil ich müde <b class="g-verb">bin</b>.</p><p class="g-exmy">ဒီနေ့ ပင်ပန်းလို့ အိမ်မှာပဲ နေတယ်။</p><p class="g-note">weil vs denn: both mean “because”, but weil sends the verb to the end, denn does not (see section 2).</p></div><div class="g-row"><p class="g-word">dass <span class="g-meaning">that · -တယ်ဆိုတာ / -ကြောင်း</span></p><p class="g-ex">Ich denke, dass Deutsch interessant <b class="g-verb">ist</b>.</p><p class="g-exmy">ဂျာမန်ဘာသာက စိတ်ဝင်စားဖို့ကောင်းတယ်လို့ ထင်တယ်။</p></div><div class="g-row"><p class="g-word">ob <span class="g-meaning">whether / if (indirect yes–no question) · -လား / ဟုတ်မဟုတ် (သွယ်ဝိုက်မေးခွန်း)</span></p><p class="g-ex">Ich weiß nicht, ob der Bus heute <b class="g-verb">kommt</b>.</p><p class="g-exmy">ဒီနေ့ ဘတ်စ်ကား လာမလား ငါ မသိဘူး။</p><p class="g-note">ob turns a yes–no question into an indirect question: Kommt der Bus? → Ich weiß nicht, ob der Bus kommt. Use dass for a statement (Ich weiß, dass der Bus kommt), and a W-word for a W-question — also with the verb at the end: Ich weiß nicht, wann der Bus kommt.</p></div><div class="g-row"><p class="g-word">obwohl <span class="g-bonus">B1 bonus</span> <span class="g-meaning">although · -ပေမယ့်</span></p><p class="g-ex">Obwohl es <b class="g-verb">regnet</b>, gehen wir spazieren.</p><p class="g-exmy">မိုးရွာနေပေမယ့် လမ်းလျှောက်ထွက်ကြတယ်။</p></div><div class="g-row"><p class="g-word">wenn <span class="g-meaning">if / when (present, future, repeated) · -ရင် / -တဲ့အခါ</span></p><p class="g-ex">Wenn ich Zeit <b class="g-verb">habe</b>, lerne ich Deutsch.</p><p class="g-exmy">အချိန်ရှိရင် ဂျာမန်စာ လေ့လာတယ်။</p><p class="g-note">wenn = if, or when something happens repeatedly (present or past: Wenn ich als Kind Zeit hatte, …) or in the future. One single finished event in the past uses als.</p></div><div class="g-row"><p class="g-word">als <span class="g-meaning">when (one event in the past) · -တုန်းက / -ခဲ့တဲ့အခါ</span></p><p class="g-ex">Als ich ein Kind <b class="g-verb">war</b>, wohnte ich in Yangon.</p><p class="g-exmy">ကလေးတုန်းက ရန်ကုန်မှာ နေခဲ့တယ်။</p></div><div class="g-row"><p class="g-word">damit <span class="g-bonus">B1 bonus</span> <span class="g-meaning">so that (purpose) · -နိုင်အောင် / -ဖို့</span></p><p class="g-ex">Ich spreche langsam, damit du mich <b class="g-verb">verstehst</b>.</p><p class="g-exmy">မင်း နားလည်နိုင်အောင် ငါ ဖြည်းဖြည်းပြောတယ်။</p><p class="g-note">damit can have a different subject in each clause (ich … du). Same subject? Then um … zu also works (section 4).</p></div><div class="g-row"><p class="g-word">während <span class="g-bonus">B1 bonus</span> <span class="g-meaning">while · -နေစဉ်မှာ</span></p><p class="g-ex">Während ich <b class="g-verb">koche</b>, hört er Musik.</p><p class="g-exmy">ငါ ချက်ပြုတ်နေစဉ် သူ သီချင်းနားထောင်တယ်။</p><p class="g-note">während + clause = while (verb at the end). Do not confuse it with während + noun (during): während des Kurses — that während is a preposition, not a connector.</p></div><div class="g-row"><p class="g-word">bevor <span class="g-meaning">before · -မတိုင်ခင်</span></p><p class="g-ex">Bevor du <b class="g-verb">gehst</b>, trink bitte Wasser.</p><p class="g-exmy">မသွားခင် ရေသောက်ပါ။</p></div><div class="g-row"><p class="g-word">nachdem <span class="g-meaning">after · -ပြီးနောက်</span></p><p class="g-ex">Nachdem ich <b class="g-verb">gegessen habe</b>, gehe ich zur Arbeit.</p><p class="g-exmy">စားပြီးနောက် အလုပ်သွားတယ်။</p><p class="g-note">nachdem looks one tense back from the main clause: Perfekt + Präsens (Nachdem ich gegessen habe, gehe ich …), or Plusquamperfekt + Präteritum for two past events (Nachdem ich gegessen hatte, ging ich …). The finite verb (habe/hatte) stands last, after the Partizip II.</p></div><div class="g-row"><p class="g-word">sobald <span class="g-bonus">B1 bonus</span> <span class="g-meaning">as soon as · -တာနဲ့ ချက်ချင်း</span></p><p class="g-ex">Sobald der Bus <b class="g-verb">kommt</b>, steigen wir ein.</p><p class="g-exmy">ဘတ်စ်ကား ရောက်တာနဲ့ တက်ကြမယ်။</p></div><div class="g-row"><p class="g-word">falls <span class="g-bonus">B1 bonus</span> <span class="g-meaning">in case / if · အကယ်၍ -ခဲ့ရင်</span></p><p class="g-ex">Falls du Hilfe <b class="g-verb">brauchst</b>, ruf mich an.</p><p class="g-exmy">အကူအညီလိုရင် ငါ့ကို ဖုန်းဆက်ပါ။</p></div></div></div>
-<div class="g-acc" id="g-sec-2"><button class="g-acc-head" data-acc="g-body-2" aria-expanded="false" aria-label="Open 2 · Hauptsatz, Position 0 — nothing moves"><span><b>2 · Hauptsatz, Position 0 — nothing moves</b><br><span class="muted">ပင်မဝါကျ — ဘာမှ မရွေ့ဘူး · 5 connectors</span></span><span class="g-toggle">+</span></button><div class="g-acc-body" id="g-body-2" hidden><p class="g-formula" aria-label="Sentence pattern: Hauptsatz Konnektor (0) Position 1 Verb (2) …"><span class="g-chip">Hauptsatz</span> <span class="g-arrow">→</span> <span class="g-chip">Konnektor (0)</span> <span class="g-arrow">→</span> <span class="g-chip">Position 1</span> <span class="g-arrow">→</span> <span class="g-chip g-chip-gold">Verb (2)</span> <span class="g-arrow">→</span> <span class="g-chip">…</span></p><p>These five connectors join two main clauses and count as position 0 — they take no place in the sentence, so the clause after them keeps normal main-clause order: the verb is the second element. Usually the subject is first (…, denn ich muss …), but another element can be first instead (…, und heute übe ich …) — the verb still stays second. A comma normally stands before aber, denn and sondern; before und/oder it is usually left out between two main clauses.</p><p class="muted">ဒီ ၅ လုံးက ပင်မဝါကျ နှစ်ခုကို ဆက်ပေးပြီး Position 0 လို့ ခေါ်ပါတယ် — ဝါကျထဲမှာ နေရာ မယူတဲ့အတွက် သူတို့ရဲ့ နောက်ကဝါကျက ပုံမှန် Hauptsatz အစီအစဉ်အတိုင်းပဲ နေပါတယ် — ကြိယာက ဒုတိယအစိတ်အပိုင်း ဖြစ်ပါတယ်။ ပုံမှန်အားဖြင့် Subject က အရင်လာပေမယ့် တခြားအစိတ်အပိုင်း အရင်လာလည်း ရပါတယ် (und heute übe ich …) — ကြိယာကတော့ ဒုတိယနေရာမှာပဲ ဆက်နေပါတယ်။ aber, denn, sondern ရဲ့ ရှေ့မှာ ကော်မာ ပုံမှန်ထားပြီး und/oder ရဲ့ ရှေ့မှာတော့ ပုံမှန် မထားပါဘူး။</p><p class="g-chant">“und, aber, oder, denn, sondern — position 0, verb stays!”</p><div class="g-row"><p class="g-word">und <span class="g-meaning">and · နှင့် / ပြီးတော့</span></p><p class="g-ex">Ich lerne Deutsch und ich <b class="g-verb">übe</b> jeden Tag.</p><p class="g-exmy">ဂျာမန်စာ သင်ပြီး နေ့တိုင်း လေ့ကျင့်တယ်။</p></div><div class="g-row"><p class="g-word">aber <span class="g-meaning">but · ဒါပေမယ့်</span></p><p class="g-ex">Der Kurs ist schwer, aber er <b class="g-verb">macht</b> Spaß.</p><p class="g-exmy">သင်တန်းက ခက်ပေမယ့် ပျော်ဖို့ကောင်းတယ်။</p></div><div class="g-row"><p class="g-word">oder <span class="g-meaning">or · ဒါမှမဟုတ်</span></p><p class="g-ex">Wir fahren mit dem Bus, oder wir <b class="g-verb">gehen</b> zu Fuß.</p><p class="g-exmy">ဘတ်စ်ကားနဲ့ သွားမယ်၊ ဒါမှမဟုတ် လမ်းလျှောက်သွားမယ်။</p></div><div class="g-row"><p class="g-word">denn <span class="g-meaning">because (main clause) · အကြောင်းကတော့</span></p><p class="g-ex">Ich gehe früh schlafen, denn ich <b class="g-verb">muss</b> morgen früh <b class="g-verb">aufstehen</b>.</p><p class="g-exmy">မနက်ဖြန် စောစော ထရမှာမို့ စောစော အိပ်တယ်။</p><p class="g-note">denn = weil in meaning, but the verb stays in position 2: denn ich muss … (not: denn ich … muss).</p></div><div class="g-row"><p class="g-word">sondern <span class="g-meaning">but rather (after a negation) · မဟုတ်ဘဲ …</span></p><p class="g-ex">Er trinkt keinen Kaffee, sondern er <b class="g-verb">trinkt</b> Tee.</p><p class="g-exmy">သူ ကော်ဖီ မသောက်ဘဲ လက်ဖက်ရည် သောက်တယ်။</p><p class="g-note">sondern only after a negation (nicht / kein … , sondern …) — it corrects the first part. Exception to learn as a pair: nicht nur … , sondern auch … (not only … but also …).</p></div></div></div>
-<div class="g-acc" id="g-sec-3"><button class="g-acc-head" data-acc="g-body-3" aria-expanded="false" aria-label="Open 3 · Konjunktionaladverb, Position 1 — verb right after"><span><b>3 · Konjunktionaladverb, Position 1 — verb right after</b><br><span class="muted">ကြိယာဝိသေသန ဆက်စပ်စကားလုံး — ကြိယာ ချက်ချင်းနောက် · 3 connectors</span></span><span class="g-toggle">+</span></button><div class="g-acc-body" id="g-body-3" hidden><p class="g-formula" aria-label="Sentence pattern: Hauptsatz. deshalb / trotzdem / sonst Verb Subjekt …"><span class="g-chip">Hauptsatz.</span> <span class="g-arrow">→</span> <span class="g-chip">deshalb / trotzdem / sonst</span> <span class="g-arrow">→</span> <span class="g-chip g-chip-gold">Verb</span> <span class="g-arrow">→</span> <span class="g-chip">Subjekt</span> <span class="g-arrow">→</span> <span class="g-chip">…</span></p><p>deshalb, trotzdem and sonst are adverbs (Konjunktionaladverbien), not position-0 connectors. In the examples they stand at the front of their sentence, so they take position 1: the verb must come immediately after them (position 2) and the subject follows the verb — inversion. They can also stand inside the clause (Ich trage deshalb eine Jacke) — then the verb keeps its normal position 2 after the subject.</p><p class="muted">deshalb, trotzdem, sonst တွေက Position 0 Konnektor မဟုတ်ဘဲ Adverb (Konjunktionaladverb) တွေပါ။ ဥပမာတွေမှာ ဝါကျ အစမှာ ထားတဲ့အတွက် Position 1 ကို ယူပါတယ် — ကြိယာက သူတို့ရဲ့ ချက်ချင်းနောက် Position 2 မှာ လာရပြီး Subject က ကြိယာရဲ့ နောက်မှ လိုက်ပါတယ် — ဒါကို Inversion လို့ ခေါ်ပါတယ်။ ဝါကျအတွင်းမှာလည်း ထားလို့ရပါတယ် (Ich trage deshalb eine Jacke) — အဲဒီအခါ ကြိယာက Subject ရဲ့ နောက် Position 2 မှာပဲ ပုံမှန်နေပါတယ်။</p><p class="g-chant">“Deshalb, trotzdem, sonst — verb jumps in front of the subject!”</p><div class="g-row"><p class="g-word">deshalb <span class="g-meaning">therefore / that's why · ဒါကြောင့်</span></p><p class="g-ex">Es ist kalt. Deshalb <b class="g-verb">trage</b> ich eine Jacke.</p><p class="g-exmy">အေးတယ်။ ဒါကြောင့် အပေါ်အင်္ကျီ ဝတ်ထားတယ်။</p></div><div class="g-row"><p class="g-word">trotzdem <span class="g-meaning">nevertheless / still · ဒါပေမယ့်လည်း</span></p><p class="g-ex">Er ist müde. Trotzdem <b class="g-verb">arbeitet</b> er weiter.</p><p class="g-exmy">သူ ပင်ပန်းနေတယ်။ ဒါပေမယ့်လည်း ဆက်ပြီး အလုပ်လုပ်နေတယ်။</p></div><div class="g-row"><p class="g-word">sonst <span class="g-meaning">otherwise · မဟုတ်ရင်</span></p><p class="g-ex">Beeil dich, sonst <b class="g-verb">verpassen</b> wir den Zug.</p><p class="g-exmy">မြန်မြန်လုပ်၊ မဟုတ်ရင် ရထား လွတ်သွားမယ်။</p></div></div></div>
-<div class="g-acc" id="g-sec-4"><button class="g-acc-head" data-acc="g-body-4" aria-expanded="false" aria-label="Open 4 · Infinitivsatz — zu + infinitive at the end"><span><b>4 · Infinitivsatz — zu + infinitive at the end</b><br><span class="muted">Infinitiv ဝါကျ — zu + မူလကြိယာ အဆုံးမှာ · 3 connectors</span></span><span class="g-toggle">+</span></button><div class="g-acc-body" id="g-body-4" hidden><p class="g-formula" aria-label="Sentence pattern: Hauptsatz , um / ohne / statt … zu + Infinitiv"><span class="g-chip">Hauptsatz</span> <span class="g-arrow">→</span> <span class="g-chip">,</span> <span class="g-arrow">→</span> <span class="g-chip">um / ohne / statt</span> <span class="g-arrow">→</span> <span class="g-chip">…</span> <span class="g-arrow">→</span> <span class="g-chip g-chip-gold">zu + Infinitiv</span></p><p>These three build an infinitive clause: no subject of its own, no conjugated verb — just zu + infinitive at the very end, set off by a comma. The person doing both actions must be the same (the main-clause subject). The infinitive clause can also come first (Statt zu schlafen, …) — then the main-clause verb follows the comma immediately. With separable verbs, zu goes inside the verb: einzukaufen, aufzustehen.</p><p class="muted">ဒီ ၃ မျိုးက Infinitiv ဝါကျ ဆောက်ပါတယ် — ကိုယ်ပိုင် Subject မရှိ၊ ကြိယာပြောင်းလဲမှု မရှိဘဲ zu + မူလကြိယာ (Infinitiv) က အဆုံးမှာ နေပြီး ကော်မာနဲ့ ခွဲထားပါတယ်။ လုပ်ဆောင်သူက လူတစ်ယောက်တည်း (Hauptsatz ရဲ့ Subject) ဖြစ်ရပါမယ်။ Infinitiv ဝါကျက အရင်လာလည်း ရပါတယ် (Statt zu schlafen, …) — အဲဒီအခါ Hauptsatz ရဲ့ ကြိယာက ကော်မာပြီးတာနဲ့ ချက်ချင်း လာပါတယ်။ ခွဲလို့ရတဲ့ ကြိယာတွေမှာ zu က ကြိယာအတွင်းထဲ ဝင်ပါတယ် — einzukaufen လိုမျိုးပါ။</p><p class="g-chant">“um, ohne, statt — zu + infinitive waits at the end!”</p><div class="g-row"><p class="g-word">um … zu <span class="g-meaning">in order to (purpose) · -ဖို့</span></p><p class="g-ex">Ich lerne Deutsch, um in Passau <b class="g-verb">zu arbeiten</b>.</p><p class="g-exmy">Passau မှာ အလုပ်လုပ်ဖို့ ဂျာမန်စာ သင်တယ်။</p><p class="g-note">Same subject → um … zu. Different subjects → damit + Nebensatz (section 1).</p></div><div class="g-row"><p class="g-word">ohne … zu <span class="g-bonus">B1 bonus</span> <span class="g-meaning">without …-ing · မ-ဘဲ</span></p><p class="g-ex">Er geht, ohne etwas <b class="g-verb">zu sagen</b>.</p><p class="g-exmy">ဘာမှ မပြောဘဲ သူ ထွက်သွားတယ်။</p></div><div class="g-row"><p class="g-word">statt … zu <span class="g-bonus">B1 bonus</span> <span class="g-meaning">instead of …-ing · -မယ့်အစား</span></p><p class="g-ex">Statt <b class="g-verb">zu schlafen</b>, liest sie ein Buch.</p><p class="g-exmy">အိပ်မယ့်အစား စာအုပ် ဖတ်နေတယ်။</p></div></div></div>
-<div class="g-acc" id="g-sec-5"><button class="g-acc-head" data-acc="g-body-5" aria-expanded="false" aria-label="Open 5 · Zweiteilige Konnektoren — pairs"><span><b>5 · Zweiteilige Konnektoren — pairs</b><br><span class="muted">အတွဲလိုက် ဆက်စပ်စကားလုံးများ · 5 connectors</span></span><span class="g-toggle">+</span></button><div class="g-acc-body" id="g-body-5" hidden><p class="g-formula" aria-label="Sentence pattern: Teil 1 … Teil 2 …"><span class="g-chip">Teil 1</span> <span class="g-arrow">→</span> <span class="g-chip">…</span> <span class="g-arrow">→</span> <span class="g-chip">Teil 2</span> <span class="g-arrow">→</span> <span class="g-chip">…</span></p><p>These connectors always travel in pairs — learn both halves together. Watch the verb in each half: je … desto is the strict one (je-clause: verb at the end; desto + comparative is position 1, so the verb comes right after it, before the subject). entweder at the front can pull the verb before the subject (Entweder fahren wir …). aber in zwar … aber is position 0, so its clause keeps normal order. sowohl … als auch and weder … noch here join words inside one clause, so the verb does not move.</p><p class="muted">ဒီ ဆက်စပ်စကားလုံးတွေက အတွဲလိုက် အမြဲ လာပါတယ် — နှစ်ပိုင်းစလုံးကို အတူ မှတ်ပါ။ တစ်ပိုင်းချင်းစီမှာ ကြိယာနေရာကို သတိထားပါ — je … desto က အတင်းကျပ်ဆုံးပါ (je ဝါကျမှာ ကြိယာ အဆုံးမှာ၊ desto + comparative က Position 1 ဖြစ်လို့ ကြိယာက သူ့ရဲ့ ချက်ချင်းနောက် Subject ရဲ့ ရှေ့မှာ လာပါတယ်)။ entweder က ဝါကျအစမှာရှိရင် ကြိယာကို Subject ရဲ့ ရှေ့ ဆွဲခေါ်နိုင်ပါတယ် (Entweder fahren wir …)။ zwar … aber ထဲက aber က Position 0 ဖြစ်လို့ သူ့ဝါကျက ပုံမှန်အစီအစဉ်အတိုင်း နေပါတယ်။ ဒီမှာပြထားတဲ့ sowohl … als auch နဲ့ weder … noch က ဝါကျတစ်ခုတည်းအတွင်းက စကားလုံးတွေကို ဆက်တာမို့ ကြိယာ မရွေ့ပါဘူး။</p><p class="g-chant">“entweder–oder, je–desto — never learn one half alone!”</p><div class="g-row"><p class="g-word">entweder … oder <span class="g-meaning">either … or · … ဒါမှမဟုတ် …</span></p><p class="g-ex">Entweder <b class="g-verb">fahren</b> wir heute oder wir bleiben zu Hause.</p><p class="g-exmy">ဒီနေ့ သွားမယ် ဒါမှမဟုတ် အိမ်မှာပဲ နေမယ်။</p><p class="g-note">After entweder the verb can come before the subject (Entweder fahren wir …) or after it (Entweder wir fahren …) — both are correct.</p></div><div class="g-row"><p class="g-word">sowohl … als auch <span class="g-bonus">B1 bonus</span> <span class="g-meaning">both … and · …ရော …ပါ</span></p><p class="g-ex">Sie <b class="g-verb">spricht</b> sowohl Deutsch als auch Englisch.</p><p class="g-exmy">သူ ဂျာမန်ရော အင်္ဂလိပ်ပါ ပြောတယ်။</p></div><div class="g-row"><p class="g-word">weder … noch <span class="g-bonus">B1 bonus</span> <span class="g-meaning">neither … nor · …လည်း မဟုတ်၊ …လည်း မဟုတ်</span></p><p class="g-ex">Er <b class="g-verb">hat</b> weder Zeit noch Geld.</p><p class="g-exmy">သူ့မှာ အချိန်လည်း မရှိ၊ ပိုက်ဆံလည်း မရှိဘူး။</p></div><div class="g-row"><p class="g-word">je … desto <span class="g-bonus">B1 bonus</span> <span class="g-meaning">the … , the … · …လေ …လေ</span></p><p class="g-ex">Je mehr ich <b class="g-verb">übe</b>, desto besser <b class="g-verb">spreche</b> ich.</p><p class="g-exmy">လေ့ကျင့်လေလေ ပိုကောင်းကောင်း ပြောနိုင်လေလေပါ။</p><p class="g-note">je + comparative … verb at the end; desto + comparative, then verb before subject: desto besser spreche ich.</p></div><div class="g-row"><p class="g-word">zwar … aber <span class="g-bonus">B1 bonus</span> <span class="g-meaning">admittedly … but · …ပေမယ့်</span></p><p class="g-ex">Das Zimmer ist zwar klein, aber es <b class="g-verb">ist</b> hell.</p><p class="g-exmy">အခန်းက သေးပေမယ့် လင်းတယ်။</p></div></div></div>
+<div class="g-acc" id="g-sec-1"><button class="g-acc-head" data-acc="g-body-1" aria-expanded="true" aria-label="Close 1 · Nebensatz — verb to the end"><span><b>1 · Nebensatz — verb to the end</b><br><span class="muted"><span lang="my"><span lang="my">အမှီဝါကျ — ကြိယာ အဆုံးမှာ</span></span> · 12 connectors</span></span><span class="g-toggle">−</span></button><div class="g-acc-body" id="g-body-1"><p class="g-formula" aria-label="Sentence pattern: Hauptsatz , Konnektor Subjekt … Verb"><span class="g-chip" lang="de">Hauptsatz</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">,</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">Konnektor</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">Subjekt</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">…</span> <span class="g-arrow">→</span> <span class="g-chip g-chip-gold" lang="de">Verb</span></p><p lang="en">These connectors start a subordinate clause (Nebensatz). The conjugated (finite) verb leaves position 2 and goes to the end of its clause — after any infinitive or Partizip II: …, weil ich morgen arbeiten muss. A comma separates the two clauses: before the connector when the Nebensatz follows (…, weil …), and after the Nebensatz when it comes first (Weil …, …). A fronted Nebensatz counts as position 1 of the whole sentence, so the main-clause verb comes immediately after that comma, in position 2.</p><p class="muted" lang="my"><span lang="my">ဒီ ဆက်စပ်စကားလုံးတွေနဲ့ စတဲ့ အမှီဝါကျ</span> (Nebensatz) <span lang="my">မှာ အဓိကကြိယာ</span> (finite verb) <span lang="my">က ဒုတိယနေရာမှာ မနေတော့ဘဲ ဝါကျ အဆုံးကို သွားပါတယ်</span> — Infinitive <span lang="my">သို့မဟုတ်</span> Partizip II <span lang="my">ရှိရင် အဲဒါတွေရဲ့ နောက်မှာ နေပါတယ်။ ကော်မာ</span> (,) <span lang="my">က ဝါကျနှစ်ပိုင်းကို ခွဲပေးပါတယ်</span> — Nebensatz <span lang="my">က နောက်ကလာရင်</span> Konnektor <span lang="my">ရဲ့ ရှေ့မှာ၊</span> Nebensatz <span lang="my">က အရင်လာရင် သူ့ရဲ့ နောက်မှာ ထားပါတယ်။ အရင်လာတဲ့</span> Nebensatz <span lang="my">က ဝါကျတစ်ခုလုံးရဲ့</span> Position 1 <span lang="my">ဖြစ်လို့</span> Hauptsatz <span lang="my">ရဲ့ ကြိယာက ကော်မာပြီးတာနဲ့ ချက်ချင်း</span> Position 2 <span lang="my">မှာ လာပါတယ်။</span></p><p class="g-chant" lang="en">“weil, dass, ob, wenn — verb to the end!”</p><div class="g-row"><p class="g-word" lang="de">weil <span class="g-meaning"><span lang="en">because</span> · <span lang="my"><span lang="my">အကြောင်းကတော့ / -လို့</span></span></span></p><p class="g-ex" lang="de">Ich bleibe heute zu Hause, weil ich müde <b class="g-verb">bin</b>.</p><p class="g-exmy" lang="my"><span lang="my">ဒီနေ့ ပင်ပန်းလို့ အိမ်မှာပဲ နေတယ်။</span></p><p class="g-note" lang="en">weil vs denn: both mean “because”, but weil sends the verb to the end, denn does not (see section 2).</p></div><div class="g-row"><p class="g-word" lang="de">dass <span class="g-meaning"><span lang="en">that</span> · <span lang="my">-<span lang="my">တယ်ဆိုတာ / -ကြောင်း</span></span></span></p><p class="g-ex" lang="de">Ich denke, dass Deutsch interessant <b class="g-verb">ist</b>.</p><p class="g-exmy" lang="my"><span lang="my">ဂျာမန်ဘာသာက စိတ်ဝင်စားဖို့ကောင်းတယ်လို့ ထင်တယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">ob <span class="g-meaning"><span lang="en">whether / if (indirect yes–no question)</span> · <span lang="my">-<span lang="my">လား / ဟုတ်မဟုတ် (သွယ်ဝိုက်မေးခွန်း</span>)</span></span></p><p class="g-ex" lang="de">Ich weiß nicht, ob der Bus heute <b class="g-verb">kommt</b>.</p><p class="g-exmy" lang="my"><span lang="my">ဒီနေ့ ဘတ်စ်ကား လာမလား ငါ မသိဘူး။</span></p><p class="g-note" lang="en">ob turns a yes–no question into an indirect question: Kommt der Bus? → Ich weiß nicht, ob der Bus kommt. Use dass for a statement (Ich weiß, dass der Bus kommt), and a W-word for a W-question — also with the verb at the end: Ich weiß nicht, wann der Bus kommt.</p></div><div class="g-row"><p class="g-word" lang="de">obwohl <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">although</span> · <span lang="my">-<span lang="my">ပေမယ့်</span></span></span></p><p class="g-ex" lang="de">Obwohl es <b class="g-verb">regnet</b>, gehen wir spazieren.</p><p class="g-exmy" lang="my"><span lang="my">မိုးရွာနေပေမယ့် လမ်းလျှောက်ထွက်ကြတယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">wenn <span class="g-meaning"><span lang="en">if / when (present, future, repeated)</span> · <span lang="my">-<span lang="my">ရင် / -တဲ့အခါ</span></span></span></p><p class="g-ex" lang="de">Wenn ich Zeit <b class="g-verb">habe</b>, lerne ich Deutsch.</p><p class="g-exmy" lang="my"><span lang="my">အချိန်ရှိရင် ဂျာမန်စာ လေ့လာတယ်။</span></p><p class="g-note" lang="en">wenn = if, or when something happens repeatedly (present or past: Wenn ich als Kind Zeit hatte, …) or in the future. One single finished event in the past uses als.</p></div><div class="g-row"><p class="g-word" lang="de">als <span class="g-meaning"><span lang="en">when (one event in the past)</span> · <span lang="my">-<span lang="my">တုန်းက / -ခဲ့တဲ့အခါ</span></span></span></p><p class="g-ex" lang="de">Als ich ein Kind <b class="g-verb">war</b>, wohnte ich in Yangon.</p><p class="g-exmy" lang="my"><span lang="my">ကလေးတုန်းက ရန်ကုန်မှာ နေခဲ့တယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">damit <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">so that (purpose)</span> · <span lang="my">-<span lang="my">နိုင်အောင် / -ဖို့</span></span></span></p><p class="g-ex" lang="de">Ich spreche langsam, damit du mich <b class="g-verb">verstehst</b>.</p><p class="g-exmy" lang="my"><span lang="my">မင်း နားလည်နိုင်အောင် ငါ ဖြည်းဖြည်းပြောတယ်။</span></p><p class="g-note" lang="en">damit can have a different subject in each clause (ich … du). Same subject? Then um … zu also works (section 4).</p></div><div class="g-row"><p class="g-word" lang="de">während <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">while</span> · <span lang="my">-<span lang="my">နေစဉ်မှာ</span></span></span></p><p class="g-ex" lang="de">Während ich <b class="g-verb">koche</b>, hört er Musik.</p><p class="g-exmy" lang="my"><span lang="my">ငါ ချက်ပြုတ်နေစဉ် သူ သီချင်းနားထောင်တယ်။</span></p><p class="g-note" lang="en">während + clause = while (verb at the end). Do not confuse it with während + noun (during): während des Kurses — that während is a preposition, not a connector.</p></div><div class="g-row"><p class="g-word" lang="de">bevor <span class="g-meaning"><span lang="en">before</span> · <span lang="my">-<span lang="my">မတိုင်ခင်</span></span></span></p><p class="g-ex" lang="de">Bevor du <b class="g-verb">gehst</b>, trink bitte Wasser.</p><p class="g-exmy" lang="my"><span lang="my">မသွားခင် ရေသောက်ပါ။</span></p></div><div class="g-row"><p class="g-word" lang="de">nachdem <span class="g-meaning"><span lang="en">after</span> · <span lang="my">-<span lang="my">ပြီးနောက်</span></span></span></p><p class="g-ex" lang="de">Nachdem ich <b class="g-verb">gegessen habe</b>, gehe ich zur Arbeit.</p><p class="g-exmy" lang="my"><span lang="my">စားပြီးနောက် အလုပ်သွားတယ်။</span></p><p class="g-note" lang="en">nachdem looks one tense back from the main clause: Perfekt + Präsens (Nachdem ich gegessen habe, gehe ich …), or Plusquamperfekt + Präteritum for two past events (Nachdem ich gegessen hatte, ging ich …). The finite verb (habe/hatte) stands last, after the Partizip II.</p></div><div class="g-row"><p class="g-word" lang="de">sobald <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">as soon as</span> · <span lang="my">-<span lang="my">တာနဲ့ ချက်ချင်း</span></span></span></p><p class="g-ex" lang="de">Sobald der Bus <b class="g-verb">kommt</b>, steigen wir ein.</p><p class="g-exmy" lang="my"><span lang="my">ဘတ်စ်ကား ရောက်တာနဲ့ တက်ကြမယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">falls <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">in case / if</span> · <span lang="my"><span lang="my">အကယ်၍ -ခဲ့ရင်</span></span></span></p><p class="g-ex" lang="de">Falls du Hilfe <b class="g-verb">brauchst</b>, ruf mich an.</p><p class="g-exmy" lang="my"><span lang="my">အကူအညီလိုရင် ငါ့ကို ဖုန်းဆက်ပါ။</span></p></div></div></div>
+<div class="g-acc" id="g-sec-2"><button class="g-acc-head" data-acc="g-body-2" aria-expanded="false" aria-label="Open 2 · Hauptsatz, Position 0 — nothing moves"><span><b>2 · Hauptsatz, Position 0 — nothing moves</b><br><span class="muted"><span lang="my"><span lang="my">ပင်မဝါကျ — ဘာမှ မရွေ့ဘူး</span></span> · 5 connectors</span></span><span class="g-toggle">+</span></button><div class="g-acc-body" id="g-body-2" hidden><p class="g-formula" aria-label="Sentence pattern: Hauptsatz Konnektor (0) Position 1 Verb (2) …"><span class="g-chip" lang="de">Hauptsatz</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">Konnektor (0)</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">Position 1</span> <span class="g-arrow">→</span> <span class="g-chip g-chip-gold" lang="de">Verb (2)</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">…</span></p><p lang="en">These five connectors join two main clauses and count as position 0 — they take no place in the sentence, so the clause after them keeps normal main-clause order: the verb is the second element. Usually the subject is first (…, denn ich muss …), but another element can be first instead (…, und heute übe ich …) — the verb still stays second. A comma normally stands before aber, denn and sondern; before und/oder it is usually left out between two main clauses.</p><p class="muted" lang="my"><span lang="my">ဒီ ၅ လုံးက ပင်မဝါကျ နှစ်ခုကို ဆက်ပေးပြီး</span> Position 0 <span lang="my">လို့ ခေါ်ပါတယ် — ဝါကျထဲမှာ နေရာ မယူတဲ့အတွက် သူတို့ရဲ့ နောက်ကဝါကျက ပုံမှန်</span> Hauptsatz <span lang="my">အစီအစဉ်အတိုင်းပဲ နေပါတယ် — ကြိယာက ဒုတိယအစိတ်အပိုင်း ဖြစ်ပါတယ်။ ပုံမှန်အားဖြင့်</span> Subject <span lang="my">က အရင်လာပေမယ့် တခြားအစိတ်အပိုင်း အရင်လာလည်း ရပါတယ်</span> (und heute übe ich …) — <span lang="my">ကြိယာကတော့ ဒုတိယနေရာမှာပဲ ဆက်နေပါတယ်။</span> aber, denn, sondern <span lang="my">ရဲ့ ရှေ့မှာ ကော်မာ ပုံမှန်ထားပြီး</span> und/oder <span lang="my">ရဲ့ ရှေ့မှာတော့ ပုံမှန် မထားပါဘူး။</span></p><p class="g-chant" lang="en">“und, aber, oder, denn, sondern — position 0, verb stays!”</p><div class="g-row"><p class="g-word" lang="de">und <span class="g-meaning"><span lang="en">and</span> · <span lang="my"><span lang="my">နှင့် / ပြီးတော့</span></span></span></p><p class="g-ex" lang="de">Ich lerne Deutsch und ich <b class="g-verb">übe</b> jeden Tag.</p><p class="g-exmy" lang="my"><span lang="my">ဂျာမန်စာ သင်ပြီး နေ့တိုင်း လေ့ကျင့်တယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">aber <span class="g-meaning"><span lang="en">but</span> · <span lang="my"><span lang="my">ဒါပေမယ့်</span></span></span></p><p class="g-ex" lang="de">Der Kurs ist schwer, aber er <b class="g-verb">macht</b> Spaß.</p><p class="g-exmy" lang="my"><span lang="my">သင်တန်းက ခက်ပေမယ့် ပျော်ဖို့ကောင်းတယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">oder <span class="g-meaning"><span lang="en">or</span> · <span lang="my"><span lang="my">ဒါမှမဟုတ်</span></span></span></p><p class="g-ex" lang="de">Wir fahren mit dem Bus, oder wir <b class="g-verb">gehen</b> zu Fuß.</p><p class="g-exmy" lang="my"><span lang="my">ဘတ်စ်ကားနဲ့ သွားမယ်၊ ဒါမှမဟုတ် လမ်းလျှောက်သွားမယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">denn <span class="g-meaning"><span lang="en">because (main clause)</span> · <span lang="my"><span lang="my">အကြောင်းကတော့</span></span></span></p><p class="g-ex" lang="de">Ich gehe früh schlafen, denn ich <b class="g-verb">muss</b> morgen früh <b class="g-verb">aufstehen</b>.</p><p class="g-exmy" lang="my"><span lang="my">မနက်ဖြန် စောစော ထရမှာမို့ စောစော အိပ်တယ်။</span></p><p class="g-note" lang="en">denn = weil in meaning, but the verb stays in position 2: denn ich muss … (not: denn ich … muss).</p></div><div class="g-row"><p class="g-word" lang="de">sondern <span class="g-meaning"><span lang="en">but rather (after a negation)</span> · <span lang="my"><span lang="my">မဟုတ်ဘဲ</span> …</span></span></p><p class="g-ex" lang="de">Er trinkt keinen Kaffee, sondern er <b class="g-verb">trinkt</b> Tee.</p><p class="g-exmy" lang="my"><span lang="my">သူ ကော်ဖီ မသောက်ဘဲ လက်ဖက်ရည် သောက်တယ်။</span></p><p class="g-note" lang="en">sondern only after a negation (nicht / kein … , sondern …) — it corrects the first part. Exception to learn as a pair: nicht nur … , sondern auch … (not only … but also …).</p></div></div></div>
+<div class="g-acc" id="g-sec-3"><button class="g-acc-head" data-acc="g-body-3" aria-expanded="false" aria-label="Open 3 · Konjunktionaladverb, Position 1 — verb right after"><span><b>3 · Konjunktionaladverb, Position 1 — verb right after</b><br><span class="muted"><span lang="my"><span lang="my">ကြိယာဝိသေသန ဆက်စပ်စကားလုံး — ကြိယာ ချက်ချင်းနောက်</span></span> · 3 connectors</span></span><span class="g-toggle">+</span></button><div class="g-acc-body" id="g-body-3" hidden><p class="g-formula" aria-label="Sentence pattern: Hauptsatz. deshalb / trotzdem / sonst Verb Subjekt …"><span class="g-chip" lang="de">Hauptsatz.</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">deshalb / trotzdem / sonst</span> <span class="g-arrow">→</span> <span class="g-chip g-chip-gold" lang="de">Verb</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">Subjekt</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">…</span></p><p lang="en">deshalb, trotzdem and sonst are adverbs (Konjunktionaladverbien), not position-0 connectors. In the examples they stand at the front of their sentence, so they take position 1: the verb must come immediately after them (position 2) and the subject follows the verb — inversion. They can also stand inside the clause (Ich trage deshalb eine Jacke) — then the verb keeps its normal position 2 after the subject.</p><p class="muted" lang="my">deshalb, trotzdem, sonst <span lang="my">တွေက</span> Position 0 Konnektor <span lang="my">မဟုတ်ဘဲ</span> Adverb (Konjunktionaladverb) <span lang="my">တွေပါ။ ဥပမာတွေမှာ ဝါကျ အစမှာ ထားတဲ့အတွက်</span> Position 1 <span lang="my">ကို ယူပါတယ် — ကြိယာက သူတို့ရဲ့ ချက်ချင်းနောက်</span> Position 2 <span lang="my">မှာ လာရပြီး</span> Subject <span lang="my">က ကြိယာရဲ့ နောက်မှ လိုက်ပါတယ် — ဒါကို</span> Inversion <span lang="my">လို့ ခေါ်ပါတယ်။ ဝါကျအတွင်းမှာလည်း ထားလို့ရပါတယ်</span> (Ich trage deshalb eine Jacke) — <span lang="my">အဲဒီအခါ ကြိယာက</span> Subject <span lang="my">ရဲ့ နောက်</span> Position 2 <span lang="my">မှာပဲ ပုံမှန်နေပါတယ်။</span></p><p class="g-chant" lang="en">“Deshalb, trotzdem, sonst — verb jumps in front of the subject!”</p><div class="g-row"><p class="g-word" lang="de">deshalb <span class="g-meaning"><span lang="en">therefore / that's why</span> · <span lang="my"><span lang="my">ဒါကြောင့်</span></span></span></p><p class="g-ex" lang="de">Es ist kalt. Deshalb <b class="g-verb">trage</b> ich eine Jacke.</p><p class="g-exmy" lang="my"><span lang="my">အေးတယ်။ ဒါကြောင့် အပေါ်အင်္ကျီ ဝတ်ထားတယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">trotzdem <span class="g-meaning"><span lang="en">nevertheless / still</span> · <span lang="my"><span lang="my">ဒါပေမယ့်လည်း</span></span></span></p><p class="g-ex" lang="de">Er ist müde. Trotzdem <b class="g-verb">arbeitet</b> er weiter.</p><p class="g-exmy" lang="my"><span lang="my">သူ ပင်ပန်းနေတယ်။ ဒါပေမယ့်လည်း ဆက်ပြီး အလုပ်လုပ်နေတယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">sonst <span class="g-meaning"><span lang="en">otherwise</span> · <span lang="my"><span lang="my">မဟုတ်ရင်</span></span></span></p><p class="g-ex" lang="de">Beeil dich, sonst <b class="g-verb">verpassen</b> wir den Zug.</p><p class="g-exmy" lang="my"><span lang="my">မြန်မြန်လုပ်၊ မဟုတ်ရင် ရထား လွတ်သွားမယ်။</span></p></div></div></div>
+<div class="g-acc" id="g-sec-4"><button class="g-acc-head" data-acc="g-body-4" aria-expanded="false" aria-label="Open 4 · Infinitivsatz — zu + infinitive at the end"><span><b>4 · Infinitivsatz — zu + infinitive at the end</b><br><span class="muted"><span lang="my">Infinitiv <span lang="my">ဝါကျ</span> — zu + <span lang="my">မူလကြိယာ အဆုံးမှာ</span></span> · 3 connectors</span></span><span class="g-toggle">+</span></button><div class="g-acc-body" id="g-body-4" hidden><p class="g-formula" aria-label="Sentence pattern: Hauptsatz , um / ohne / statt … zu + Infinitiv"><span class="g-chip" lang="de">Hauptsatz</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">,</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">um / ohne / statt</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">…</span> <span class="g-arrow">→</span> <span class="g-chip g-chip-gold" lang="de">zu + Infinitiv</span></p><p lang="en">These three build an infinitive clause: no subject of its own, no conjugated verb — just zu + infinitive at the very end, set off by a comma. The person doing both actions must be the same (the main-clause subject). The infinitive clause can also come first (Statt zu schlafen, …) — then the main-clause verb follows the comma immediately. With separable verbs, zu goes inside the verb: einzukaufen, aufzustehen.</p><p class="muted" lang="my"><span lang="my">ဒီ ၃ မျိုးက</span> Infinitiv <span lang="my">ဝါကျ ဆောက်ပါတယ် — ကိုယ်ပိုင်</span> Subject <span lang="my">မရှိ၊ ကြိယာပြောင်းလဲမှု မရှိဘဲ</span> zu + <span lang="my">မူလကြိယာ</span> (Infinitiv) <span lang="my">က အဆုံးမှာ နေပြီး ကော်မာနဲ့ ခွဲထားပါတယ်။ လုပ်ဆောင်သူက လူတစ်ယောက်တည်း</span> (Hauptsatz <span lang="my">ရဲ့</span> Subject) <span lang="my">ဖြစ်ရပါမယ်။</span> Infinitiv <span lang="my">ဝါကျက အရင်လာလည်း ရပါတယ်</span> (Statt zu schlafen, …) — <span lang="my">အဲဒီအခါ</span> Hauptsatz <span lang="my">ရဲ့ ကြိယာက ကော်မာပြီးတာနဲ့ ချက်ချင်း လာပါတယ်။ ခွဲလို့ရတဲ့ ကြိယာတွေမှာ</span> zu <span lang="my">က ကြိယာအတွင်းထဲ ဝင်ပါတယ်</span> — einzukaufen <span lang="my">လိုမျိုးပါ။</span></p><p class="g-chant" lang="en">“um, ohne, statt — zu + infinitive waits at the end!”</p><div class="g-row"><p class="g-word" lang="de">um … zu <span class="g-meaning"><span lang="en">in order to (purpose)</span> · <span lang="my">-<span lang="my">ဖို့</span></span></span></p><p class="g-ex" lang="de">Ich lerne Deutsch, um in Passau <b class="g-verb">zu arbeiten</b>.</p><p class="g-exmy" lang="my">Passau <span lang="my">မှာ အလုပ်လုပ်ဖို့ ဂျာမန်စာ သင်တယ်။</span></p><p class="g-note" lang="en">Same subject → um … zu. Different subjects → damit + Nebensatz (section 1).</p></div><div class="g-row"><p class="g-word" lang="de">ohne … zu <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">without …-ing</span> · <span lang="my"><span lang="my">မ-ဘဲ</span></span></span></p><p class="g-ex" lang="de">Er geht, ohne etwas <b class="g-verb">zu sagen</b>.</p><p class="g-exmy" lang="my"><span lang="my">ဘာမှ မပြောဘဲ သူ ထွက်သွားတယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">statt … zu <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">instead of …-ing</span> · <span lang="my">-<span lang="my">မယ့်အစား</span></span></span></p><p class="g-ex" lang="de">Statt <b class="g-verb">zu schlafen</b>, liest sie ein Buch.</p><p class="g-exmy" lang="my"><span lang="my">အိပ်မယ့်အစား စာအုပ် ဖတ်နေတယ်။</span></p></div></div></div>
+<div class="g-acc" id="g-sec-5"><button class="g-acc-head" data-acc="g-body-5" aria-expanded="false" aria-label="Open 5 · Zweiteilige Konnektoren — pairs"><span><b>5 · Zweiteilige Konnektoren — pairs</b><br><span class="muted"><span lang="my"><span lang="my">အတွဲလိုက် ဆက်စပ်စကားလုံးများ</span></span> · 5 connectors</span></span><span class="g-toggle">+</span></button><div class="g-acc-body" id="g-body-5" hidden><p class="g-formula" aria-label="Sentence pattern: Teil 1 … Teil 2 …"><span class="g-chip" lang="de">Teil 1</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">…</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">Teil 2</span> <span class="g-arrow">→</span> <span class="g-chip" lang="de">…</span></p><p lang="en">These connectors always travel in pairs — learn both halves together. Watch the verb in each half: je … desto is the strict one (je-clause: verb at the end; desto + comparative is position 1, so the verb comes right after it, before the subject). entweder at the front can pull the verb before the subject (Entweder fahren wir …). aber in zwar … aber is position 0, so its clause keeps normal order. sowohl … als auch and weder … noch here join words inside one clause, so the verb does not move.</p><p class="muted" lang="my"><span lang="my">ဒီ ဆက်စပ်စကားလုံးတွေက အတွဲလိုက် အမြဲ လာပါတယ် — နှစ်ပိုင်းစလုံးကို အတူ မှတ်ပါ။ တစ်ပိုင်းချင်းစီမှာ ကြိယာနေရာကို သတိထားပါ</span> — je … desto <span lang="my">က အတင်းကျပ်ဆုံးပါ</span> (je <span lang="my">ဝါကျမှာ ကြိယာ အဆုံးမှာ၊</span> desto + comparative <span lang="my">က</span> Position 1 <span lang="my">ဖြစ်လို့ ကြိယာက သူ့ရဲ့ ချက်ချင်းနောက်</span> Subject <span lang="my">ရဲ့ ရှေ့မှာ လာပါတယ်)။</span> entweder <span lang="my">က ဝါကျအစမှာရှိရင် ကြိယာကို</span> Subject <span lang="my">ရဲ့ ရှေ့ ဆွဲခေါ်နိုင်ပါတယ်</span> (Entweder fahren wir …)<span lang="my">။</span> zwar … aber <span lang="my">ထဲက</span> aber <span lang="my">က</span> Position 0 <span lang="my">ဖြစ်လို့ သူ့ဝါကျက ပုံမှန်အစီအစဉ်အတိုင်း နေပါတယ်။ ဒီမှာပြထားတဲ့</span> sowohl … als auch <span lang="my">နဲ့</span> weder … noch <span lang="my">က ဝါကျတစ်ခုတည်းအတွင်းက စကားလုံးတွေကို ဆက်တာမို့ ကြိယာ မရွေ့ပါဘူး။</span></p><p class="g-chant" lang="en">“entweder–oder, je–desto — never learn one half alone!”</p><div class="g-row"><p class="g-word" lang="de">entweder … oder <span class="g-meaning"><span lang="en">either … or</span> · <span lang="my">… <span lang="my">ဒါမှမဟုတ်</span> …</span></span></p><p class="g-ex" lang="de">Entweder <b class="g-verb">fahren</b> wir heute oder wir bleiben zu Hause.</p><p class="g-exmy" lang="my"><span lang="my">ဒီနေ့ သွားမယ် ဒါမှမဟုတ် အိမ်မှာပဲ နေမယ်။</span></p><p class="g-note" lang="en">After entweder the verb can come before the subject (Entweder fahren wir …) or after it (Entweder wir fahren …) — both are correct.</p></div><div class="g-row"><p class="g-word" lang="de">sowohl … als auch <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">both … and</span> · <span lang="my">…<span lang="my">ရော</span> …<span lang="my">ပါ</span></span></span></p><p class="g-ex" lang="de">Sie <b class="g-verb">spricht</b> sowohl Deutsch als auch Englisch.</p><p class="g-exmy" lang="my"><span lang="my">သူ ဂျာမန်ရော အင်္ဂလိပ်ပါ ပြောတယ်။</span></p></div><div class="g-row"><p class="g-word" lang="de">weder … noch <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">neither … nor</span> · <span lang="my">…<span lang="my">လည်း မဟုတ်၊</span> …<span lang="my">လည်း မဟုတ်</span></span></span></p><p class="g-ex" lang="de">Er <b class="g-verb">hat</b> weder Zeit noch Geld.</p><p class="g-exmy" lang="my"><span lang="my">သူ့မှာ အချိန်လည်း မရှိ၊ ပိုက်ဆံလည်း မရှိဘူး။</span></p></div><div class="g-row"><p class="g-word" lang="de">je … desto <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">the … , the …</span> · <span lang="my">…<span lang="my">လေ</span> …<span lang="my">လေ</span></span></span></p><p class="g-ex" lang="de">Je mehr ich <b class="g-verb">übe</b>, desto besser <b class="g-verb">spreche</b> ich.</p><p class="g-exmy" lang="my"><span lang="my">လေ့ကျင့်လေလေ ပိုကောင်းကောင်း ပြောနိုင်လေလေပါ။</span></p><p class="g-note" lang="en">je + comparative … verb at the end; desto + comparative, then verb before subject: desto besser spreche ich.</p></div><div class="g-row"><p class="g-word" lang="de">zwar … aber <span class="g-bonus">B1 bonus</span> <span class="g-meaning"><span lang="en">admittedly … but</span> · <span lang="my">…<span lang="my">ပေမယ့်</span></span></span></p><p class="g-ex" lang="de">Das Zimmer ist zwar klein, aber es <b class="g-verb">ist</b> hell.</p><p class="g-exmy" lang="my"><span lang="my">အခန်းက သေးပေမယ့် လင်းတယ်။</span></p></div></div></div>
 </section>
 </main>
 <nav class="tabs" role="tablist" aria-label="Website sections">
 <div class="tabs-inner">
-<button role="tab" data-tab="home" aria-selected="true" aria-label="Home tab"><span class="tab-en">Home</span><span class="tab-my">ပင်မ</span></button>
-<button role="tab" data-tab="words" aria-selected="false" aria-label="Words tab"><span class="tab-en">Words</span><span class="tab-my">စကားလုံး</span></button>
-<button role="tab" data-tab="grammar" aria-selected="false" aria-label="Grammar tab"><span class="tab-en">Grammar</span><span class="tab-my">သဒ္ဒါ</span></button>
-<button role="tab" data-tab="practice" aria-selected="false" aria-label="Practice tab"><span class="tab-en">Practice</span><span class="tab-my">လေ့ကျင့်ရန်</span></button>
-<button role="tab" data-tab="dictionary" aria-selected="false" aria-label="Dictionary tab"><span class="tab-en">Dictionary</span><span class="tab-my">အဘိဓာန်</span></button>
+<button role="tab" data-tab="home" aria-selected="true" aria-label="Home tab"><span class="tab-en" lang="en">Home</span><span class="tab-my" lang="my"><span lang="my">ပင်မ</span></span></button>
+<button role="tab" data-tab="words" aria-selected="false" aria-label="Words tab"><span class="tab-en" lang="en">Words</span><span class="tab-my" lang="my"><span lang="my">စကားလုံး</span></span></button>
+<button role="tab" data-tab="grammar" aria-selected="false" aria-label="Grammar tab"><span class="tab-en" lang="en">Grammar</span><span class="tab-my" lang="my"><span lang="my">သဒ္ဒါ</span></span></button>
+<button role="tab" data-tab="practice" aria-selected="false" aria-label="Practice tab"><span class="tab-en" lang="en">Practice</span><span class="tab-my" lang="my"><span lang="my">လေ့ကျင့်ရန်</span></span></button>
+<button role="tab" data-tab="dictionary" aria-selected="false" aria-label="Dictionary tab"><span class="tab-en" lang="en">Dictionary</span><span class="tab-my" lang="my"><span lang="my">အဘိဓာန်</span></span></button>
 </div>
 </nav>
+<div class="replace-modal" id="replaceExerciseModal" hidden>
+ <div class="replace-dialog" role="alertdialog" aria-modal="true"
+  aria-labelledby="replace-exercise-title" aria-describedby="replace-exercise-desc">
+  <h2 id="replace-exercise-title">Replace unfinished exercise? <span lang="my"><span lang="my">မပြီးသေးတဲ့ လေ့ကျင့်ခန်း အစားထိုးမလား</span></span></h2>
+  <div id="replace-exercise-desc"></div>
+  <div class="replace-actions" id="replaceExerciseActions"></div>
+ </div>
+</div>
 <script>
 const TOPICS=[{"id": "articles", "level": "A1", "title": "Articles: der, die, das", "titleDe": "Artikel", "rule": "Every noun has a grammatical gender: der (masculine), die (feminine), das (neuter) — this is grammar, not real male/female (das Mädchen!). Learn each noun together with its article. Reliable endings: -chen/-lein are always das; -ung, -heit, -keit, -schaft are die; most nouns ending in -e are die.", "my": "der = masculine၊ die = feminine၊ das = neuter — ဒါက သဒ္ဒါဆိုင်ရာ gender ပါ၊ တကယ့် ကျား/မ မဟုတ်ပါဘူး (das Mädchen!)။ Noun ကို article နဲ့ တွဲပြီး မှတ်ပါ။", "mnemonic": "“der-die-das, learn it with the noun — never alone!”"}, {"id": "sein-haben", "level": "A1", "title": "sein & haben", "titleDe": "sein und haben", "rule": "sein (to be): ich bin, du bist, er/sie ist, wir sind, ihr seid, sie sind. haben (to have): ich habe, du hast, er/sie hat, wir haben, ihr habt, sie haben.", "my": "sein = ဖြစ်တယ်၊ haben = ရှိတယ် / ပိုင်တယ်။", "mnemonic": "“bin-bist-ist, sind-seid-sind” — chant it like a song."}, {"id": "present", "level": "A1", "title": "Present tense verbs", "titleDe": "Präsens", "rule": "Regular endings: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. Some verbs change their stem vowel only for du and er/sie/es: sprechen → du sprichst, fahren → er fährt, lesen → sie liest. Verbs ending in -d/-t add an -e before the ending (du arbeitest, er arbeitet); after -s/-ß/-z, du takes only -t (du heißt).", "my": "ich -e၊ du -st၊ er/sie/es -t၊ wir/sie -en၊ ihr -t — verb အဆုံးသတ်ကို ကြည့်ပါ။ အချို့ကြိယာတွေမှာ du နဲ့ er/sie/es အတွက်ပဲ အလယ်သရ ပြောင်းပါတယ်။", "mnemonic": "“e – st – t – en – t – en” — the present-tense rhythm."}, {"id": "accusative", "level": "A1", "title": "Accusative: den, einen …", "titleDe": "Akkusativ", "rule": "The direct object is in the accusative. In the singular only masculine changes: der → den, ein → einen. Feminine (die/eine), neuter (das/ein) and the plural (die) stay the same as in the nominative.", "my": "အနည်းကိန်းမှာ masculine သာ ပြောင်းပါတယ် — der → den, ein → einen။ die, das နဲ့ အများကိန်း die က မပြောင်းပါ။", "mnemonic": "“Only der runs away and becomes den.”"}, {"id": "a1-words", "level": "A1", "title": "A1 words quiz: der/die/das, verbs & meanings", "titleDe": "Wortschatz A1", "rule": "A1 words from your word list. Each round asks 10 of them: for nouns sometimes the article (der, die or das), sometimes the English meaning; verbs, adjectives, adverbs, phrases and numbers are asked by meaning. Learn every noun together with its article, and every verb with its ich/er forms.", "my": "A1 စကားလုံးများ။ နာမ်အတွက် article၊ ကျန်အမျိုးအစားများအတွက် အဓိပ္ပာယ်ကို မေးပါတယ်။", "mnemonic": "“der-die-das, learn it with the noun — never alone!”"}, {"id": "modal", "level": "A2", "title": "Modal verbs", "titleDe": "Modalverben", "rule": "In a statement, the modal verb (können, müssen, wollen, dürfen, sollen — and möchten, the polite form of mögen) stands conjugated in position 2, and the main verb goes to the end as an infinitive: Ich muss heute arbeiten. In a yes–no question the modal comes first (Musst du arbeiten?); in a Nebensatz the conjugated modal goes last, after the infinitive (…, weil ich arbeiten muss).", "my": "ပုံမှန်ဝါကျမှာ Modal verb က ဒုတိယနေရာ၊ main verb က အဆုံးမှာ infinitive အနေနဲ့ နေတယ်။ မေးခွန်းမှာ Modal က အရင်လာပြီး Nebensatz မှာတော့ Modal က Infinitive ရဲ့ နောက် အဆုံးမှာ နေပါတယ်။", "mnemonic": "“Modal in the middle, main verb at the end.”"}, {"id": "perfekt", "level": "A2", "title": "Perfekt (past tense)", "titleDe": "Perfekt", "rule": "Perfekt = haben or sein (position 2) + Partizip II at the end. Use sein with movement to a place and change of state (fahren, gehen, aufstehen, werden, bleiben), haben with most other verbs — including movement with an object (Ich habe das Auto gefahren). Partizip II: regular ge- … -t (gemacht), strong ge- … -en (gelesen); verbs with an inseparable prefix (ver-, be-, er- …) or ending in -ieren have no ge- (verstanden, studiert), and separable verbs put ge- inside (aufgestanden).", "my": "haben/sein က ဒုတိယနေရာ၊ Partizip II က အဆုံးမှာ ထားပါ။ နေရာတစ်ခုကို ရွေ့လျားတာ/အခြေအနေ ပြောင်းတာဆိုရင် sein၊ ကျန်အများစုက haben သုံးပါ။ ver-/be- လို ခွဲမရတဲ့ prefix ရှိရင် သို့မဟုတ် -ieren နဲ့ ဆုံးရင် ge- မပါပါ။", "mnemonic": "“haben/sein in front, Partizip II parked at the end.”"}, {"id": "dative", "level": "A2", "title": "Dative: dem, der, den", "titleDe": "Dativ", "rule": "Dative articles: masculine dem, feminine der, neuter dem, plural den — and the plural noun itself usually adds -n (den Kindern) unless it already ends in -n or -s. Always dative after mit, nach, von, zu, bei, aus, seit — and with verbs like helfen, danken, gefallen, gehören.", "my": "mit၊ nach၊ von၊ zu၊ bei၊ aus၊ seit — ဒါတွေနောက်မှာ Dativ အမြဲတမ်း။ အများကိန်း noun မှာ ပုံမှန် -n ထပ်ထည့်ပါတယ် (den Kindern)။", "mnemonic": "“mit-nach-von-zu-bei-aus-seit — dative, every time!”"}, {"id": "nebensatz", "level": "A2", "title": "weil, dass, ob — verb at the end", "titleDe": "Nebensätze", "rule": "After weil (because), dass (that) and ob (whether — for indirect yes–no questions), the conjugated verb moves to the end of the clause, after any infinitive or Partizip II: …, weil ich krank bin; Sie fragt, ob du Zeit hast. A comma stands before weil/dass/ob.", "my": "weil (အကြောင်းကတော့)၊ dass (-တယ်ဆိုတာ)၊ ob (-လား၊ သွယ်ဝိုက်မေးခွန်း) နောက်မှာ အဓိကကြိယာက ဝါကျ အဆုံးကို သွားပါတယ်။ သူတို့ရဲ့ ရှေ့မှာ ကော်မာ ထားပါတယ်။", "mnemonic": "“weil, dass, ob push the verb to the back.”"}, {"id": "relative-prep", "level": "B1", "title": "Relative clauses with prepositions", "titleDe": "Relativsatz mit Präpositionen", "rule": "Preposition first, then the relative pronoun, and the verb goes to the end of the relative clause. The preposition decides the case: mit/bei/von + dative (dem/der), für + accusative (den/die/das). Two-way prepositions (in, über, an …) take the case their meaning or verb needs: in der Stadt (location, dative) but in die Stadt (direction, accusative); sprechen über + accusative. The pronoun's gender and number come from the noun before the comma.", "my": "Preposition က case ကို ဆုံးဖြတ်တယ်။ Gender နဲ့ အနည်းအများကို comma ရှေ့က noun က ပေးတယ်။ ကြိယာက Relativsatz အဆုံးမှာ နေပါတယ်။", "mnemonic": "“Prep decides the case, noun decides the gender.”"}, {"id": "adjective-endings", "level": "B1", "title": "Adjective endings", "titleDe": "Adjektivendungen", "rule": "After der/die/das: -e in the nominative singular and in the accusative feminine/neuter (die kleine Katze, das kleine Kind); -en in the accusative masculine, in the plural, and after dative/genitive articles (den kleinen Hund, die kleinen Kinder, dem kleinen Kind). After ein/eine the adjective must show the gender itself: ein kleiner Hund, eine kleine Katze, ein kleines Kind (accusative: einen kleinen Hund).", "my": "der/die/das နောက်မှာ Nominativ အနည်းကိန်းနဲ့ Akkusativ feminine/neuter မှာ -e၊ ကျန်နေရာအများစု (Akkusativ masculine၊ အများကိန်း၊ Dativ) မှာ -en နဲ့ ဆုံးတယ်။ ein/eine နောက်မှာတော့ adjective က gender ကို ကိုယ်တိုင် ပြရပါတယ်။", "mnemonic": "“After der-die-das: -e for nominative and fem./neuter accusative, else -en.”"}, {"id": "konjunktiv2", "level": "B1", "title": "Konjunktiv II: würde, hätte, wäre", "titleDe": "Konjunktiv II", "rule": "For wishes and polite requests: würde + infinitive at the end (I would …). Common verbs use their own Konjunktiv II instead of würde: hätte (would have), wäre (would be), könnte (could), müsste, dürfte — say Ich hätte gern …, not “ich würde gern haben”. Ich hätte gern … is the polite way to order.", "my": "würde + infinitive = would (infinitive က အဆုံးမှာ)။ hätte/wäre/könnte လို အသုံးများတဲ့ ကြိယာတွေက ကိုယ်ပိုင် Konjunktiv II ပုံစံ သုံးပါတယ် — သီးသန့် မှတ်ပါ။", "mnemonic": "“würde + verb at the end — the polite ‘would’.”"}, {"id": "passive", "level": "B1", "title": "Passive: wird … gemacht", "titleDe": "Passiv", "rule": "Passive = werden + Partizip II at the end; the thing receiving the action is the subject: Die Tür wird geschlossen (someone closes it). Past: Die Tür wurde geschlossen. Do not confuse it with sein + Partizip II, which shows the finished result: Die Tür ist geschlossen (it is already shut).", "my": "werden + Partizip II = အလုပ်ခံရတယ် (passive၊ လုပ်ဆောင်နေဆဲ)။ sein + Partizip II ကတော့ ပြီးစီးတဲ့ ရလဒ်ကို ပြပါတယ် (Die Tür ist geschlossen)။", "mnemonic": "“werden in front, Partizip at the back.”"}];
 const QUESTIONS=[["articles", "___ Hund ist klein.", ["der", "die", "das"], 0, "Hund is masculine: der Hund.", "The dog is small."], ["articles", "___ Katze schläft.", ["der", "die", "das"], 1, "Katze is feminine: die Katze. Most nouns ending in -e are die.", "The cat is sleeping."], ["articles", "___ Kind spielt im Garten.", ["der", "die", "das"], 2, "Kind is neuter: das Kind.", "The child is playing in the garden."], ["articles", "___ Schule ist in Passau.", ["der", "die", "das"], 1, "Schule is feminine: die Schule.", "The school is in Passau."], ["articles", "___ Bahnhof ist groß.", ["der", "die", "das"], 0, "Bahnhof is masculine: der Bahnhof.", "The train station is big."], ["articles", "___ Mädchen lernt Deutsch.", ["der", "die", "das"], 2, "Nouns ending in -chen are always das: das Mädchen.", "The girl is learning German."], ["sein-haben", "Ich ___ Student.", ["bin", "ist", "habe"], 0, "ich + sein = ich bin.", "I am a student."], ["sein-haben", "Wir ___ müde.", ["sind", "seid", "haben"], 0, "wir + sein = wir sind.", "We are tired."], ["sein-haben", "Er ___ ein Fahrrad.", ["hat", "ist", "haben"], 0, "er + haben = er hat.", "He has a bicycle."], ["sein-haben", "___ du heute Zeit?", ["Hast", "Bist", "Haben"], 0, "du + haben = du hast. In a question the verb comes first: Hast du …?", "Do you have time today?"], ["sein-haben", "Ihr ___ aus Myanmar?", ["seid", "sind", "ist"], 0, "ihr + sein = ihr seid.", "Are you (all) from Myanmar?"], ["sein-haben", "Meine Eltern ___ zwei Kinder.", ["haben", "hat", "sind"], 0, "Meine Eltern is plural (they): sie haben.", "My parents have two children."], ["present", "Ich ___ in Passau.", ["wohne", "wohnst", "wohnt"], 0, "ich takes -e: ich wohne.", "I live in Passau."], ["present", "Du ___ sehr gut Deutsch.", ["sprichst", "spreche", "sprecht"], 0, "sprechen changes e → i for du: du sprichst.", "You speak German very well."], ["present", "Er ___ jeden Tag zur Uni.", ["fährt", "fahre", "fährst"], 0, "fahren changes a → ä for er: er fährt.", "He travels to university every day."], ["present", "Wir ___ am Abend zusammen.", ["kochen", "kocht", "kochst"], 0, "wir takes -en: wir kochen.", "We cook together in the evening."], ["present", "Ihr ___ heute Fußball?", ["spielt", "spielen", "spielst"], 0, "ihr takes -t: ihr spielt.", "Are you (all) playing football today?"], ["present", "Anna ___ ein Buch.", ["liest", "lese", "lest"], 0, "lesen changes e → ie for sie: sie liest.", "Anna is reading a book."], ["accusative", "Ich sehe ___ Hund.", ["den", "der", "dem"], 0, "Hund is masculine and the object: der → den.", "I see the dog."], ["accusative", "Er kauft ___ Apfel.", ["einen", "ein", "einem"], 0, "Apfel is masculine: ein → einen in the accusative.", "He buys an apple."], ["accusative", "Wir trinken ___ Kaffee.", ["den", "die", "das"], 0, "Kaffee is masculine: den Kaffee.", "We drink the coffee."], ["accusative", "Sie hat ___ Tasche.", ["eine", "einen", "einem"], 0, "Tasche is feminine: eine stays eine.", "She has a bag."], ["accusative", "Kennst du ___ Lehrer?", ["den", "der", "dem"], 0, "Lehrer is masculine and the object: den Lehrer.", "Do you know the teacher?"], ["accusative", "Ich brauche ___ Buch.", ["ein", "einen", "einem"], 0, "Buch is neuter: ein stays ein.", "I need a book."], ["modal", "Ich ___ heute arbeiten.", ["muss", "musst", "müssen"], 0, "ich + müssen = ich muss. The main verb arbeiten stays at the end.", "I have to work today."], ["modal", "Du ___ hier nicht rauchen.", ["darfst", "darf", "dürfen"], 0, "du + dürfen = du darfst.", "You must not smoke here."], ["modal", "Wir ___ morgen nach München fahren.", ["wollen", "will", "wollt"], 0, "wir + wollen = wir wollen.", "We want to travel to Munich tomorrow."], ["modal", "Er ___ sehr gut schwimmen.", ["kann", "kannst", "können"], 0, "er + können = er kann.", "He can swim very well."], ["modal", "Ihr ___ leise sein.", ["sollt", "soll", "sollen"], 0, "ihr + sollen = ihr sollt.", "You (all) should be quiet."], ["modal", "Anna ___ ein Auto kaufen.", ["möchte", "möchtest", "möchten"], 0, "sie (Anna) + möchten = sie möchte.", "Anna would like to buy a car."], ["perfekt", "Ich habe gestern Fußball ___.", ["gespielt", "spielen", "spielt"], 0, "spielen → gespielt (ge- + -t).", "I played football yesterday."], ["perfekt", "Wir sind nach Berlin ___.", ["gefahren", "gefahrt", "fahren"], 0, "fahren → gefahren, with sein because it is movement.", "We travelled to Berlin."], ["perfekt", "Er hat das Buch ___.", ["gelesen", "gelest", "lesen"], 0, "lesen → gelesen (ge- + -en).", "He read the book."], ["perfekt", "Sie ist um sieben Uhr ___.", ["aufgestanden", "aufstehen", "aufgestandet"], 0, "aufstehen → aufgestanden, with sein.", "She got up at seven o'clock."], ["perfekt", "Hast du schon ___?", ["gegessen", "geesst", "essen"], 0, "essen → gegessen.", "Have you eaten already?"], ["perfekt", "Ich habe meine Hausaufgaben ___.", ["gemacht", "machen", "gemachtt"], 0, "machen → gemacht.", "I did my homework."], ["dative", "Ich fahre mit ___ Bus.", ["dem", "den", "der"], 0, "mit + dative; Bus is masculine: dem Bus.", "I travel by bus."], ["dative", "Sie hilft ___ Frau.", ["der", "die", "den"], 0, "helfen takes the dative; Frau is feminine: der Frau.", "She helps the woman."], ["dative", "Wir wohnen bei ___ Eltern.", ["den", "die", "der"], 0, "bei + dative; Eltern is plural: den Eltern.", "We live with our parents."], ["dative", "Er gibt ___ Kind ein Buch.", ["dem", "das", "den"], 0, "The receiver is dative; Kind is neuter: dem Kind.", "He gives the child a book."], ["dative", "Nach ___ Arbeit gehe ich nach Hause.", ["der", "die", "den"], 0, "nach + dative; Arbeit is feminine: der Arbeit.", "After work I go home."], ["dative", "Ich spreche mit ___ Lehrer.", ["dem", "den", "der"], 0, "mit + dative; Lehrer is masculine: dem Lehrer.", "I speak with the teacher."], ["nebensatz", "Ich bleibe zu Hause, weil ich krank ___.", ["bin", "ist", "sein"], 0, "After weil the verb goes last: weil ich krank bin.", "I stay at home because I am ill."], ["nebensatz", "Er sagt, dass er morgen ___.", ["kommt", "kommen", "kommst"], 0, "After dass the verb goes last: dass er morgen kommt.", "He says that he is coming tomorrow."], ["nebensatz", "Wir lernen Deutsch, weil wir in Deutschland ___.", ["wohnen", "wohnt", "wohne"], 0, "wir wohnen, pushed to the end by weil.", "We learn German because we live in Germany."], ["nebensatz", "Sie fragt, ob du Zeit ___.", ["hast", "haben", "hat"], 0, "After ob the verb goes last: ob du Zeit hast.", "She asks whether you have time."], ["nebensatz", "Ich weiß, dass das Wetter heute gut ___.", ["ist", "bin", "sein"], 0, "das Wetter ist — verb at the end after dass.", "I know that the weather is good today."], ["nebensatz", "Er kommt später, weil der Zug Verspätung ___.", ["hat", "haben", "ist"], 0, "der Zug hat Verspätung — verb last after weil.", "He is coming later because the train is delayed."], ["relative-prep", "Das ist der Mann, mit ___ ich gesprochen habe.", ["dem", "den", "der"], 0, "mit + dative; Mann is masculine: mit dem.", "That is the man I spoke with."], ["relative-prep", "Die Frau, für ___ ich arbeite, ist nett.", ["die", "der", "den"], 0, "für + accusative; Frau is feminine: für die.", "The woman I work for is nice."], ["relative-prep", "Das Buch, über ___ wir sprechen, ist spannend.", ["das", "dem", "den"], 0, "über + accusative here; Buch is neuter: über das.", "The book we are talking about is exciting."], ["relative-prep", "Der Freund, bei ___ ich wohne, heißt Jonas.", ["dem", "den", "der"], 0, "bei + dative; Freund is masculine: bei dem.", "The friend I live with is called Jonas."], ["relative-prep", "Die Stadt, in ___ ich lebe, ist Passau.", ["der", "die", "den"], 0, "in + dative for location; Stadt is feminine: in der.", "The city I live in is Passau."], ["relative-prep", "Das Thema, von ___ er erzählt, ist interessant.", ["dem", "das", "den"], 0, "von + dative; Thema is neuter: von dem.", "The topic he talks about is interesting."], ["adjective-endings", "Der ___ Hund ist freundlich.", ["kleine", "kleinen", "kleiner"], 0, "Nominative after der: der kleine Hund.", "The small dog is friendly."], ["adjective-endings", "Ich sehe den ___ Hund.", ["kleinen", "kleine", "kleiner"], 0, "Accusative masculine after den: den kleinen Hund.", "I see the small dog."], ["adjective-endings", "Das ist eine ___ Stadt.", ["schöne", "schönen", "schönem"], 0, "Nominative feminine after eine: eine schöne Stadt.", "That is a beautiful city."], ["adjective-endings", "Wir wohnen in einem ___ Haus.", ["kleinen", "kleine", "kleines"], 0, "Dative after einem: einem kleinen Haus.", "We live in a small house."], ["adjective-endings", "Die ___ Kinder spielen draußen.", ["kleinen", "kleine", "kleiner"], 0, "Plural after die: die kleinen Kinder.", "The small children are playing outside."], ["adjective-endings", "Er trägt eine ___ Jacke.", ["rote", "roten", "roter"], 0, "Accusative feminine after eine: eine rote Jacke.", "He is wearing a red jacket."], ["konjunktiv2", "Wenn ich Zeit ___, würde ich reisen.", ["hätte", "habe", "hatte"], 0, "Unreal wish: Wenn ich Zeit hätte …", "If I had time, I would travel."], ["konjunktiv2", "Ich ___ gern ein Glas Wasser.", ["hätte", "habe", "wäre"], 0, "Ich hätte gern … is the polite order.", "I would like a glass of water."], ["konjunktiv2", "An deiner Stelle ___ ich mehr lernen.", ["würde", "wirst", "wollen"], 0, "würde + infinitive lernen at the end.", "In your place, I would learn more."], ["konjunktiv2", "Es ___ schön, wenn du kommen könntest.", ["wäre", "ist", "sein"], 0, "wäre = would be, for a wish.", "It would be nice if you could come."], ["konjunktiv2", "Wir ___ morgen gern ins Kino gehen.", ["würden", "würde", "wird"], 0, "wir würden + infinitive gehen.", "We would like to go to the cinema tomorrow."], ["konjunktiv2", "Könntest du mir bitte ___?", ["helfen", "hilfst", "geholfen"], 0, "After könntest, the infinitive helfen goes last.", "Could you please help me?"], ["passive", "Das Haus ___ 1990 gebaut.", ["wurde", "ist", "hat"], 0, "Past passive: wurde + gebaut.", "The house was built in 1990."], ["passive", "Die Tür wird jeden Abend ___.", ["geschlossen", "schließen", "schließt"], 0, "wird + Partizip II: geschlossen.", "The door is closed every evening."], ["passive", "Der Brief ___ gestern geschrieben.", ["wurde", "wird", "werden"], 0, "Gestern = past: wurde geschrieben.", "The letter was written yesterday."], ["passive", "Hier ___ Deutsch gesprochen.", ["wird", "werden", "wirst"], 0, "Impersonal passive: Hier wird Deutsch gesprochen.", "German is spoken here."], ["passive", "Die Autos werden in Deutschland ___.", ["produziert", "produzieren", "produzierst"], 0, "werden + Partizip II: produziert.", "The cars are produced in Germany."], ["passive", "Das Essen wird frisch ___.", ["gekocht", "kochen", "kocht"], 0, "wird + Partizip II: gekocht.", "The food is cooked fresh."]];
@@ -433,6 +452,7 @@ function showVoiceNote(){if(voiceNoteShown)return;voiceNoteShown=true;try{const 
 function speak(text,rate){try{if(!("speechSynthesis" in window)){showVoiceNote();return}const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";const v=germanVoiceCache||germanVoice();if(v)u.voice=v;else showVoiceNote();u.rate=rate||0.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 if("speechSynthesis" in window){germanVoice();speechSynthesis.onvoiceschanged=()=>germanVoice()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function mixedLangHtml(text){return esc(text).replace(/([\u1000-\u109f]+(?:[\s·—–\-/()]+[\u1000-\u109f]+)*)/gu,'<span lang="my">$1</span>')}
 function renderStats(){
  $("#stAnswered").textContent=progress.answered;
  $("#stAccuracy").textContent=progress.answered?Math.round(100*progress.correct/progress.answered)+"%":"—";
@@ -444,6 +464,8 @@ function renderStats(){
 function wordType(w){return w[7]||"noun"}
 function typeGroup(w){const t=wordType(w);return (t==="adverb"||t==="phrase"||t==="number")?"advphrase":t}
 function detailLabel(w){const t=wordType(w);return t==="noun"?"Plural":t==="verb"?"Forms · ပုံစံများ":t==="adjective"?"Opposite · ဆန့်ကျင်ဘက်":t==="number"?"Digit · ဂဏန်း":"Usage · အသုံးပြုပုံ"}
+function detailLabelHtml(w){return mixedLangHtml(detailLabel(w))}
+function typePillHtml(type){return mixedLangHtml(TYPE_PILL[type]||type)}
 const TYPE_PILL={noun:"Noun · နာမ်",verb:"Verb · ကြိယာ",adjective:"Adjective · နာမဝိသေသန",adverb:"Adverb · ကြိယာဝိသေသန",phrase:"Phrase · စကားစု",number:"Number · ကိန်းဂဏန်း"};
 const SPEAKER_SVG='<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6"/><path d="M18.5 6.5c2.3 3 2.3 8 0 11"/></svg>';
 const BOOKMARK_SVG='<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
@@ -774,19 +796,19 @@ function vtFormHtml(form,t,stem){
 }
 function verbTableHtml(word){
  const t=VERB_TABLES[word];if(!t)return "";
- const row=(label,value)=>`<tr><th scope="row">${label}</th><td>${value}</td></tr>`;
+ const row=(label,value,labelLang,valueLang)=>`<tr><th scope="row" lang="${labelLang||"de"}">${label}</th><td lang="${valueLang||"de"}">${value}</td></tr>`;
  const p=t.praesens;
- return `<div class="verb-table-wrap"><button type="button" class="secondary verb-table-btn" data-verb-table aria-expanded="false">Verb table <span class="vt-arrow" aria-hidden="true">▾</span> · ကြိယာဇယား</button><div class="verb-table" hidden>
- <div class="vt-head"><span class="vt-inf">${esc(t.infinitive)}</span>${t.reflexive?' <span class="pill">reflexive · sich</span>':""}</div>
+ return `<div class="verb-table-wrap"><button type="button" class="secondary verb-table-btn" data-verb-table aria-expanded="false">Verb table <span class="vt-arrow" aria-hidden="true">▾</span> · <span lang="my">ကြိယာဇယား</span></button><div class="verb-table" hidden>
+ <div class="vt-head"><span class="vt-inf" lang="de">${esc(t.infinitive)}</span>${t.reflexive?' <span class="pill">reflexive · <span lang="de">sich</span></span>':""}</div>
  <table class="vt-table"><tbody>
- <tr class="vt-section"><th colspan="2">Präsens · present</th></tr>
+ <tr class="vt-section"><th colspan="2"><span lang="de">Präsens</span> · present</th></tr>
  ${row("ich",vtFormHtml(p.ich,t,false))}
  ${row("du",vtFormHtml(p.du,t,true))}
  ${row("er / sie / es",vtFormHtml(p.er,t,true))}
  ${row("wir",vtFormHtml(p.wir,t,false))}
  ${row("ihr",vtFormHtml(p.ihr,t,false))}
  ${row("sie / Sie",vtFormHtml(p.sie,t,false))}
- <tr class="vt-section"><th colspan="2">Other forms · အခြားပုံစံများ</th></tr>
+ <tr class="vt-section"><th colspan="2">Other forms · <span lang="my">အခြားပုံစံများ</span></th></tr>
  ${row("Präteritum (ich)",esc(t.praeteritumIch))}
  ${row("Perfekt (ich)",esc(t.perfektIch))}
  ${row("Futur I (ich)",esc(t.futurIch))}
@@ -794,9 +816,9 @@ function verbTableHtml(word){
  ${row("Imperativ (du)",vtFormHtml(t.imperativDu,t,false))}
  ${row("Imperativ (ihr)",vtFormHtml(t.imperativIhr,t,false))}
  ${row("Partizip II",esc(t.partizip2))}
- ${row("Auxiliary (Perfekt)",'<span class="vt-gold">'+esc(t.auxiliary)+'</span>')}
- ${row("Separable",t.separable?'Yes · <span class="vt-gold">'+esc(t.separablePrefix)+'</span>-':"No")}
- ${t.reflexive?row("Reflexive","Yes (sich)"):""}
+ ${row("Auxiliary (Perfekt)",'<span class="vt-gold">'+esc(t.auxiliary)+'</span>',"en")}
+ ${row("Separable",t.separable?'Yes · <span class="vt-gold" lang="de">'+esc(t.separablePrefix)+'</span>-':"No","en","en")}
+ ${t.reflexive?row("Reflexive",'Yes (<span lang="de">sich</span>)',"en","en"):""}
  </tbody></table></div></div>`;
 }
 function bindVerbTables(root){
@@ -812,19 +834,19 @@ function bindVerbTables(root){
 function wordCard(w,mode,matchNote){if(typeof matchNote!=="string"||!matchNote)matchNote=null;if(mode!=="dictionary")mode="home";
  const [level,art,word,plural,en,my,ex]=w;const exMy=w[8]||"";const exEn=w[9]||"";const type=wordType(w);const key=art+" "+word;const isKnown=!!known[key];const isLearning=!!learning[key];
  const title=type==="noun"?`<span class="${art}">${art}</span> ${esc(word)}`:esc(word);
- const detail=plural&&plural!=="—"?`<p class="word-detail">${detailLabel(w)}: <span class="word-detail-val">${esc(plural)}</span></p>`:"";
+ const detail=plural&&plural!=="—"?`<p class="word-detail">${detailLabelHtml(w)}: <span class="word-detail-val" lang="${type==="number"?"en":"de"}">${esc(plural)}</span></p>`:"";
  const speakText=(type==="noun"?art+" ":"")+word;
  const ipa=ipaFor(w);
  const saved=!!savedWords[key];
  const actions=mode==="dictionary"
-  ?`<button type="button" class="${saved?"btn-saved":"secondary"} btn-save" data-save="${esc(key)}" aria-pressed="${saved}" aria-label="${saved?"Unsave":"Save"} ${esc(word)}">${BOOKMARK_SVG}${saved?"Saved · သိမ်းပြီး":"Save · သိမ်းရန်"}</button>`
-  :`<button type="button" class="${isKnown?"btn-know-on":"btn-know"}" data-known="${esc(key)}" data-known-value="1" aria-pressed="${isKnown}" aria-label="Mark ${esc(word)} as known">✓ I know this · သိပြီ</button><button type="button" class="${isLearning?"btn-learning":"secondary"}" data-known="${esc(key)}" data-known-value="0" aria-pressed="${isLearning}" aria-label="Mark ${esc(word)} as still learning">Still learning · လေ့လာနေဆဲ</button>`;
- return `<article class="word"><div class="word-head"><h3 class="word-title">${title}</h3><span class="word-pills"><span class="pill">${TYPE_PILL[type]||type}</span><span class="pill pill-level num">${level}</span></span></div>
- ${matchNote?`<p class="form-note">${esc(matchNote)} → ${esc(type==="noun"?art+" "+word:word)}</p>`:""}
- <div class="word-meta">${ipa?`<span class="ipa">${esc(ipa)}</span>`:""}<span class="listen-row"><button type="button" class="secondary speak-btn" data-speak="${esc(speakText)}" aria-label="Listen to ${esc(speakText)}">${SPEAKER_SVG}Listen · နားထောင်ရန်</button><button type="button" class="secondary speak-slow" data-speak-slow="${esc(speakText)}" aria-label="Listen slowly to ${esc(speakText)}">${SPEAKER_SVG}Slow · ဖြည်းဖြည်း</button></span></div>
+  ?`<button type="button" class="${saved?"btn-saved":"secondary"} btn-save" data-save="${esc(key)}" aria-pressed="${saved}" aria-label="${saved?"Unsave":"Save"} ${esc(word)}">${BOOKMARK_SVG}${saved?'Saved · <span lang="my">သိမ်းပြီး</span>':'Save · <span lang="my">သိမ်းရန်</span>'}</button>`
+  :`<button type="button" class="${isKnown?"btn-know-on":"btn-know"}" data-known="${esc(key)}" data-known-value="1" aria-pressed="${isKnown}" aria-label="Mark ${esc(word)} as known">✓ I know this · <span lang="my">သိပြီ</span></button><button type="button" class="${isLearning?"btn-learning":"secondary"}" data-known="${esc(key)}" data-known-value="0" aria-pressed="${isLearning}" aria-label="Mark ${esc(word)} as still learning">Still learning · <span lang="my">လေ့လာနေဆဲ</span></button>`;
+ return `<article class="word"><div class="word-head"><h3 class="word-title" lang="de">${title}</h3><span class="word-pills"><span class="pill">${typePillHtml(type)}</span><span class="pill pill-level num">${level}</span></span></div>
+ ${matchNote?`<p class="form-note" lang="de">${esc(matchNote)} → ${esc(type==="noun"?art+" "+word:word)}</p>`:""}
+ <div class="word-meta">${ipa?`<span class="ipa">${esc(ipa)}</span>`:""}<span class="listen-row"><button type="button" class="secondary speak-btn" data-speak="${esc(speakText)}" aria-label="Listen to ${esc(speakText)}">${SPEAKER_SVG}Listen · <span lang="my">နားထောင်ရန်</span></button><button type="button" class="secondary speak-slow" data-speak-slow="${esc(speakText)}" aria-label="Listen slowly to ${esc(speakText)}">${SPEAKER_SVG}Slow · <span lang="my">ဖြည်းဖြည်း</span></button></span></div>
  ${detail}
- <p class="word-meaning">${esc(en)} <span class="muted">·</span> ${esc(my)}</p>
- <div class="ex-box"><p class="ex-line"><button type="button" class="secondary ex-speak" data-speak-ex="${esc(ex)}" aria-label="Listen to example sentence for ${esc(word)}">${SPEAKER_SVG}</button><span>${esc(ex)}${exEn?` <span class="ex-en">— ${esc(exEn)}</span>`:""}</span></p>${exMy?`<p class="ex-my">${esc(exMy)}</p>`:""}</div>
+ <p class="word-meaning"><span lang="en">${esc(en)}</span> <span class="muted">·</span> <span lang="my">${esc(my)}</span></p>
+ <div class="ex-box"><p class="ex-line"><button type="button" class="secondary ex-speak" data-speak-ex="${esc(ex)}" aria-label="Listen to example sentence for ${esc(word)}">${SPEAKER_SVG}</button><span><span lang="de">${esc(ex)}</span>${exEn?` <span class="ex-en" lang="en">— ${esc(exEn)}</span>`:""}</span></p>${exMy?`<p class="ex-my" lang="my">${esc(exMy)}</p>`:""}</div>
  <div class="row word-actions">${actions}</div>${type==="verb"?verbTableHtml(word):""}</article>`;
 }
 function bindWordButtons(root){
@@ -925,7 +947,7 @@ function renderVocab(opts){
  const noteByWord=new Map(matches.map(m=>[m.w,m.note]));
  paintTypeChips("[data-vocab-type]",vocabFilter);
  const savedCount=scope.filter(w=>savedWords[wordKey(w)]).length;
- const chip=$("#savedChip");if(chip){chip.textContent="Saved · သိမ်းပြီး ("+savedCount+")";chip.setAttribute("aria-pressed",String(savedOnly))}
+ const chip=$("#savedChip");if(chip){chip.innerHTML='Saved · <span lang="my">သိမ်းပြီး</span> ('+savedCount+")";chip.setAttribute("aria-pressed",String(savedOnly))}
  const pages=Math.max(1,Math.ceil(list.length/VOCAB_PAGE_SIZE));
  if(vocabPage>pages)vocabPage=pages;
  if(vocabPage<1)vocabPage=1;
@@ -933,7 +955,7 @@ function renderVocab(opts){
  const end=Math.min(list.length,vocabPage*VOCAB_PAGE_SIZE);
  const pageList=list.slice(start?start-1:0,end);
  const showing=$("#vocabShowing");if(showing)showing.textContent=list.length?("Page "+vocabPage+" of "+pages+" · showing "+start+"–"+end+" of "+list.length+" words"):("Showing 0 of "+scope.length+" words");
- $("#vocab").innerHTML=pageList.length?pageList.map(w=>wordCard(w,"dictionary",noteByWord.get(w))).join(""):(savedOnly&&!q?'<p class="muted">No saved words here yet. Tap Save on a word to keep it here.</p>':'<p class="muted">No words found. Check the spelling, or try the base form (for example <b>fahren</b> instead of <b>fährt</b>, <b>das Auto</b> instead of <b>Autos</b>). You can also search in English or Burmese.</p>');
+ $("#vocab").innerHTML=pageList.length?pageList.map(w=>wordCard(w,"dictionary",noteByWord.get(w))).join(""):(savedOnly&&!q?'<p class="muted">No saved words here yet. Tap Save on a word to keep it here.</p>':'<p class="muted">No words found. Check the spelling, or try the base form (for example <b lang="de">fahren</b> instead of <b lang="de">fährt</b>, <b lang="de">das Auto</b> instead of <b lang="de">Autos</b>). You can also search in English or Burmese.</p>');
  const pagerHTML=vocabPagerHTML(vocabPage,pages,list.length,start,end);
  ["#vocabPagerTop","#vocabPagerBottom"].forEach(sel=>{
   const el=$(sel);if(!el)return;el.innerHTML=pagerHTML;
@@ -1042,35 +1064,35 @@ function renderPracticeStart(){
  const due=dueCount();
  $("#practiceStart").innerHTML=
   continueCardsHtml()+
-  "<h2>Today's 10 questions · ဒီနေ့ မေးခွန်း ၁၀ ခု</h2>"+
+  "<h2>Today's 10 questions · <span lang=\"my\">ဒီနေ့ မေးခွန်း ၁၀ ခု</span></h2>"+
   "<p class=\"muted\">A mix of A1, A2 and B1 — articles to passive. The set changes every day. "+
   "Unfinished rounds save on this device, so you can stop and continue later.</p>"+
-  "<button class=\"p-full\" id=\"pStartToday\">Start · စတင်ရန်</button>"+
+  "<button class=\"p-full\" id=\"pStartToday\">Start · <span lang=\"my\">စတင်ရန်</span></button>"+
   "<div class=\"p-levels\">"+
   ["A1","A2","B1"].map(l=>"<button data-p-level=\""+l+"\" aria-label=\"Start "+l+" practice\">"+l+" only</button>").join("")+"</div>"+
-  "<button class=\"p-full p-gold\" id=\"pStartWords\">A1 words quiz · A1 စကားလုံးများ — der/die/das, verbs &amp; meanings</button>"+
+  "<button class=\"p-full p-gold\" id=\"pStartWords\">A1 words quiz · <span lang=\"my\">A1 စကားလုံးများ</span> — <span lang=\"de\">der/die/das</span>, verbs &amp; meanings</button>"+
   (weak?"<button class=\"p-full p-gold\" id=\"pStartWeak\">Repeat your weak topic: "+esc(weak.topic.title)+
    " ("+weak.c+"/"+weak.n+" correct)</button>":"")+
-  "<h3 style=\"margin-top:28px\">Typing, listening &amp; sentences · စာရိုက်၊ နားထောင်၊ ဝါကျ</h3>"+
+  "<h3 style=\"margin-top:28px\">Typing, listening &amp; sentences · <span lang=\"my\">စာရိုက်၊ နားထောင်၊ ဝါကျ</span></h3>"+
   "<p class=\"muted\">Review due today: <b>"+due+"</b>. Difficult words and missed answers return after "+
   "1, 3, 7, 14 and 30 days. New exercises save on this device, so you can stop and continue later.</p>"+
   "<button class=\"p-full p-gold\" id=\"pStartReview\""+(due?"":" disabled")+">"+
-  (due?"Start review · ပြန်လေ့ကျင့်ရန် ("+due+" due)":"Review due today: 0 · ဒီနေ့ ပြန်လေ့ကျင့်ရန် မရှိပါ")+"</button>"+
-  "<p id=\"exercise-level-label\" style=\"margin:.6em 0 0;font-weight:600\">Exercise level · လေ့ကျင့်ခန်း အဆင့်</p>"+
+  (due?"Start review · <span lang=\"my\">ပြန်လေ့ကျင့်ရန်</span> ("+due+" due)":"Review due today: 0 · <span lang=\"my\">ဒီနေ့ ပြန်လေ့ကျင့်ရန် မရှိပါ</span>")+"</button>"+
+  "<p id=\"exercise-level-label\" style=\"margin:.6em 0 0;font-weight:600\">Exercise level · <span lang=\"my\">လေ့ကျင့်ခန်း အဆင့်</span></p>"+
   "<div class=\"level-select\" role=\"group\" aria-labelledby=\"exercise-level-label\">"+
   ["Mixed","A1","A2","B1"].map(l=>"<button type=\"button\" data-ex-level=\""+l+"\" aria-label=\"Show "+l+" exercises\" aria-pressed=\""+(exerciseLevel===l)+"\">"+l+"</button>").join("")+"</div>"+
   "<div class=\"ex-grid\">"+
-  "<button type=\"button\" data-exercise=\"typing\" aria-label=\"Start "+exerciseLevel+" typing exercise\"><b>Typing</b><span>စာရိုက်လေ့ကျင့်ရန် · type the German word</span></button>"+
-  "<button type=\"button\" data-exercise=\"listening\" aria-label=\"Start "+exerciseLevel+" listening exercise\"><b>Listening</b><span>နားထောင်လေ့ကျင့်ရန် · word or sentence</span></button>"+
-  "<button type=\"button\" data-exercise=\"sentence\" aria-label=\"Start "+exerciseLevel+" sentence building exercise\"><b>Sentence building</b><span>ဝါကျတည်ဆောက်ရန် · tap words in order</span></button>"+
+  "<button type=\"button\" data-exercise=\"typing\" aria-label=\"Start "+exerciseLevel+" typing exercise\"><b>Typing</b><span><span lang=\"my\">စာရိုက်လေ့ကျင့်ရန်</span> · type the German word</span></button>"+
+  "<button type=\"button\" data-exercise=\"listening\" aria-label=\"Start "+exerciseLevel+" listening exercise\"><b>Listening</b><span><span lang=\"my\">နားထောင်လေ့ကျင့်ရန်</span> · word or sentence</span></button>"+
+  "<button type=\"button\" data-exercise=\"sentence\" aria-label=\"Start "+exerciseLevel+" sentence building exercise\"><b>Sentence building</b><span><span lang=\"my\">ဝါကျတည်ဆောက်ရန်</span> · tap words in order</span></button>"+
   "</div>";
  bindContinueCards($("#practiceStart"));
- $("#pStartToday").onclick=()=>startRound("Today's 10 questions",todaysTen(),()=>todaysTen(),{type:"today"});
+ $("#pStartToday").onclick=()=>requestStart(()=>startRound("Today's 10 questions",todaysTen(),()=>todaysTen(),{type:"today"}));
  document.querySelectorAll("[data-p-level]").forEach(b=>{
   const l=b.dataset.pLevel;
-  b.onclick=()=>startRound(l+" only",levelRound(l),()=>levelRound(l),{type:"level",level:l});
+  b.onclick=()=>requestStart(()=>startRound(l+" only",levelRound(l),()=>levelRound(l),{type:"level",level:l}));
  });
- $("#pStartWords").onclick=()=>startRound("A1 words quiz",makeWordsQuiz(10),()=>makeWordsQuiz(10),{type:"words"});
+ $("#pStartWords").onclick=()=>requestStart(()=>startRound("A1 words quiz",makeWordsQuiz(10),()=>makeWordsQuiz(10),{type:"words"}));
  const wb=$("#pStartWeak");
  if(wb&&weak)wb.onclick=()=>startTopicRound(weak.topic.id);
  const rb=$("#pStartReview");
@@ -1080,7 +1102,8 @@ function renderPracticeStart(){
  });
  document.querySelectorAll("[data-exercise]").forEach(b=>b.onclick=()=>startExercise(b.dataset.exercise));
 }
-function startTopicRound(topicId){
+function startTopicRound(topicId){requestStart(()=>doStartTopicRound(topicId))}
+function doStartTopicRound(topicId){
  const t=topicById[topicId];
  if(topicId==="a1-words"){startRound(t.title,makeWordsQuiz(10),()=>makeWordsQuiz(10),{type:"words"});return}
  const gen=()=>shuffleArr(topicQuestions(topicId)).map(q=>makeQuestion(q));
@@ -1088,15 +1111,37 @@ function startTopicRound(topicId){
 }
 function startRound(title,list,restart,restartKind){
  quiz={title:title,list:list,i:0,score:0,mistakes:[],chosen:null,restart:restart,restartKind:restartKind||null};
- localSession=null;
+ localSession=null;localSaved=null;store.remove("localExercise");
  saveActiveRound();
  renderQuestion();renderPracticeStart();renderHomeExtras();
  $("#quiz").scrollIntoView({behavior:"smooth",block:"start"});
 }
+/* Capitalise the first word of a corrected sentence (and after . ! ?
+   inside it): "die Katze schläft." -> "Die Katze schläft." Word phrases
+   without sentence punctuation keep dictionary form ("die Katze"). */
+function capitalizeSentenceStart(text){
+ const trimmed=String(text).trim();
+ if(!/[.!?]["'”’)]?$/u.test(trimmed))return text;
+ return String(text).replace(/(^|[.!?]\s+)(["'“„(]?)([a-zäöüß])/gu,
+  (match,prefix,quote,letter)=>prefix+quote+letter.toLocaleUpperCase("de-DE"));
+}
+function sentenceLikePrompt(prompt){return /[.!?]["'”’)]?$/u.test(String(prompt).trim())}
+function capitalizePromptBefore(prompt,before){
+ if(!sentenceLikePrompt(prompt))return before;
+ return before.replace(/(^|[.!?]\s+)(["'“„(]?)([a-zäöüß])/gu,
+  (match,prefix,quote,letter)=>prefix+quote+letter.toLocaleUpperCase("de-DE"));
+}
+function capitalizedBlankAnswer(prompt,before,answer){
+ const startsSentence=before.trim()===""||/[.!?]["'”’)]?\s*$/u.test(before);
+ if(!sentenceLikePrompt(prompt)||!startsSentence||!answer)return answer;
+ return answer.charAt(0).toLocaleUpperCase("de-DE")+answer.slice(1);
+}
 function promptHtml(q){
- const blank=quiz.chosen===null?"___":q.choices[q.correct];
+ const parts=q.prompt.split("___");
+ const before=capitalizePromptBefore(q.prompt,parts[0]||"");
+ const blank=quiz.chosen===null?"___":capitalizedBlankAnswer(q.prompt,parts[0]||"",q.choices[q.correct]);
  const cls=quiz.chosen===null?"p-blank":"p-blank good";
- return esc(q.prompt).replace("___","<span class=\""+cls+"\">"+esc(blank)+"</span>");
+ return esc(before)+"<span class=\""+cls+"\">"+esc(blank)+"</span>"+esc(parts.slice(1).join("___"));
 }
 function renderQuestion(){
  const box=$("#quiz");
@@ -1109,26 +1154,26 @@ function renderQuestion(){
   "<p class=\"muted\" style=\"margin:.2em 0\">Question "+(quiz.i+1)+" of "+quiz.list.length+"</p>"+
   "<div class=\"p-progress\"><i style=\"width:"+pct+"%\"></i></div>"+
   "<p style=\"margin:.4em 0\"><span class=\"p-badge\">"+q.level+"</span> <b>"+esc(q.topicTitle)+"</b></p>"+
-  "<p class=\"p-prompt\">"+promptHtml(q)+"</p>"+
-  (q.translation?"<p class=\"muted\">"+esc(q.translation)+"</p>":"")+
+  "<p class=\"p-prompt\" lang=\"de\">"+promptHtml(q)+"</p>"+
+  (q.translation?"<p class=\"muted\" lang=\""+(q.topicId==="a1-words"&&q.prompt.includes("= ___")?"de":"en")+"\">"+mixedLangHtml(q.translation)+"</p>":"")+
   "<div>"+q.choices.map((c,idx)=>{
     let cls="opt",mark="";
     if(answered&&idx===q.correct){cls+=" correct";mark=" ✓"}
     if(answered&&idx===quiz.chosen&&idx!==q.correct){cls+=" wrong";mark=" ✕"}
-    return "<button class=\""+cls+"\" data-opt=\""+idx+"\""+(answered?" disabled":"")+">"+esc(c)+mark+"</button>";
+    return "<button class=\""+cls+"\" data-opt=\""+idx+"\" lang=\""+(q.prompt.includes("= ___")?"en":"de")+"\""+(answered?" disabled":"")+">"+esc(c)+mark+"</button>";
    }).join("")+"</div>";
  if(answered){
   html+="<div class=\"feedback\" role=\"status\"><p class=\""+(ok?"good":"bad")+"\"><b>"+
-   (ok?"Richtig! ✓ မှန်ပါတယ်":"Nicht ganz — read the correct sentence.")+"</b></p>"+
-   "<p class=\"corrected-label\">Correct sentence · အမှန်ဝါကျ</p>"+
+   (ok?'<span lang="de">Richtig!</span> ✓ <span lang="my">မှန်ပါတယ်</span>':'<span lang="de">Nicht ganz</span> — read the correct sentence.')+"</b></p>"+
+   "<p class=\"corrected-label\">Correct sentence · <span lang=\"my\">အမှန်ဝါကျ</span></p>"+
    "<p class=\"corrected-sentence\" lang=\"de\">"+correctedSentenceHtml(q)+"</p>"+
-   (ok?"":"<p class=\"you-chose\">You chose <s>"+esc(q.choices[quiz.chosen])+"</s></p>")+
-   "<p>"+esc(q.explanation)+"</p>"+
-   "<p class=\"muted\">"+esc(t.my)+"</p>"+
-   "<p class=\"g-chant\">"+esc(t.mnemonic)+"</p>"+
+   (ok?"":"<p class=\"you-chose\">You chose <s lang=\""+(q.prompt.includes("= ___")?"en":"de")+"\">"+esc(q.choices[quiz.chosen])+"</s></p>")+
+   "<p lang=\"en\">"+mixedLangHtml(q.explanation)+"</p>"+
+   "<p class=\"muted\" lang=\"my\">"+esc(t.my)+"</p>"+
+   "<p class=\"g-chant\" lang=\"en\">"+esc(t.mnemonic)+"</p>"+
    "<button id=\"pNext\">"+(quiz.i+1>=quiz.list.length?"See result":"Next →")+"</button></div>";
  }
- html+="<button class=\"p-stop\" id=\"pStop\">Stop for now — resume later · နောက်မှ ဆက်လုပ်ရန်</button>";
+ html+="<button class=\"p-stop\" id=\"pStop\">Stop for now — resume later · <span lang=\"my\">နောက်မှ ဆက်လုပ်ရန်</span></button>";
  box.innerHTML=html;
  box.querySelectorAll("[data-opt]").forEach(btn=>btn.onclick=()=>answerQuestion(Number(btn.dataset.opt)));
  const nb=$("#pNext");if(nb){nb.onclick=()=>{quiz.i++;quiz.chosen=null;saveActiveRound();renderQuestion();renderPracticeStart();renderHomeExtras()};nb.focus()}
@@ -1155,45 +1200,45 @@ function renderResult(){
  const box=$("#quiz"),n=quiz.list.length,score=quiz.score;
  const msg=score===n?"Perfekt! Every answer correct.":
   (score/n>=0.7?"Gut gemacht — nearly there.":"Good practice. The mistakes below are the ones to remember.");
- let html="<h3>"+esc(quiz.title)+" · finished · ပြီးပါပြီ</h3>"+
+ let html="<h3>"+esc(quiz.title)+" · finished · <span lang=\"my\">ပြီးပါပြီ</span></h3>"+
   "<p class=\"p-score\">"+score+" / "+n+"</p><p>"+msg+"</p>";
  if(quiz.mistakes.length){
   html+="<h4>Mistakes to remember</h4>"+quiz.mistakes.map(m=>{
    const q=m.q;
    return "<div class=\"p-mistake\"><p class=\"corrected-sentence\" style=\"font-size:1.125rem\" lang=\"de\">"+correctedSentenceHtml(q)+"</p>"+
-    "<p class=\"you-chose\">You chose <s>"+esc(q.choices[m.chosen])+"</s></p>"+
-    "<p>"+esc(q.explanation)+"</p></div>";
+    "<p class=\"you-chose\">You chose <s lang=\""+(q.prompt.includes("= ___")?"en":"de")+"\">"+esc(q.choices[m.chosen])+"</s></p>"+
+    "<p lang=\"en\">"+mixedLangHtml(q.explanation)+"</p></div>";
   }).join("");
  }
  html+="<div class=\"row\" style=\"margin-top:14px\"><button id=\"pAgain\">Practice again</button>"+
   "<button class=\"secondary\" id=\"pDone\">Done for now</button></div>";
  box.innerHTML=html;
  const restart=quiz.restart,title=quiz.title;
- $("#pAgain").onclick=()=>startRound(title,restart(),restart);
+ $("#pAgain").onclick=()=>requestStart(()=>startRound(title,restart(),restart));
  $("#pDone").onclick=()=>{quiz=null;renderQuestion();renderPracticeStart();renderPracticeTopics();renderHomeExtras()};
  renderPracticeStart();renderPracticeTopics();renderHomeExtras();
 }
 const LEVEL_GROUPS=[["A1","Basics · အခြေခံ"],["A2","Everyday grammar · နေ့စဉ်သုံး"],["B1","Going further · နောက်တစ်ဆင့်"]];
 function renderPracticeTopics(){
  const stats=topicStats();
- let html="<h2>Grammar &amp; word topics A1–B1 · သဒ္ဒါနှင့် စကားလုံး အကြောင်းအရာများ</h2>"+
+ let html="<h2>Grammar &amp; word topics A1–B1 · <span lang=\"my\">သဒ္ဒါနှင့် စကားလုံး အကြောင်းအရာများ</span></h2>"+
   "<p class=\"muted\">Tap a topic for the rule and a memory hook, then practise just that topic.</p>";
  LEVEL_GROUPS.forEach(g=>{
   const level=g[0],hint=g[1];
   let n=0,c=0;TOPICS.filter(t=>t.level===level).forEach(t=>{n+=stats[t.id].n;c+=stats[t.id].c});
-  html+="<h3 class=\"p-group\"><span class=\"p-badge\">"+level+"</span> "+esc(hint)+" · "+
+  html+="<h3 class=\"p-group\"><span class=\"p-badge\">"+level+"</span> "+mixedLangHtml(hint)+" · "+
    (n?Math.round(100*c/n)+"% correct so far":"not started yet")+"</h3>";
   TOPICS.filter(t=>t.level===level).forEach(t=>{
    const v=stats[t.id],open=openTopicId===t.id;
    const count=t.id==="a1-words"?a1WordsPossible():topicQuestions(t.id).length;
    html+="<div class=\"g-acc\"><button class=\"g-acc-head\" data-p-topic=\""+t.id+"\" aria-expanded=\""+open+"\">"+
-    "<span><b>"+esc(t.title)+"</b><br><span class=\"muted\">"+esc(t.titleDe)+" · "+count+" questions"+
+    "<span><b>"+esc(t.title)+"</b><br><span class=\"muted\"><span lang=\"de\">"+esc(t.titleDe)+"</span> · "+count+" questions"+
     (v.n?" · "+v.c+"/"+v.n+" correct":"")+"</span>"+
     (v.n?"<span class=\"p-mastery\" style=\"display:block\"><i style=\"width:"+Math.round(100*v.c/v.n)+"%\"></i></span>":"")+
     "</span><span class=\"g-toggle\">"+(open?"−":"+")+"</span></button>"+
-    (open?"<div class=\"p-topic-body\"><p>"+esc(t.rule)+"</p><p class=\"muted\">"+esc(t.my)+"</p>"+
-     "<p class=\"g-chant\">"+esc(t.mnemonic)+"</p>"+
-     "<button data-p-practice=\""+t.id+"\">Practice · လေ့ကျင့်ရန်</button></div>":"")+"</div>";
+    (open?"<div class=\"p-topic-body\"><p lang=\"en\">"+esc(t.rule)+"</p><p class=\"muted\" lang=\"my\">"+esc(t.my)+"</p>"+
+     "<p class=\"g-chant\" lang=\"en\">"+esc(t.mnemonic)+"</p>"+
+     "<button data-p-practice=\""+t.id+"\">Practice · <span lang=\"my\">လေ့ကျင့်ရန်</span></button></div>":"")+"</div>";
   });
  });
  $("#practiceTopics").innerHTML=html;
@@ -1227,7 +1272,7 @@ function paintDeckChips(){
  const labels={ALL:"All",SAVED:"Saved · သိမ်းပြီး",LEARNING:"Still learning · လေ့လာနေဆဲ",DUE:"Due review · ပြန်လေ့ကျင့်ရန်"};
  document.querySelectorAll("[data-flash-deck]").forEach(b=>{
   const k=b.dataset.flashDeck;
-  b.textContent=labels[k]+" ("+counts[k]+")";
+  b.innerHTML=mixedLangHtml(labels[k])+" ("+counts[k]+")";
   b.setAttribute("aria-pressed",String(k===flashDeck));
  });
 }
@@ -1240,20 +1285,20 @@ function renderFlash(){
    LEARNING:"No words marked as still learning here yet. Mark one while you study and it will wait for you here. · လေ့လာနေဆဲ စကားလုံး မရှိသေးပါ",
    DUE:"Nothing due for review here. Missed or difficult words will come back here. · ပြန်လေ့ကျင့်ရန် မရှိပါ",
    ALL:"No words in this deck."};
-  $("#flashCard").innerHTML='<p class="flash-empty">'+esc(msgs[flashDeck]||msgs.ALL)+"</p>";
+  $("#flashCard").innerHTML='<p class="flash-empty">'+mixedLangHtml(msgs[flashDeck]||msgs.ALL)+"</p>";
   return;
  }
  if(flashIdx>=flashOrder.length)flashIdx=0;
  const w=WORDS[flashOrder[flashIdx]];const[level,art,word,plural,en,my,ex]=w;const exMy=w[8]||"";const type=wordType(w);
  const exEn=w[9]||"";
- const detail=plural&&plural!=="—"?`<p class="muted">${detailLabel(w)}: ${esc(plural)}</p>`:"";
+ const detail=plural&&plural!=="—"?`<p class="muted">${detailLabelHtml(w)}: <span lang="${type==="number"?"en":"de"}">${esc(plural)}</span></p>`:"";
  const title=type==="noun"?`<span class="${art}">${art}</span> ${esc(word)}`:esc(word);
  const speakText=(type==="noun"?art+" ":"")+word;
  const ipa=ipaFor(w);
- const listenRow=`<div class="row" style="justify-content:center"><button type="button" class="secondary speak-btn" id="flashListen" aria-label="Listen to ${esc(speakText)}">${SPEAKER_SVG}Listen · နားထောင်ရန်</button><button type="button" class="secondary speak-slow" id="flashSlow" aria-label="Listen slowly to ${esc(speakText)}">${SPEAKER_SVG}Slow · ဖြည်းဖြည်း</button></div>`;
+ const listenRow=`<div class="row" style="justify-content:center"><button type="button" class="secondary speak-btn" id="flashListen" aria-label="Listen to ${esc(speakText)}">${SPEAKER_SVG}Listen · <span lang="my">နားထောင်ရန်</span></button><button type="button" class="secondary speak-slow" id="flashSlow" aria-label="Listen slowly to ${esc(speakText)}">${SPEAKER_SVG}Slow · <span lang="my">ဖြည်းဖြည်း</span></button></div>`;
  $("#flashCard").innerHTML=flashFlipped
-  ?`<span class="pill">${level} · ${TYPE_PILL[type]||type} · ${flashIdx+1} / ${flashOrder.length}</span><div class="big">${esc(en)}</div><p class="flash-my">${esc(my)}</p><p style="margin:.2em 0 0"><b>${title}</b></p>${ipa?`<p class="ipa">${esc(ipa)}</p>`:""}${detail}<div class="ex-box flash-ex"><p class="ex-line"><button type="button" class="secondary ex-speak" id="flashExListen" aria-label="Listen to example sentence for ${esc(word)}">${SPEAKER_SVG}</button><span>${esc(ex)}${exEn?` <span class="ex-en">— ${esc(exEn)}</span>`:""}</span></p>${exMy?`<p class="ex-my">${esc(exMy)}</p>`:""}</div>${listenRow}<div class="row" style="justify-content:center"><button type="button" class="${known[wordKey(w)]?"btn-know-on":"btn-know"}" data-flash-mark="known" aria-pressed="${!!known[wordKey(w)]}" aria-label="Mark ${esc(word)} as known">✓ I know this · သိပြီ</button><button type="button" class="${learning[wordKey(w)]?"btn-learning":"secondary"}" data-flash-mark="learning" aria-pressed="${!!learning[wordKey(w)]}" aria-label="Mark ${esc(word)} as still learning">Still learning · လေ့လာနေဆဲ</button></div>${type==="verb"?verbTableHtml(word):""}`
-  :`<span class="pill">${level} · ${TYPE_PILL[type]||type} · ${flashIdx+1} / ${flashOrder.length}</span><div class="big">${title}</div>${ipa?`<p class="ipa">${esc(ipa)}</p>`:""}<p class="muted">Tap Flip for meaning</p>${listenRow}`;
+  ?`<span class="pill">${level} · ${typePillHtml(type)} · ${flashIdx+1} / ${flashOrder.length}</span><div class="big" lang="en">${esc(en)}</div><p class="flash-my" lang="my">${esc(my)}</p><p style="margin:.2em 0 0"><b lang="de">${title}</b></p>${ipa?`<p class="ipa">${esc(ipa)}</p>`:""}${detail}<div class="ex-box flash-ex"><p class="ex-line"><button type="button" class="secondary ex-speak" id="flashExListen" aria-label="Listen to example sentence for ${esc(word)}">${SPEAKER_SVG}</button><span><span lang="de">${esc(ex)}</span>${exEn?` <span class="ex-en" lang="en">— ${esc(exEn)}</span>`:""}</span></p>${exMy?`<p class="ex-my" lang="my">${esc(exMy)}</p>`:""}</div>${listenRow}<div class="row" style="justify-content:center"><button type="button" class="${known[wordKey(w)]?"btn-know-on":"btn-know"}" data-flash-mark="known" aria-pressed="${!!known[wordKey(w)]}" aria-label="Mark ${esc(word)} as known">✓ I know this · <span lang="my">သိပြီ</span></button><button type="button" class="${learning[wordKey(w)]?"btn-learning":"secondary"}" data-flash-mark="learning" aria-pressed="${!!learning[wordKey(w)]}" aria-label="Mark ${esc(word)} as still learning">Still learning · <span lang="my">လေ့လာနေဆဲ</span></button></div>${type==="verb"?verbTableHtml(word):""}`
+  :`<span class="pill">${level} · ${typePillHtml(type)} · ${flashIdx+1} / ${flashOrder.length}</span><div class="big" lang="de">${title}</div>${ipa?`<p class="ipa">${esc(ipa)}</p>`:""}<p class="muted">Tap Flip for meaning</p>${listenRow}`;
  const mb=$("#flashCard").querySelectorAll("[data-flash-mark]");
  mb.forEach(b=>b.onclick=()=>{const k=wordKey(w);
   if(b.dataset.flashMark==="known")markWordStatus(k,known[k]?"none":"known");
@@ -1399,7 +1444,9 @@ function markWordStatus(key,status){
 }
 function correctedSentenceHtml(q){
  const parts=q.prompt.split("___");
- return esc(parts[0])+'<mark class="correct-mark">'+esc(q.choices[q.correct])+"</mark>"+
+ const before=capitalizePromptBefore(q.prompt,parts[0]||"");
+ const answer=capitalizedBlankAnswer(q.prompt,parts[0]||"",q.choices[q.correct]);
+ return esc(before)+'<mark class="correct-mark">'+esc(answer)+"</mark>"+
   esc(parts.slice(1).join("___"));
 }
 
@@ -1447,6 +1494,16 @@ if(!localSaved||typeof localSaved!=="object"||!Array.isArray(localSaved.items)||
    !localSaved.items.length||typeof localSaved.index!=="number"||
    localSaved.index>=localSaved.items.length||localSaved.finished)
  localSaved=null;
+if(localSaved){
+ localSaved.items.forEach(item=>{
+  if(item&&typeof item.correctedSentence==="string")
+   item.correctedSentence=capitalizeSentenceStart(item.correctedSentence);
+ });
+ (localSaved.records||[]).forEach(record=>{
+  if(record&&typeof record.correctedSentence==="string")
+   record.correctedSentence=capitalizeSentenceStart(record.correctedSentence);
+ });
+}
 function saveLocal(){
  if(!localSession||localSession.finished){localSaved=null;store.remove("localExercise");return}
  localSaved=localSession;store.set("localExercise",localSession);
@@ -1476,14 +1533,16 @@ function wordChoiceItem(w,mode){
    translation:w[4]+" · "+w[5],choices:shuffleArr(["der","die","das"]),answer:w[1],
    explanation:wordExplanation(w),burmese:"နာမ်ကို article နှင့်အတူ မှတ်ပါ။",
    mnemonic:"der-die-das — learn it with the noun, never alone.",
-   correctedSentence:displayWord(w),sourceKind:"word",sourceId:key};
+   correctedSentence:displayWord(w),choiceLang:"de",translationLang:"en",
+   sourceKind:"word",sourceId:key};
  }
  return {id:"review-"+key+"-meaning",kind:"choice",level:w[0],
   topicTitle:"Review · meaning",prompt:displayWord(w)+" = ___",translation:w[6],
   choices:shuffleArr([w[4]].concat(distractorsFor(w,c=>c[4]))),answer:w[4],
   explanation:wordExplanation(w),burmese:"အဓိပ္ပာယ်ကို ပြန်မှတ်ပါ။",
   mnemonic:"Say the German word, then the meaning, out loud once.",
-  correctedSentence:displayWord(w)+" = "+w[4],sourceKind:"word",sourceId:key};
+  correctedSentence:displayWord(w)+" = "+w[4],choiceLang:"en",translationLang:"de",
+  sourceKind:"word",sourceId:key};
 }
 function generateReviewItems(){
  const today=berlinTodayKey();
@@ -1494,7 +1553,8 @@ function generateReviewItems(){
    answer:e.answer,explanation:e.explanation||"Review the corrected sentence once more.",
    burmese:"အရင်က မှားခဲ့တဲ့ မေးခွန်းကို ပြန်လေ့ကျင့်ပါ။",
    mnemonic:"Missed once, remembered next time: read the corrected sentence aloud.",
-   correctedSentence:q.prompt.includes("___")?q.prompt.replace("___",e.answer):q.prompt+" "+e.answer,
+   correctedSentence:capitalizeSentenceStart(q.prompt.includes("___")?q.prompt.replace("___",e.answer):q.prompt+" "+e.answer),
+   choiceLang:"de",translationLang:"en",
    sourceKind:"question",sourceId:id,questionSnapshot:q};
  });
  const dueIds=dueWordKeys();
@@ -1511,6 +1571,7 @@ function generateReviewItems(){
 }
 function generateTypingItems(level){
  return shuffleArr(poolForLevel(level)).slice(0,10).map(w=>({
+  acceptedAnswers:synonymsForWord(w),
   id:"typing-"+wordKey(w),kind:"typing",level:w[0],
   topicTitle:"Typing · စာရိုက်လေ့ကျင့်ရန်",
   prompt:wordType(w)==="noun"
@@ -1522,7 +1583,8 @@ function generateTypingItems(level){
   mnemonic:wordType(w)==="noun"
    ?"Article first: der, die or das — then the noun with a capital letter."
    :"Type it once slowly, then read the exact form.",
-  correctedSentence:displayWord(w),sourceKind:"word",sourceId:wordKey(w)}));
+  correctedSentence:displayWord(w),translationLang:"en",
+  sourceKind:"word",sourceId:wordKey(w)}));
 }
 function generateListeningItems(level){
  return shuffleArr(poolForLevel(level)).slice(0,10).map((w,index)=>{
@@ -1538,7 +1600,8 @@ function generateListeningItems(level){
    answer:valueFn(w),explanation:wordExplanation(w),
    burmese:"အသံကို နားထောင်ပြီး အဖြေကို ရွေးပါ။",
    mnemonic:"Listen first, look second — your ear learns the shape of the word.",
-   correctedSentence:sentence?w[6]:displayWord(w),
+   correctedSentence:capitalizeSentenceStart(sentence?w[6]:displayWord(w)),
+   choiceLang:meaning?"en":"de",translationLang:"en",
    speakText:sentence?w[6]:displayWord(w),
    sourceKind:"word",sourceId:wordKey(w)};
  });
@@ -1563,12 +1626,13 @@ function generateSentenceItems(level){
    explanation:w[6]+" — "+(w[9]||"")+" · "+(w[8]||""),
    burmese:"ဂျာမန်ဝါကျမှာ ကြိယာနေရာကို သတိထားပါ။",
    mnemonic:"German main clause: the verb is usually in position 2.",
-   correctedSentence:w[6],tiles:tiles,sourceKind:"word",sourceId:wordKey(w)};
+   correctedSentence:capitalizeSentenceStart(w[6]),tiles:tiles,translationLang:"en",
+   sourceKind:"word",sourceId:wordKey(w)};
  });
 }
 function startLocal(title,kind,level,items){
  if(!items.length)return;
- quiz=null;
+ quiz=null;clearActiveRound();
  localSession={title:title,kind:kind,level:level,items:items,index:0,records:[],
   selected:null,draftText:"",tileOrder:[],feedback:null,finished:false};
  saveLocal();
@@ -1576,8 +1640,9 @@ function startLocal(title,kind,level,items){
  renderLocal();renderPracticeStart();renderHomeExtras();
  $("#quiz").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function startReview(){startLocal("Review due today","review","Mixed",generateReviewItems())}
-function startExercise(kind){
+function doStartReview(){startLocal("Review due today","review","Mixed",generateReviewItems())}
+function startReview(){requestStart(doStartReview)}
+function doStartExercise(kind){
  const titles={typing:exerciseLevel+" typing",listening:exerciseLevel+" listening",
   sentence:exerciseLevel+" sentence building"};
  const items=kind==="typing"?generateTypingItems(exerciseLevel)
@@ -1585,6 +1650,7 @@ function startExercise(kind){
   :generateSentenceItems(exerciseLevel);
  startLocal(titles[kind],kind,exerciseLevel,items);
 }
+function startExercise(kind){requestStart(()=>doStartExercise(kind))}
 function continueLocal(){
  if(!localSaved)return;
  localSession=localSaved;quiz=null;
@@ -1602,6 +1668,144 @@ function normalizeTyping(s){
   .normalize("NFD").replace(/[\u0300-\u036f]/gu,"")
   .replace(/[.!?]+$/u,"").replace(/\s+/gu," ");
 }
+/* English meaning senses of a word, for synonym matching: "quiet / calm"
+   -> ["quiet","calm"]. Parenthetical notes are dropped. */
+const AMBIGUOUS_SENSES=new Set([
+ "light","free","right","left","well","fine","fair","mean",
+ "still","just","even","own","same","other","more","much",
+ "many","very","also","only","go","get","be","have","do",
+ "come","take","put","one","two","first","back","down","up",
+ "out","over","under","a lot","lot","thing","way","part"]);
+function englishSenses(english){
+ return String(english).toLocaleLowerCase("en-GB")
+  .replace(/\([^)]*\)/gu," ")
+  .split(/[,;/]/u)
+  .map(sense=>sense.trim().replace(/^to\s+/u,"")
+   .replace(/^(a|an|the)\s+/u,"").replace(/[.!?]+$/u,"").trim())
+  .filter(sense=>sense.length>=3&&!AMBIGUOUS_SENSES.has(sense)&&
+   !/\d/u.test(sense)&&sense.split(/\s+/u).length<=4);
+}
+/* Curated synonym groups for common A1-B1 words. Members are display
+   forms (article + noun for nouns); every member is accepted for every
+   other member, including words not in the bank yet (still, rasch).
+   Near-synonyms with a clearly different strength or register are left
+   out on purpose. */
+const SYNONYM_GROUPS=[
+ ["ruhig","still","leise"],["schnell","rasch"],["schön","hübsch"],
+ ["beginnen","anfangen"],["bekommen","erhalten"],["sehen","schauen"],
+ ["sprechen","reden"],["wohnen","leben"],["billig","günstig"],
+ ["einfach","leicht"],["schwer","schwierig"],["richtig","korrekt"],
+ ["falsch","verkehrt"],["oft","häufig"],["immer","stets"],
+ ["nie","niemals"],["jetzt","nun"],["vielleicht","möglicherweise"],
+ ["natürlich","selbstverständlich"],["ungefähr","circa","etwa"],
+ ["zusammen","gemeinsam"],["allein","alleine"],["klar","deutlich"],
+ ["froh","glücklich"],["traurig","unglücklich"],["wichtig","bedeutsam"],
+ ["das Auto","der Wagen"],["das Fahrrad","das Rad"],
+ ["das Handy","das Mobiltelefon"],["die Wohnung","das Apartment"],
+ ["das Zimmer","der Raum"],["der Arzt","die Ärztin"],
+ ["das Geschäft","der Laden"],["der Zug","die Bahn"],
+ ["das Haus","das Gebäude"],["das Bad","das Badezimmer"],
+ ["die Hilfe","die Unterstützung"],["die Idee","der Einfall"],
+ ["der Job","die Arbeit"],["das Essen","die Mahlzeit"],
+ ["kaufen","erwerben"],["sagen","mitteilen"],["helfen","unterstützen"],
+ ["zeigen","vorzeigen"],["benutzen","verwenden","nutzen"],
+ ["brauchen","benötigen"],["wünschen","sich wünschen"],
+ ["der Freund","die Freundin"],["der Lehrer","die Lehrerin"],
+ ["der Schüler","die Schülerin"],["der Student","die Studentin"],
+ ["der Kollege","die Kollegin"],["der Nachbar","die Nachbarin"],
+ ["der Kunde","die Kundin"],["der Verkäufer","die Verkäuferin"]];
+function stripArticle(display){
+ return String(display).replace(/^(der|die|das|ein|eine|einen)\s+/u,"");
+}
+/* Synonyms accepted for one card word: curated groups plus other bank
+   words of the same type sharing an English sense (leise/ruhig both
+   "quiet"). Antonyms named in the opposite field are never accepted. */
+function synonymsForWord(w){
+ const found=new Map();
+ const targetDisplay=displayWord(w);
+ const add=display=>{
+  const key=normalizeTyping(display);
+  if(key&&key!==normalizeTyping(targetDisplay))found.set(key,display);
+ };
+ for(const group of SYNONYM_GROUPS){
+  const hit=group.some(member=>
+   normalizeTyping(member)===normalizeTyping(targetDisplay)||
+   normalizeTyping(stripArticle(member))===normalizeTyping(w[2]));
+  if(hit)group.forEach(add);
+ }
+ if(wordType(w)!=="number"){
+  const senses=new Set(englishSenses(w[4]));
+  if(senses.size>0){
+   for(const candidate of WORDS){
+    if(found.size>=12)break;
+    if(candidate===w||wordType(candidate)!==wordType(w))continue;
+    if(normalizeTyping(candidate[2])===normalizeTyping(w[2]))continue;
+    const oppositeText=(w[3]||"")+" "+(candidate[3]||"");
+    if(oppositeText.includes(candidate[2])||oppositeText.includes(w[2]))continue;
+    if(englishSenses(candidate[4]).some(sense=>senses.has(sense)))
+     add(displayWord(candidate));
+   }
+  }
+ }
+ return [...found.values()];
+}
+/* Curated synonyms for a bare answer string: typing sessions saved
+   before acceptedAnswers existed, so still/ruhig works there too. */
+function curatedSynonymsForAnswer(answer){
+ const found=[];
+ for(const group of SYNONYM_GROUPS){
+  const hit=group.some(member=>
+   normalizeTyping(member)===normalizeTyping(answer)||
+   normalizeTyping(stripArticle(member))===normalizeTyping(stripArticle(answer)));
+  if(hit){
+   for(const member of group){
+    if(normalizeTyping(member)!==normalizeTyping(answer)&&!found.includes(member))
+     found.push(member);
+   }
+  }
+ }
+ return found;
+}
+/* Accepted forms of one display answer: the full form, the bare noun
+   without its article ("Katze" for "die Katze"), the indefinite form
+   ("eine Katze", "ein Hund"), and a reflexive verb without "sich".
+   A wrong definite article ("der Katze") is still rejected: the
+   article is part of what the card teaches. */
+function answerVariants(display){
+ const noun=/^(der|die|das)\s+(.+)$/u.exec(display);
+ if(noun){
+  const article=noun[1],rest=noun[2];
+  return [display,rest,(article==="die"?"eine":"ein")+" "+rest];
+ }
+ const reflexive=/^sich\s+(.+)$/u.exec(display);
+ if(reflexive)return [display,reflexive[1]];
+ return [display];
+}
+function typingResult(input,item){
+ const normalized=normalizeTyping(input);
+ if(normalized===normalizeTyping(item.answer)){
+  const exact=input.trim().replace(/\s+/gu," ")===item.answer;
+  return exact?{correct:true}
+   :{correct:true,note:"Accepted — exact form: "+item.answer};
+ }
+ const synonyms=[...(item.acceptedAnswers||[]),
+  ...curatedSynonymsForAnswer(item.answer)];
+ const seen=new Set();
+ for(const synonym of synonyms){
+  for(const variant of answerVariants(synonym)){
+   const key=normalizeTyping(variant);
+   if(seen.has(key))continue;
+   seen.add(key);
+   if(normalized===key)
+    return {correct:true,note:"Also correct: "+variant+" — card word: "+item.answer};
+  }
+ }
+ for(const variant of answerVariants(item.answer).slice(1)){
+  if(normalized===normalizeTyping(variant))
+   return {correct:true,note:"Accepted — exact form: "+item.answer};
+ }
+ return {correct:false};
+}
 function checkLocal(chosen,correct,exactNote){
  if(!localSession||localSession.feedback)return;
  const item=localSession.items[localSession.index];
@@ -1613,7 +1817,7 @@ function checkLocal(chosen,correct,exactNote){
   explanation:item.explanation,exactNote:exactNote||""};
  localSession.records.push({itemId:item.id,prompt:item.prompt,chosen:chosen,
   correct:correct,answer:item.answer,explanation:item.explanation,
-  correctedSentence:item.correctedSentence});
+  correctedSentence:capitalizeSentenceStart(item.correctedSentence)});
  saveLocal();
  renderLocal();renderPracticeStart();renderHomeExtras();
 }
@@ -1634,18 +1838,18 @@ function renderLocal(){
  if(s.finished){
   const score=s.records.filter(r=>r.correct).length;
   const mistakes=s.records.filter(r=>!r.correct);
-  let html="<h3 style=\"margin:.6em 0 .2em\">"+esc(s.title)+" · finished · ပြီးပါပြီ</h3>"+
+  let html="<h3 style=\"margin:.6em 0 .2em\">"+esc(s.title)+" · finished · <span lang=\"my\">ပြီးပါပြီ</span></h3>"+
    "<p class=\"p-score\">"+score+" / "+s.items.length+"</p>"+
    "<p>"+(score===s.items.length?"Perfekt! Every answer correct."
     :"Mistakes are saved on this device and will come back for review.")+"</p>";
   if(mistakes.length){
-   html+="<h4>Review your mistakes · အမှားများကို ပြန်ကြည့်ပါ</h4>"+mistakes.map(r=>
+   html+="<h4>Review your mistakes · <span lang=\"my\">အမှားများကို ပြန်ကြည့်ပါ</span></h4>"+mistakes.map(r=>
     "<div class=\"p-mistake\"><p class=\"corrected-sentence\" style=\"font-size:1.125rem\" lang=\"de\">"+
-    esc(r.correctedSentence)+"</p>"+
-    "<p class=\"you-chose\">You chose <s>"+esc(r.chosen||"—")+"</s></p>"+
-    "<p>"+esc(r.explanation)+"</p></div>").join("");
+    esc(capitalizeSentenceStart(r.correctedSentence))+"</p>"+
+    "<p class=\"you-chose\">You chose <s lang=\""+(r.prompt&&r.prompt.includes("= ___")?"en":"de")+"\">"+esc(r.chosen||"—")+"</s></p>"+
+    "<p lang=\"en\">"+mixedLangHtml(r.explanation)+"</p></div>").join("");
   }
-  html+="<div class=\"row\" style=\"margin-top:14px\"><button id=\"localAgain\">Practice again · ထပ်လေ့ကျင့်ရန်</button>"+
+  html+="<div class=\"row\" style=\"margin-top:14px\"><button id=\"localAgain\">Practice again · <span lang=\"my\">ထပ်လေ့ကျင့်ရန်</span></button>"+
    "<button class=\"secondary\" id=\"localDone\">Done for now</button></div>";
   box.innerHTML=html;
   $("#localAgain").onclick=()=>{
@@ -1662,38 +1866,38 @@ function renderLocal(){
   "<p class=\"muted\" style=\"margin:.2em 0\">Question "+(s.index+1)+" of "+s.items.length+"</p>"+
   "<div class=\"p-progress\"><i style=\"width:"+pct+"%\"></i></div>"+
   "<p style=\"margin:.4em 0\"><span class=\"p-badge\">"+item.level+"</span> <b>"+esc(item.topicTitle)+"</b></p>"+
-  "<p class=\"p-prompt\">"+esc(item.prompt)+"</p>"+
-  (item.translation?"<p class=\"muted\">"+esc(item.translation)+"</p>":"");
+  "<p class=\"p-prompt\" lang=\""+(item.kind==="choice"?"de":"en")+"\">"+mixedLangHtml(item.prompt)+"</p>"+
+  (item.translation?"<p class=\"muted\" lang=\""+(item.translationLang||(item.kind==="choice"&&item.prompt.includes("= ___")&&item.sourceKind==="word"?"de":"en"))+"\">"+mixedLangHtml(item.translation)+"</p>":"");
  if(item.kind==="listening"){
   html+="<div class=\"row\" style=\"margin:14px 0\">"+
-   "<button type=\"button\" id=\"localListen\" aria-label=\"Listen to the German audio\">Listen · နားထောင်ရန်</button>"+
-   "<button type=\"button\" class=\"secondary\" id=\"localListenSlow\" aria-label=\"Listen slowly to the German audio\">Slow · ဖြည်းဖြည်း</button></div>";
+   "<button type=\"button\" id=\"localListen\" aria-label=\"Listen to the German audio\">Listen · <span lang=\"my\">နားထောင်ရန်</span></button>"+
+   "<button type=\"button\" class=\"secondary\" id=\"localListenSlow\" aria-label=\"Listen slowly to the German audio\">Slow · <span lang=\"my\">ဖြည်းဖြည်း</span></button></div>";
  }
  if(item.kind==="choice"||item.kind==="listening"){
   html+="<div>"+item.choices.map(c=>{
    let cls="opt",mark="";
    if(fb&&c===item.answer){cls+=" correct";mark=" ✓"}
    if(fb&&c===s.selected&&c!==item.answer){cls+=" wrong";mark=" ✕"}
-   return "<button class=\""+cls+"\" data-local-opt=\""+esc(c)+"\" aria-label=\"Choose "+esc(c)+"\""+
+   return "<button class=\""+cls+"\" data-local-opt=\""+esc(c)+"\" lang=\""+(item.choiceLang||(item.prompt.includes("= ___")||item.prompt.includes("mean")||item.prompt.includes("in it?")?"en":"de"))+"\" aria-label=\"Choose "+esc(c)+"\""+
     (fb?" disabled":"")+">"+esc(c)+mark+"</button>";
   }).join("")+"</div>";
  }
  if(item.kind==="typing"){
   html+="<form id=\"typingForm\" style=\"margin-top:14px\">"+
-   "<label for=\"typing-answer\" style=\"font-weight:600\">Your answer · သင့်အဖြေ</label>"+
+   "<label for=\"typing-answer\" style=\"font-weight:600\">Your answer · <span lang=\"my\">သင့်အဖြေ</span></label>"+
    "<input id=\"typing-answer\" class=\"typing-input\" type=\"text\" lang=\"de\" "+
    "autocapitalize=\"off\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" "+
    "placeholder=\""+(item.answer.includes(" ")?"der / die / das + word":"German word")+"\" "+
    "aria-describedby=\"typing-hint\" value=\""+esc(s.draftText)+"\""+(fb?" disabled":"")+">"+
-   "<p id=\"typing-hint\" class=\"muted\">Umlauts are flexible: ä = ae, ö = oe, ü = ue, ß = ss.</p>"+
+   "<p id=\"typing-hint\" class=\"muted\" lang=\"en\">Umlauts are flexible: ä = ae, ö = oe, ü = ue, ß = ss. A correct synonym is accepted too — the card word is shown after checking.</p>"+
    "<p id=\"typing-error\" role=\"alert\" class=\"bad\" style=\"font-weight:600\"></p>"+
-   (fb?"":"<button type=\"submit\" class=\"p-full\">Check answer · အဖြေ စစ်ရန်</button>")+"</form>";
+   (fb?"":"<button type=\"submit\" class=\"p-full\">Check answer · <span lang=\"my\">အဖြေ စစ်ရန်</span></button>")+"</form>";
  }
  if(item.kind==="sentence"){
   const chosen=s.tileOrder.map(i=>item.tiles[i]);
   html+="<div class=\"built-sentence\" aria-label=\"Your sentence\" aria-live=\"polite\">"+
    (chosen.length?"<span lang=\"de\">"+esc(chosen.join(" "))+"</span>"
-    :"<span class=\"muted\">Your sentence will appear here · သင့်ဝါကျ ဒီမှာ ပေါ်ပါမယ်</span>")+"</div>"+
+    :"<span class=\"muted\">Your sentence will appear here · <span lang=\"my\">သင့်ဝါကျ ဒီမှာ ပေါ်ပါမယ်</span></span>")+"</div>"+
    "<div class=\"tile-row\" role=\"group\" aria-label=\"Word tiles\">"+
    item.tiles.map((tile,i)=>{
     const used=s.tileOrder.includes(i);
@@ -1703,24 +1907,24 @@ function renderLocal(){
    }).join("")+"</div>";
   if(!fb){
    html+="<div class=\"row\">"+
-    "<button type=\"button\" class=\"secondary\" id=\"tileUndo\""+(s.tileOrder.length?"":" disabled")+">Undo · နောက်ဆုတ်ရန်</button>"+
-    "<button type=\"button\" class=\"secondary\" id=\"tileClear\""+(s.tileOrder.length?"":" disabled")+">Clear · ရှင်းရန်</button>"+
-    "<button type=\"button\" id=\"tileCheck\""+(s.tileOrder.length===item.tiles.length?"":" disabled")+">Check sentence · ဝါကျ စစ်ရန်</button></div>";
+    "<button type=\"button\" class=\"secondary\" id=\"tileUndo\""+(s.tileOrder.length?"":" disabled")+">Undo · <span lang=\"my\">နောက်ဆုတ်ရန်</span></button>"+
+    "<button type=\"button\" class=\"secondary\" id=\"tileClear\""+(s.tileOrder.length?"":" disabled")+">Clear · <span lang=\"my\">ရှင်းရန်</span></button>"+
+    "<button type=\"button\" id=\"tileCheck\""+(s.tileOrder.length===item.tiles.length?"":" disabled")+">Check sentence · <span lang=\"my\">ဝါကျ စစ်ရန်</span></button></div>";
   }
  }
  if(fb){
   html+="<div class=\"feedback\" role=\"status\"><p class=\""+(fb.correct?"good":"bad")+"\"><b>"+
-   (fb.correct?"Richtig! ✓ မှန်ပါတယ်":"Nicht ganz — read the correct form.")+"</b></p>"+
-   (fb.exactNote?"<p class=\"good\"><b>"+esc(fb.exactNote)+"</b></p>":"")+
-   "<p class=\"corrected-label\">Correct sentence · အမှန်ဝါကျ</p>"+
-   "<p class=\"corrected-sentence\" lang=\"de\">"+esc(item.correctedSentence)+"</p>"+
-   (!fb.correct&&s.selected?"<p class=\"you-chose\">You chose <s>"+esc(s.selected)+"</s></p>":"")+
-   "<p>"+esc(fb.explanation)+"</p>"+
+   (fb.correct?'<span lang="de">Richtig!</span> ✓ <span lang="my">မှန်ပါတယ်</span>':'<span lang="de">Nicht ganz</span> — read the correct form.')+"</b></p>"+
+   (fb.exactNote?"<p class=\"good\" lang=\"en\"><b>"+esc(fb.exactNote)+"</b></p>":"")+
+   "<p class=\"corrected-label\">Correct sentence · <span lang=\"my\">အမှန်ဝါကျ</span></p>"+
+   "<p class=\"corrected-sentence\" lang=\"de\">"+esc(capitalizeSentenceStart(item.correctedSentence))+"</p>"+
+   (!fb.correct&&s.selected?"<p class=\"you-chose\">You chose <s lang=\""+(item.kind==="typing"||item.kind==="sentence"?"de":(item.choiceLang||"de"))+"\">"+esc(s.selected)+"</s></p>":"")+
+   "<p lang=\"en\">"+mixedLangHtml(fb.explanation)+"</p>"+
    "<p class=\"muted\" lang=\"my\">"+esc(item.burmese)+"</p>"+
-   "<p class=\"g-chant\">"+esc(item.mnemonic)+"</p>"+
-   "<button id=\"localNext\">"+(s.index+1>=s.items.length?"See result · ရလဒ်ကြည့်ရန်":"Next question · နောက်မေးခွန်း")+"</button></div>";
+   "<p class=\"g-chant\" lang=\"en\">"+esc(item.mnemonic)+"</p>"+
+   "<button id=\"localNext\">"+(s.index+1>=s.items.length?'See result · <span lang="my">ရလဒ်ကြည့်ရန်</span>':'Next question · <span lang="my">နောက်မေးခွန်း</span>')+"</button></div>";
  }
- html+="<button class=\"p-stop\" id=\"localStop\">Stop for now — resume later · နောက်မှ ဆက်လုပ်ရန်</button>";
+ html+="<button class=\"p-stop\" id=\"localStop\">Stop for now — resume later · <span lang=\"my\">နောက်မှ ဆက်လုပ်ရန်</span></button>";
  box.innerHTML=html;
  const lb=$("#localListen");if(lb)lb.onclick=()=>speak(item.speakText,0.9);
  const sb=$("#localListenSlow");if(sb)sb.onclick=()=>speak(item.speakText,0.6);
@@ -1734,9 +1938,8 @@ function renderLocal(){
    e.preventDefault();
    const value=input.value.trim();
    if(!value){$("#typing-error").textContent="Type your answer first · အဖြေကို အရင်ရိုက်ပါ";return}
-   const correct=normalizeTyping(value)===normalizeTyping(item.answer);
-   const exact=value.replace(/\s+/gu," ")===item.answer;
-   checkLocal(value,correct,correct&&!exact?"Accepted — exact form: "+item.answer:"");
+   const result=typingResult(value,item);
+   checkLocal(value,result.correct,result.note||"");
   };
  }
  box.querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>{
@@ -1754,19 +1957,119 @@ function renderLocal(){
  };
 }
 
+/* --- Replace warning: starting anything new while an unfinished
+   exercise is saved asks first, so an accidental tap never silently
+   replaces 7/10 of progress. Continue restores the exact saved state;
+   Start new runs the held start, which replaces the saved exercise.
+   No warning when nothing is unfinished or the old exercise is
+   finished, and Continue itself never goes through here. --- */
+let pendingStart=null;
+function unfinishedExercises(){
+ const list=[];
+ const local=(localSession&&!localSession.finished)?localSession:localSaved;
+ if(local&&Array.isArray(local.items)&&local.items.length&&!local.finished){
+  list.push({key:"local",
+   label:local.kind==="sentence"?"sentence-building":local.kind,
+   title:local.title,answered:(local.records||[]).length,
+   total:local.items.length,current:local===localSession});
+ }
+ const round=(quiz&&quiz.i<quiz.list.length)?quiz:activeRoundSaved;
+ if(round&&Array.isArray(round.list)&&round.list.length&&round.i<round.list.length){
+  list.push({key:"quiz",label:"quiz",title:round.title,
+   answered:(round.chosen!==null&&round.chosen!==undefined)?round.i+1:round.i,
+   total:round.list.length,current:round===quiz});
+ }
+ return list;
+}
+function closeReplaceModal(){
+ pendingStart=null;
+ const modal=$("#replaceExerciseModal");
+ if(modal)modal.hidden=true;
+}
+function continueExisting(key){
+ if(!pendingStart)return;
+ const info=pendingStart.unfinished.find(entry=>entry.key===key)||
+  pendingStart.unfinished[0];
+ closeReplaceModal();
+ if(!info)return;
+ if(info.current){
+  showTab("practice");
+  if(info.key==="local")renderLocal();else renderQuestion();
+  $("#quiz").scrollIntoView({behavior:"smooth",block:"start"});
+ }else if(info.key==="local")continueLocal();
+ else continueRound();
+}
+function requestStart(run){
+ const unfinished=unfinishedExercises();
+ if(!unfinished.length){run();return}
+ const modal=$("#replaceExerciseModal");
+ if(!modal){run();return}
+ pendingStart={run:run,unfinished:unfinished};
+ $("#replace-exercise-desc").innerHTML=unfinished.map(info=>
+  "<p>You have an unfinished "+esc(info.label)+" exercise ("+
+  '<span class="num">'+info.answered+"/"+info.total+"</span>"+
+  "). Starting a new exercise will replace it."+
+  '<span class="muted" style="display:block;font-size:.9375rem">'+
+  esc(info.title)+" · saved on this device only</span></p>").join("")+
+  '<p class="muted" lang="my">မပြီးသေးတဲ့ လေ့ကျင့်ခန်း ရှိပါတယ်။ '+
+  "လေ့ကျင့်ခန်းအသစ် စရင် အဟောင်းကို အစားထိုးပါမယ်။</p>";
+ $("#replaceExerciseActions").innerHTML=unfinished.map(info=>
+  '<button type="button" data-replace-continue="'+info.key+'">'+
+  (unfinished.length===1?"Continue existing exercise"
+   :"Continue existing exercise: "+esc(info.title)+
+    " ("+info.answered+"/"+info.total+")")+"</button>").join("")+
+  '<button type="button" class="secondary" id="replaceStartNew">'+
+  "Start new exercise</button>";
+ modal.hidden=false;
+ modal.querySelectorAll("[data-replace-continue]").forEach(button=>{
+  button.onclick=()=>continueExisting(button.dataset.replaceContinue);
+ });
+ $("#replaceStartNew").onclick=()=>{
+  const held=pendingStart?pendingStart.run:null;
+  closeReplaceModal();
+  if(held)held();
+ };
+ const first=modal.querySelector("[data-replace-continue]");
+ if(first)first.focus();
+}
+(function bindReplaceModal(){
+ const modal=$("#replaceExerciseModal");
+ if(!modal)return;
+ modal.addEventListener("click",event=>{
+  if(event.target===modal&&pendingStart&&pendingStart.unfinished[0])
+   continueExisting(pendingStart.unfinished[0].key);
+ });
+ modal.addEventListener("keydown",event=>{
+  if(modal.hidden||!pendingStart)return;
+  if(event.key==="Escape"&&pendingStart.unfinished[0]){
+   event.preventDefault();
+   continueExisting(pendingStart.unfinished[0].key);
+  }else if(event.key==="Tab"){
+   const buttons=[...modal.querySelectorAll("button")];
+   if(!buttons.length)return;
+   const first=buttons[0],last=buttons[buttons.length-1];
+   if(event.shiftKey&&document.activeElement===first){
+    event.preventDefault();last.focus();
+   }else if(!event.shiftKey&&document.activeElement===last){
+    event.preventDefault();first.focus();
+   }
+  }
+ });
+})();
+
 /* --- Continue cards + Home review summary --- */
 function continueCardHtml(kind,title,answered,total,correct,index){
  const pct=total?Math.round(100*answered/total):0;
  return "<section class=\"continue-card\" aria-label=\"Continue unfinished "+kind+"\">"+
-  "<p class=\"continue-kicker\">Unfinished "+kind+" · မပြီးသေးတဲ့ လေ့ကျင့်ခန်း</p>"+
+  "<p class=\"continue-kicker\">Unfinished "+kind+" · <span lang=\"my\">မပြီးသေးတဲ့ လေ့ကျင့်ခန်း</span></p>"+
   "<h2>"+esc(title)+"</h2>"+
   "<p class=\"muted num\">"+answered+"/"+total+" answered · "+correct+
   " correct so far · Question "+(index+1)+" of "+total+"</p>"+
   "<div class=\"p-progress\"><i style=\"width:"+pct+"%\"></i></div>"+
   "<div class=\"row\"><button type=\"button\" data-continue=\""+kind+"\">Continue "+
-  kind+" · ဆက်လေ့ကျင့်ရန်</button>"+
+  kind+" · <span lang=\"my\">ဆက်လေ့ကျင့်ရန်</span></button>"+
   "<button type=\"button\" class=\"secondary\" data-discard=\""+kind+"\">Discard "+kind+"</button></div>"+
-  "<p class=\"muted\"><small>Saved on this device only. Starting a new "+kind+" replaces it.</small></p></section>";
+  "<p class=\"muted\"><small>Saved on this device only. Starting a new exercise asks first before replacing it.</small></p></section>";
 }
 function continueCardsHtml(){
  let html="";
@@ -1799,13 +2102,13 @@ function renderHomeExtras(){
  const dueQuestions=dueQuestionEntries().length;
  const total=dueWords+dueQuestions;
  const title=$("#reviewDueTitle");
- if(title)title.textContent="Review due today: "+total+" · ဒီနေ့ ပြန်လေ့ကျင့်ရန်";
+ if(title)title.innerHTML="Review due today: "+total+' · <span lang="my">ဒီနေ့ ပြန်လေ့ကျင့်ရန်</span>';
  const breakdown=$("#reviewDueBreakdown");
  if(breakdown)breakdown.textContent=dueWords+" words · "+dueQuestions+" questions";
  const btn=$("#startReviewHome");
  if(btn){
   btn.disabled=total===0;
-  btn.textContent=total===0?"Nothing due":"Start review · စတင်ရန်";
+  btn.innerHTML=total===0?"Nothing due":'Start review · <span lang="my">စတင်ရန်</span>';
  }
 }
 document.querySelectorAll("[data-daily-level]").forEach(b=>b.onclick=()=>{
@@ -1820,7 +2123,7 @@ renderStats();renderToday();renderFlash();renderPracticeStart();renderHomeExtras
 <footer class="site-footer">
 <p class="site-footer-line">learn.pktest.dev · German Grammar Practice · Works offline after first load.</p>
 <div class="sources">
-<h2>Sources &amp; copyright · အရင်းအမြစ်</h2>
+<h2>Sources &amp; copyright · <span lang="my">အရင်းအမြစ်</span></h2>
 <p>Personal, non-commercial learning project. A1/A2 word selection is based on the publicly available <a href="https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf" target="_blank" rel="noopener">Goethe-Zertifikat A1 Wortliste</a> and Goethe-Zertifikat A2 Wortliste (Goethe-Institut), and the Einfach gut A2 Wortschatzliste (telc course material).</p>
 <p>German words are common vocabulary. English/Burmese meanings, examples, design and code were written for this project. Not affiliated with, sponsored or endorsed by Goethe-Institut or telc; no logos or PDFs are reproduced. Rights remain with their respective owners — rights holders may contact the site owner via the repository for correction or removal, and it will be reviewed promptly.</p>
 </div>
