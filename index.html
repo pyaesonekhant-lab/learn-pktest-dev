@@ -1687,39 +1687,89 @@ function englishSenses(english){
 }
 /* Curated synonym groups for common A1-B1 words. Members are display
    forms (article + noun for nouns); every member is accepted for every
-   other member, including words not in the bank yet (still, rasch).
-   Near-synonyms with a clearly different strength or register are left
-   out on purpose. */
+   other member, including words not in the bank yet (still, rasch,
+   das Netz). Near-synonyms with a clearly different strength or
+   register are left out on purpose (groß/riesig, warm/heiß).
+   Person-noun feminine forms are mostly derived from the gloss instead
+   (see feminineForm below); the pairs listed here also cover typing
+   sessions saved before that derivation existed. */
 const SYNONYM_GROUPS=[
  ["ruhig","still","leise"],["schnell","rasch"],["schön","hübsch"],
- ["beginnen","anfangen"],["bekommen","erhalten"],["sehen","schauen"],
- ["sprechen","reden"],["wohnen","leben"],["billig","günstig"],
+ ["beginnen","anfangen","starten"],["bekommen","erhalten","kriegen"],["sehen","schauen","gucken"],
+ ["sprechen","reden","sich unterhalten"],["wohnen","leben"],["billig","günstig","preiswert"],
  ["einfach","leicht"],["schwer","schwierig"],["richtig","korrekt"],
  ["falsch","verkehrt"],["oft","häufig"],["immer","stets"],
- ["nie","niemals"],["jetzt","nun"],["vielleicht","möglicherweise"],
- ["natürlich","selbstverständlich"],["ungefähr","circa","etwa"],
- ["zusammen","gemeinsam"],["allein","alleine"],["klar","deutlich"],
- ["froh","glücklich"],["traurig","unglücklich"],["wichtig","bedeutsam"],
- ["das Auto","der Wagen"],["das Fahrrad","das Rad"],
- ["das Handy","das Mobiltelefon"],["die Wohnung","das Apartment"],
- ["das Zimmer","der Raum"],["der Arzt","die Ärztin"],
- ["das Geschäft","der Laden"],["der Zug","die Bahn"],
- ["das Haus","das Gebäude"],["das Bad","das Badezimmer"],
- ["die Hilfe","die Unterstützung"],["die Idee","der Einfall"],
- ["der Job","die Arbeit"],["das Essen","die Mahlzeit"],
- ["kaufen","erwerben"],["sagen","mitteilen"],["helfen","unterstützen"],
- ["zeigen","vorzeigen"],["benutzen","verwenden","nutzen"],
- ["brauchen","benötigen"],["wünschen","sich wünschen"],
- ["der Freund","die Freundin"],["der Lehrer","die Lehrerin"],
- ["der Schüler","die Schülerin"],["der Student","die Studentin"],
- ["der Kollege","die Kollegin"],["der Nachbar","die Nachbarin"],
- ["der Kunde","die Kundin"],["der Verkäufer","die Verkäuferin"]];
+ ["nie","niemals"],["jetzt","nun"],["vielleicht","möglicherweise","eventuell"],
+ ["natürlich","selbstverständlich"],["ungefähr","circa","etwa","zirka"],["zusammen","gemeinsam","miteinander"],
+ ["allein","alleine"],["klar","deutlich"],["froh","glücklich"],
+ ["traurig","unglücklich"],["wichtig","bedeutsam"],["das Auto","der Wagen","der Pkw"],
+ ["das Fahrrad","das Rad"],["das Handy","das Mobiltelefon","das Smartphone"],["die Wohnung","das Apartment","das Appartement"],
+ ["das Zimmer","der Raum"],["der Arzt","die Ärztin","der Doktor","die Doktorin"],["das Geschäft","der Laden"],
+ ["der Zug","die Bahn","die Eisenbahn"],["das Haus","das Gebäude"],["das Bad","das Badezimmer"],
+ ["die Hilfe","die Unterstützung"],["die Idee","der Einfall"],["der Job","die Arbeit"],
+ ["das Essen","die Mahlzeit","die Speise"],["kaufen","erwerben"],["sagen","mitteilen"],
+ ["helfen","unterstützen"],["zeigen","vorzeigen"],["benutzen","verwenden","nutzen","gebrauchen"],
+ ["brauchen","benötigen"],["wünschen","sich wünschen"],["der Freund","die Freundin"],
+ ["der Lehrer","die Lehrerin"],["der Schüler","die Schülerin"],["der Student","die Studentin"],
+ ["der Kollege","die Kollegin"],["der Nachbar","die Nachbarin"],["der Kunde","die Kundin"],
+ ["der Verkäufer","die Verkäuferin"],["der Empfänger","die Empfängerin"],["der Partner","die Partnerin"],
+ ["der Cousin","die Cousine"],["der Krankenpfleger","die Krankenschwester"],["der Enkel","die Enkelin"],
+ ["der Kaufmann","die Kauffrau"],["der Bekannte","die Bekannte"],["der Reiseführer","die Reiseführerin"],
+ ["der Ehepartner","die Ehepartnerin"],["der Schornsteinfeger","die Schornsteinfegerin"],["der Dieb","die Diebin"],
+ ["der Azubi","der Auszubildende","die Auszubildende"],["der Teenager","der Jugendliche","die Jugendliche","die Teenagerin"],["das Internet","das Netz"],
+ ["das Foto","das Bild"],["die Frau","die Dame"],["der Freund","der Kumpel"],
+ ["der Chef","der Boss"],["das Krankenhaus","die Klinik"],["die Universität","die Uni"],
+ ["das Medikament","das Arzneimittel","die Arznei"],["der Anfang","der Beginn"],["das Ergebnis","das Resultat"],
+ ["die Meinung","die Ansicht"],["der Computer","der PC","der Rechner"],["die Toilette","das WC","das Klo"],
+ ["die E-Mail","die Mail"],["der Bus","der Omnibus"],["der Bahnhof","die Station","die Bahnstation"],
+ ["die Fahrkarte","das Ticket","der Fahrschein"],["der Vertrag","die Vereinbarung"],["das Baby","der Säugling"],
+ ["das Obst","die Frucht"],["die Leute","die Menschen"],["der Fehler","der Irrtum"],
+ ["die Geschichte","die Erzählung"],["der Grund","die Ursache"],["der Fernseher","das Fernsehgerät"],
+ ["das Ding","die Sache"],["das Team","die Mannschaft"],["der Mensch","die Person"],
+ ["die Adresse","die Anschrift"],["die Kamera","der Fotoapparat"],["der Pass","der Reisepass"],
+ ["das Passwort","das Kennwort"],["der Frühling","das Frühjahr"],["der Regenschirm","der Schirm"],
+ ["der Platz","der Ort"],["das Ende","der Schluss"],["der Eingang","der Zugang"],
+ ["die Auskunft","die Information"],["die Nachricht","die Mitteilung"],["der Job","die Stelle"],
+ ["die Firma","das Unternehmen"],["machen","tun"],["gehen","laufen"],
+ ["ankommen","eintreffen"],["essen","speisen"],["schicken","senden","übersenden"],
+ ["passieren","geschehen"],["anrufen","telefonieren"],["öffnen","aufmachen"],
+ ["schließen","zumachen"],["bezahlen","zahlen"],["antworten","beantworten"],
+ ["hören","zuhören"],["fahren","reisen"],["besuchen","besichtigen"],
+ ["diskutieren","besprechen"],["teilnehmen","mitmachen"],["sich kümmern","sorgen"],
+ ["sich beschweren","klagen"],["prüfen","kontrollieren","nachschauen"],["wählen","aussuchen"],
+ ["malen","zeichnen"],["rechnen","berechnen"],["wechseln","ändern"],
+ ["umsteigen","wechseln"],["parken","abstellen"],["schlecht","schlimm"],
+ ["offen","geöffnet"],["bereit","fertig"],["bekannt","berühmt"],
+ ["getrennt","separat","gesondert"],["nötig","notwendig","erforderlich"],["dringend","eilig"],
+ ["sofort","gleich"],["später","nachher"],["früher","vorher"],
+ ["mindestens","wenigstens"],["deshalb","darum"],["weil","denn"],
+ ["schon","bereits"],["wieder","erneut"],["fast","beinahe"],
+ ["genau","präzise"],["spannend","aufregend"],["lustig","witzig","komisch"],
+ ["sicher","gewiss"],["teuer","kostspielig"],["laut","geräuschvoll"]];
+/* Feminine forms for person nouns whose gloss does not name one.
+   Only standard forms: der Gast, der Fan, der Star have no everyday
+   -in form in learner German, so they are deliberately absent. */
+const EXTRA_FEMININE_FORMS={Arzt:"die Ärztin",Azubi:"die Auszubildende",Bekannte:"die Bekannte",Cousin:"die Cousine",Dieb:"die Diebin",Ehepartner:"die Ehepartnerin",Enkel:"die Enkelin",Krankenpfleger:"die Krankenschwester",Partner:"die Partnerin",Reiseführer:"die Reiseführerin",Schornsteinfeger:"die Schornsteinfegerin",Teenager:"die Teenagerin"};
+/* Feminine form named in an English gloss: "recipient (female:
+   Empfängerin)" -> "die Empfängerin". Also reads a saved typing
+   prompt, whose translation line carries the same gloss. */
+function feminineFormFromGloss(text){
+ const match=/female:\s*(?:die\s+)?([A-ZÄÖÜ][\p{L}-]*)/u.exec(String(text||''));
+ return match&&match[1]?"die "+match[1]:null;
+}
+/* Accepted feminine form of a masculine person noun, from its gloss
+   (93 bank words) or the curated extras above; otherwise null. */
+function feminineForm(w){
+ if(wordType(w)!=="noun"||w[1]!=="der")return null;
+ return feminineFormFromGloss(w[4])||EXTRA_FEMININE_FORMS[w[2]]||null;
+}
 function stripArticle(display){
  return String(display).replace(/^(der|die|das|ein|eine|einen)\s+/u,"");
 }
-/* Synonyms accepted for one card word: curated groups plus other bank
-   words of the same type sharing an English sense (leise/ruhig both
-   "quiet"). Antonyms named in the opposite field are never accepted. */
+/* Synonyms accepted for one card word: curated groups, the feminine
+   (or masculine) person-noun form, plus other bank words of the same
+   type sharing an English sense (leise/ruhig both "quiet"). Antonyms
+   named in the opposite field are never accepted. */
 function synonymsForWord(w){
  const found=new Map();
  const targetDisplay=displayWord(w);
@@ -1732,6 +1782,20 @@ function synonymsForWord(w){
    normalizeTyping(member)===normalizeTyping(targetDisplay)||
    normalizeTyping(stripArticle(member))===normalizeTyping(w[2]));
   if(hit)group.forEach(add);
+ }
+ /* Person nouns: the feminine form is also correct for the masculine
+    card (die Empfängerin for der Empfänger), and the masculine form
+    for a feminine card (der Partner for die Partnerin). The bare form
+    without article is accepted by answerVariants, like every noun. */
+ const feminine=feminineForm(w);
+ if(feminine)add(feminine);
+ if(wordType(w)==="noun"&&w[1]==="die"){
+  for(const candidate of WORDS){
+   const candidateFeminine=feminineForm(candidate);
+   if(candidateFeminine&&
+      normalizeTyping(candidateFeminine)===normalizeTyping(targetDisplay))
+    add(displayWord(candidate));
+  }
  }
  if(wordType(w)!=="number"){
   const senses=new Set(englishSenses(w[4]));
@@ -1788,8 +1852,15 @@ function typingResult(input,item){
   return exact?{correct:true}
    :{correct:true,note:"Accepted — exact form: "+item.answer};
  }
+ /* Sessions saved before feminine forms were derived: the prompt's
+    translation line still names it ("recipient (female:
+    Empfängerin)"), so die Empfängerin is accepted there too. */
+ const feminineFromPrompt=feminineFormFromGloss(item.translation);
+ const feminineExtra=EXTRA_FEMININE_FORMS[stripArticle(item.answer)];
  const synonyms=[...(item.acceptedAnswers||[]),
-  ...curatedSynonymsForAnswer(item.answer)];
+  ...curatedSynonymsForAnswer(item.answer),
+  ...(feminineFromPrompt?[feminineFromPrompt]:[]),
+  ...(feminineExtra?[feminineExtra]:[])];
  const seen=new Set();
  for(const synonym of synonyms){
   for(const variant of answerVariants(synonym)){
